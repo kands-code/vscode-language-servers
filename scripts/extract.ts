@@ -6,7 +6,7 @@
  *
  * Upstream `.js` import specifiers resolve to `.ts` under Rolldown and tsc, so
  * imports are not rewritten. Each server's package.json pins the versions from
- * VS Code's extensions pnpm lock.
+ * VS Code's pnpm lock (extensions/pnpm-lock.yaml, or the root lock from 1.147).
  */
 
 import {
@@ -21,10 +21,10 @@ import {
 import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse as parseYaml } from "yaml";
+import { parseAllDocuments } from "yaml";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-// The extensions pnpm lock this script reads first appeared in VS Code 1.146.0.
+// A pnpm lock this script can read first appeared in VS Code 1.146.0.
 const MIN_SUPPORTED_TAG = "1.146.0";
 // The html server needs TypeScript's JS compiler API and lib.*.d.ts files;
 // the native 7.x package has neither.
@@ -130,11 +130,31 @@ function baseVersion(version: string): string {
 }
 
 function loadPnpmLock(vscodeDir: string): PnpmLock {
-  const lockPath = join(vscodeDir, "extensions", "pnpm-lock.yaml");
-  if (!existsSync(lockPath)) {
-    throw new Error(`Missing ${lockPath} (VS Code 1.146.0+ ships it)`);
+  // VS Code 1.146 keeps the extension lock under extensions/; 1.147+ moved the
+  // workspace to the repository root.
+  const lockPath = [
+    join(vscodeDir, "extensions", "pnpm-lock.yaml"),
+    join(vscodeDir, "pnpm-lock.yaml"),
+  ].find(existsSync);
+  if (!lockPath) {
+    throw new Error(`Missing extensions/pnpm-lock.yaml or pnpm-lock.yaml in ${vscodeDir}`);
   }
-  return parseYaml(readFileSync(lockPath, "utf8")) as PnpmLock;
+
+  // pnpm 12 root locks start with a separate document for the pnpm tool itself.
+  const docs = parseAllDocuments(readFileSync(lockPath, "utf8"))
+    .map((doc) => doc.toJS() as PnpmLock)
+    .filter((doc) => doc?.importers);
+  if (docs.length === 0) {
+    throw new Error(`No importers in ${lockPath}`);
+  }
+  return docs.reduce((best, doc) =>
+    Object.keys(doc.importers ?? {}).length > Object.keys(best.importers ?? {}).length ? doc : best,
+  );
+}
+
+/** Find a workspace importer, which is root-relative in 1.147+ locks. */
+function findImporter(lock: PnpmLock, dir: string): LockImporter | undefined {
+  return lock.importers?.[dir] ?? lock.importers?.[dir.replace(/^extensions\//, "")];
 }
 
 function findSnapshot(lock: PnpmLock, name: string, version: string): LockSnapshot | undefined {
@@ -148,10 +168,9 @@ function findSnapshot(lock: PnpmLock, name: string, version: string): LockSnapsh
 
 /** Pins a server's runtime dependencies, including the transitive closure. */
 function buildDependencies(lock: PnpmLock, serverDir: string): Record<string, string> {
-  const importerName = serverDir.replace(/^extensions\//, "");
-  const importer = lock.importers?.[importerName];
+  const importer = findImporter(lock, serverDir);
   if (!importer) {
-    throw new Error(`No "${importerName}" importer in extensions/pnpm-lock.yaml`);
+    throw new Error(`No importer for "${serverDir}" in the pnpm lock`);
   }
 
   // Breadth-first, so the direct dependency's version wins over nested ones.
@@ -197,9 +216,13 @@ function installedTypescriptVersion(): string | null {
 
 /** Uses the same TypeScript version as VS Code's built-in extensions. */
 function syncTypeScript(lock: PnpmLock) {
-  const entry = lock.importers?.["."]?.dependencies?.typescript;
+  // The shared extensions package is the "." importer in 1.146's extension lock
+  // and the "extensions" importer in 1.147+'s root lock.
+  const entry =
+    lock.importers?.["."]?.dependencies?.typescript ??
+    lock.importers?.["extensions"]?.dependencies?.typescript;
   if (!entry?.version) {
-    throw new Error("extensions/pnpm-lock.yaml does not pin typescript");
+    throw new Error("The pnpm lock does not pin typescript for the extensions workspace");
   }
 
   const specifier = entry.specifier ?? "";
