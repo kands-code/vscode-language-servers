@@ -2167,11 +2167,11 @@ var require_connection$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this
 				} catch (error) {
 					logger.error(`Processing message queue failed: ${error.toString()}`);
 				} finally {
-					if (result instanceof Promise) result.then(() => {
+					if (result instanceof Promise) result.then(() => {}).catch((error) => {
+						logger.error(`Processing message queue failed: ${error.toString()}`);
+					}).finally(() => {
 						inFlight--;
 						triggerMessageQueue();
-					}).catch((error) => {
-						logger.error(`Processing message queue failed: ${error.toString()}`);
 					});
 					else inFlight--;
 					triggerMessageQueue();
@@ -2394,7 +2394,8 @@ var require_connection$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this
 					else if (message.result) data = `Result: ${stringifyTrace(message.result)}`;
 					else if (message.error === void 0) data = "No result returned.";
 				}
-				tracer.log(`Sending response '${method} - (${message.id})'. Processing request took ${Date.now() - startTime}ms`, data);
+				const error = message.error ? ` Request failed: ${message.error.message} (${message.error.code}).` : "";
+				tracer.log(`Sending response '${method} - (${message.id})'. Processing request took ${Date.now() - startTime}ms.${error}`, data);
 			} else logLSPMessage("send-response", message);
 		}
 		function traceReceivedRequest(message) {
@@ -2661,7 +2662,6 @@ var require_connection$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this
 						responsePromises.delete(id);
 						responsePromise.reject(new messages_1.ResponseError(messages_1.ErrorCodes.MessageWriteError, error.message ? error.message : "Unknown reason"));
 						logger.error(`Sending request failed.`);
-						throw error;
 					}
 				});
 			},
@@ -3154,108 +3154,108 @@ var require_api$2 = /* @__PURE__ */ __commonJSMin(((exports, module, this$12) =>
 	});
 	exports.RAL = __importDefault(require_ral()).default;
 }));
-// servers/html/node_modules/vscode-languageserver-types/lib/esm/main.js
+// servers/html/node_modules/vscode-languageserver-protocol/node_modules/vscode-languageserver-types/lib/esm/main.js
 var main_exports$1 = /* @__PURE__ */ __exportAll({
-	AnnotatedTextEdit: () => AnnotatedTextEdit,
-	ApplyKind: () => ApplyKind,
-	ChangeAnnotation: () => ChangeAnnotation,
-	ChangeAnnotationIdentifier: () => ChangeAnnotationIdentifier,
-	CodeAction: () => CodeAction,
-	CodeActionContext: () => CodeActionContext,
-	CodeActionKind: () => CodeActionKind,
-	CodeActionTag: () => CodeActionTag,
-	CodeActionTriggerKind: () => CodeActionTriggerKind,
-	CodeDescription: () => CodeDescription,
-	CodeLens: () => CodeLens,
-	Color: () => Color$1,
-	ColorInformation: () => ColorInformation$1,
-	ColorPresentation: () => ColorPresentation$1,
-	Command: () => Command,
-	CompletionItem: () => CompletionItem$1,
-	CompletionItemKind: () => CompletionItemKind$2,
-	CompletionItemLabelDetails: () => CompletionItemLabelDetails,
-	CompletionItemTag: () => CompletionItemTag,
-	CompletionList: () => CompletionList$2,
-	CreateFile: () => CreateFile,
-	DeleteFile: () => DeleteFile,
-	Diagnostic: () => Diagnostic$1,
-	DiagnosticRelatedInformation: () => DiagnosticRelatedInformation,
-	DiagnosticSeverity: () => DiagnosticSeverity$2,
-	DiagnosticTag: () => DiagnosticTag,
-	DocumentHighlight: () => DocumentHighlight$1,
-	DocumentHighlightKind: () => DocumentHighlightKind$2,
-	DocumentLink: () => DocumentLink$1,
-	DocumentSymbol: () => DocumentSymbol,
-	DocumentUri: () => DocumentUri,
+	AnnotatedTextEdit: () => AnnotatedTextEdit$2,
+	ApplyKind: () => ApplyKind$2,
+	ChangeAnnotation: () => ChangeAnnotation$2,
+	ChangeAnnotationIdentifier: () => ChangeAnnotationIdentifier$2,
+	CodeAction: () => CodeAction$2,
+	CodeActionContext: () => CodeActionContext$2,
+	CodeActionKind: () => CodeActionKind$2,
+	CodeActionTag: () => CodeActionTag$2,
+	CodeActionTriggerKind: () => CodeActionTriggerKind$2,
+	CodeDescription: () => CodeDescription$2,
+	CodeLens: () => CodeLens$2,
+	Color: () => Color$3,
+	ColorInformation: () => ColorInformation$3,
+	ColorPresentation: () => ColorPresentation$3,
+	Command: () => Command$2,
+	CompletionItem: () => CompletionItem$3,
+	CompletionItemKind: () => CompletionItemKind$4,
+	CompletionItemLabelDetails: () => CompletionItemLabelDetails$2,
+	CompletionItemTag: () => CompletionItemTag$2,
+	CompletionList: () => CompletionList$4,
+	CreateFile: () => CreateFile$2,
+	DeleteFile: () => DeleteFile$2,
+	Diagnostic: () => Diagnostic$3,
+	DiagnosticRelatedInformation: () => DiagnosticRelatedInformation$2,
+	DiagnosticSeverity: () => DiagnosticSeverity$4,
+	DiagnosticTag: () => DiagnosticTag$2,
+	DocumentHighlight: () => DocumentHighlight$3,
+	DocumentHighlightKind: () => DocumentHighlightKind$4,
+	DocumentLink: () => DocumentLink$3,
+	DocumentSymbol: () => DocumentSymbol$2,
+	DocumentUri: () => DocumentUri$2,
 	EOL: () => EOL,
-	FoldingRange: () => FoldingRange$1,
-	FoldingRangeKind: () => FoldingRangeKind$2,
-	FormattingOptions: () => FormattingOptions$1,
-	Hover: () => Hover$1,
-	InlayHint: () => InlayHint,
-	InlayHintKind: () => InlayHintKind,
-	InlayHintLabelPart: () => InlayHintLabelPart,
-	InlineCompletionContext: () => InlineCompletionContext,
-	InlineCompletionItem: () => InlineCompletionItem,
-	InlineCompletionList: () => InlineCompletionList,
-	InlineCompletionTriggerKind: () => InlineCompletionTriggerKind,
-	InlineValueContext: () => InlineValueContext,
-	InlineValueEvaluatableExpression: () => InlineValueEvaluatableExpression,
-	InlineValueText: () => InlineValueText,
-	InlineValueVariableLookup: () => InlineValueVariableLookup,
-	InsertReplaceEdit: () => InsertReplaceEdit,
-	InsertTextFormat: () => InsertTextFormat,
-	InsertTextMode: () => InsertTextMode,
-	LanguageKind: () => LanguageKind,
-	Location: () => Location$1,
-	LocationLink: () => LocationLink,
-	MarkedString: () => MarkedString,
-	MarkupContent: () => MarkupContent,
-	MarkupKind: () => MarkupKind$1,
-	OptionalVersionedTextDocumentIdentifier: () => OptionalVersionedTextDocumentIdentifier,
-	ParameterInformation: () => ParameterInformation$1,
-	Position: () => Position$7,
-	Range: () => Range$7,
-	RenameFile: () => RenameFile,
-	SelectedCompletionInfo: () => SelectedCompletionInfo,
-	SelectionRange: () => SelectionRange$3,
-	SemanticTokenModifiers: () => SemanticTokenModifiers,
-	SemanticTokenTypes: () => SemanticTokenTypes,
-	SemanticTokens: () => SemanticTokens,
-	SignatureInformation: () => SignatureInformation$1,
-	SnippetTextEdit: () => SnippetTextEdit,
-	StringValue: () => StringValue,
-	SymbolInformation: () => SymbolInformation$1,
-	SymbolKind: () => SymbolKind$2,
-	SymbolTag: () => SymbolTag,
-	TextDocument: () => TextDocument$1,
-	TextDocumentEdit: () => TextDocumentEdit,
-	TextDocumentIdentifier: () => TextDocumentIdentifier$1,
-	TextDocumentItem: () => TextDocumentItem,
-	TextEdit: () => TextEdit$4,
-	URI: () => URI,
-	VersionedTextDocumentIdentifier: () => VersionedTextDocumentIdentifier,
+	FoldingRange: () => FoldingRange$3,
+	FoldingRangeKind: () => FoldingRangeKind$4,
+	FormattingOptions: () => FormattingOptions$3,
+	Hover: () => Hover$3,
+	InlayHint: () => InlayHint$2,
+	InlayHintKind: () => InlayHintKind$2,
+	InlayHintLabelPart: () => InlayHintLabelPart$2,
+	InlineCompletionContext: () => InlineCompletionContext$2,
+	InlineCompletionItem: () => InlineCompletionItem$2,
+	InlineCompletionList: () => InlineCompletionList$2,
+	InlineCompletionTriggerKind: () => InlineCompletionTriggerKind$2,
+	InlineValueContext: () => InlineValueContext$2,
+	InlineValueEvaluatableExpression: () => InlineValueEvaluatableExpression$2,
+	InlineValueText: () => InlineValueText$2,
+	InlineValueVariableLookup: () => InlineValueVariableLookup$2,
+	InsertReplaceEdit: () => InsertReplaceEdit$2,
+	InsertTextFormat: () => InsertTextFormat$2,
+	InsertTextMode: () => InsertTextMode$2,
+	LanguageKind: () => LanguageKind$2,
+	Location: () => Location$3,
+	LocationLink: () => LocationLink$2,
+	MarkedString: () => MarkedString$2,
+	MarkupContent: () => MarkupContent$2,
+	MarkupKind: () => MarkupKind$3,
+	OptionalVersionedTextDocumentIdentifier: () => OptionalVersionedTextDocumentIdentifier$2,
+	ParameterInformation: () => ParameterInformation$3,
+	Position: () => Position$9,
+	Range: () => Range$9,
+	RenameFile: () => RenameFile$2,
+	SelectedCompletionInfo: () => SelectedCompletionInfo$2,
+	SelectionRange: () => SelectionRange$5,
+	SemanticTokenModifiers: () => SemanticTokenModifiers$2,
+	SemanticTokenTypes: () => SemanticTokenTypes$2,
+	SemanticTokens: () => SemanticTokens$2,
+	SignatureInformation: () => SignatureInformation$3,
+	SnippetTextEdit: () => SnippetTextEdit$2,
+	StringValue: () => StringValue$2,
+	SymbolInformation: () => SymbolInformation$3,
+	SymbolKind: () => SymbolKind$4,
+	SymbolTag: () => SymbolTag$2,
+	TextDocument: () => TextDocument$3,
+	TextDocumentEdit: () => TextDocumentEdit$2,
+	TextDocumentIdentifier: () => TextDocumentIdentifier$3,
+	TextDocumentItem: () => TextDocumentItem$2,
+	TextEdit: () => TextEdit$6,
+	URI: () => URI$2,
+	VersionedTextDocumentIdentifier: () => VersionedTextDocumentIdentifier$2,
 	WorkspaceChange: () => WorkspaceChange,
-	WorkspaceEdit: () => WorkspaceEdit$1,
-	WorkspaceFolder: () => WorkspaceFolder$1,
-	WorkspaceSymbol: () => WorkspaceSymbol,
-	integer: () => integer,
-	uinteger: () => uinteger
+	WorkspaceEdit: () => WorkspaceEdit$3,
+	WorkspaceFolder: () => WorkspaceFolder$3,
+	WorkspaceSymbol: () => WorkspaceSymbol$2,
+	integer: () => integer$2,
+	uinteger: () => uinteger$2
 });
-var DocumentUri, URI, integer, uinteger, Position$7, Range$7, Location$1, LocationLink, Color$1, ColorInformation$1, ColorPresentation$1, FoldingRangeKind$2, FoldingRange$1, DiagnosticRelatedInformation, DiagnosticSeverity$2, DiagnosticTag, CodeDescription, Diagnostic$1, Command, TextEdit$4, ChangeAnnotation, ChangeAnnotationIdentifier, AnnotatedTextEdit, TextDocumentEdit, CreateFile, RenameFile, DeleteFile, WorkspaceEdit$1, TextEditChangeImpl, SnippetTextEdit, ChangeAnnotations, WorkspaceChange, TextDocumentIdentifier$1, VersionedTextDocumentIdentifier, OptionalVersionedTextDocumentIdentifier, LanguageKind, TextDocumentItem, MarkupKind$1, MarkupContent, CompletionItemKind$2, InsertTextFormat, CompletionItemTag, InsertReplaceEdit, InsertTextMode, ApplyKind, CompletionItemLabelDetails, CompletionItem$1, CompletionList$2, MarkedString, Hover$1, ParameterInformation$1, SignatureInformation$1, DocumentHighlightKind$2, DocumentHighlight$1, SymbolKind$2, SymbolTag, SymbolInformation$1, WorkspaceSymbol, DocumentSymbol, CodeActionKind, CodeActionTriggerKind, CodeActionContext, CodeActionTag, CodeAction, CodeLens, FormattingOptions$1, DocumentLink$1, SelectionRange$3, SemanticTokenTypes, SemanticTokenModifiers, SemanticTokens, InlineValueText, InlineValueVariableLookup, InlineValueEvaluatableExpression, InlineValueContext, InlayHintKind, InlayHintLabelPart, InlayHint, StringValue, InlineCompletionItem, InlineCompletionList, InlineCompletionTriggerKind, SelectedCompletionInfo, InlineCompletionContext, WorkspaceFolder$1, EOL, TextDocument$1, FullTextDocument$1, Is;
+var DocumentUri$2, URI$2, integer$2, uinteger$2, Position$9, Range$9, Location$3, LocationLink$2, Color$3, ColorInformation$3, ColorPresentation$3, FoldingRangeKind$4, FoldingRange$3, DiagnosticRelatedInformation$2, DiagnosticSeverity$4, DiagnosticTag$2, CodeDescription$2, Diagnostic$3, Command$2, TextEdit$6, ChangeAnnotation$2, ChangeAnnotationIdentifier$2, AnnotatedTextEdit$2, TextDocumentEdit$2, CreateFile$2, RenameFile$2, DeleteFile$2, WorkspaceEdit$3, TextEditChangeImpl, SnippetTextEdit$2, ChangeAnnotations, WorkspaceChange, TextDocumentIdentifier$3, VersionedTextDocumentIdentifier$2, OptionalVersionedTextDocumentIdentifier$2, LanguageKind$2, TextDocumentItem$2, MarkupKind$3, MarkupContent$2, CompletionItemKind$4, InsertTextFormat$2, CompletionItemTag$2, InsertReplaceEdit$2, InsertTextMode$2, ApplyKind$2, CompletionItemLabelDetails$2, CompletionItem$3, CompletionList$4, MarkedString$2, Hover$3, ParameterInformation$3, SignatureInformation$3, DocumentHighlightKind$4, DocumentHighlight$3, SymbolKind$4, SymbolTag$2, SymbolInformation$3, WorkspaceSymbol$2, DocumentSymbol$2, CodeActionKind$2, CodeActionTriggerKind$2, CodeActionContext$2, CodeActionTag$2, CodeAction$2, CodeLens$2, FormattingOptions$3, DocumentLink$3, SelectionRange$5, SemanticTokenTypes$2, SemanticTokenModifiers$2, SemanticTokens$2, InlineValueText$2, InlineValueVariableLookup$2, InlineValueEvaluatableExpression$2, InlineValueContext$2, InlayHintKind$2, InlayHintLabelPart$2, InlayHint$2, StringValue$2, InlineCompletionItem$2, InlineCompletionList$2, InlineCompletionTriggerKind$2, SelectedCompletionInfo$2, InlineCompletionContext$2, WorkspaceFolder$3, EOL, TextDocument$3, FullTextDocument$3, Is$2;
 var init_main = __esmMin((() => {
 	(function(DocumentUri) {
 		function is(value) {
 			return typeof value === "string";
 		}
 		DocumentUri.is = is;
-	})(DocumentUri || (DocumentUri = {}));
+	})(DocumentUri$2 || (DocumentUri$2 = {}));
 	(function(URI) {
 		function is(value) {
 			return typeof value === "string";
 		}
 		URI.is = is;
-	})(URI || (URI = {}));
+	})(URI$2 || (URI$2 = {}));
 	(function(integer) {
 		integer.MIN_VALUE = -2147483648;
 		integer.MAX_VALUE = 2147483647;
@@ -3263,7 +3263,7 @@ var init_main = __esmMin((() => {
 			return typeof value === "number" && integer.MIN_VALUE <= value && value <= integer.MAX_VALUE;
 		}
 		integer.is = is;
-	})(integer || (integer = {}));
+	})(integer$2 || (integer$2 = {}));
 	(function(uinteger) {
 		uinteger.MIN_VALUE = 0;
 		uinteger.MAX_VALUE = 2147483647;
@@ -3271,7 +3271,7 @@ var init_main = __esmMin((() => {
 			return typeof value === "number" && uinteger.MIN_VALUE <= value && value <= uinteger.MAX_VALUE;
 		}
 		uinteger.is = is;
-	})(uinteger || (uinteger = {}));
+	})(uinteger$2 || (uinteger$2 = {}));
 	(function(Position) {
 		/**
 		* Creates a new Position literal from the given line and character.
@@ -3279,8 +3279,8 @@ var init_main = __esmMin((() => {
 		* @param character The position's character.
 		*/
 		function create(line, character) {
-			if (line === Number.MAX_VALUE) line = uinteger.MAX_VALUE;
-			if (character === Number.MAX_VALUE) character = uinteger.MAX_VALUE;
+			if (line === Number.MAX_VALUE) line = uinteger$2.MAX_VALUE;
+			if (character === Number.MAX_VALUE) character = uinteger$2.MAX_VALUE;
 			return {
 				line,
 				character
@@ -3292,17 +3292,17 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Is.uinteger(candidate.line) && Is.uinteger(candidate.character);
+			return Is$2.objectLiteral(candidate) && Is$2.uinteger(candidate.line) && Is$2.uinteger(candidate.character);
 		}
 		Position.is = is;
-	})(Position$7 || (Position$7 = {}));
+	})(Position$9 || (Position$9 = {}));
 	(function(Range) {
 		function create(one, two, three, four) {
-			if (Is.uinteger(one) && Is.uinteger(two) && Is.uinteger(three) && Is.uinteger(four)) return {
-				start: Position$7.create(one, two),
-				end: Position$7.create(three, four)
+			if (Is$2.uinteger(one) && Is$2.uinteger(two) && Is$2.uinteger(three) && Is$2.uinteger(four)) return {
+				start: Position$9.create(one, two),
+				end: Position$9.create(three, four)
 			};
-			else if (Position$7.is(one) && Position$7.is(two)) return {
+			else if (Position$9.is(one) && Position$9.is(two)) return {
 				start: one,
 				end: two
 			};
@@ -3314,10 +3314,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Position$7.is(candidate.start) && Position$7.is(candidate.end);
+			return Is$2.objectLiteral(candidate) && Position$9.is(candidate.start) && Position$9.is(candidate.end);
 		}
 		Range.is = is;
-	})(Range$7 || (Range$7 = {}));
+	})(Range$9 || (Range$9 = {}));
 	(function(Location) {
 		/**
 		* Creates a Location literal.
@@ -3336,10 +3336,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Range$7.is(candidate.range) && (Is.string(candidate.uri) || Is.undefined(candidate.uri));
+			return Is$2.objectLiteral(candidate) && Range$9.is(candidate.range) && (Is$2.string(candidate.uri) || Is$2.undefined(candidate.uri));
 		}
 		Location.is = is;
-	})(Location$1 || (Location$1 = {}));
+	})(Location$3 || (Location$3 = {}));
 	(function(LocationLink) {
 		/**
 		* Creates a LocationLink literal.
@@ -3362,10 +3362,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Range$7.is(candidate.targetRange) && Is.string(candidate.targetUri) && Range$7.is(candidate.targetSelectionRange) && (Range$7.is(candidate.originSelectionRange) || Is.undefined(candidate.originSelectionRange));
+			return Is$2.objectLiteral(candidate) && Range$9.is(candidate.targetRange) && Is$2.string(candidate.targetUri) && Range$9.is(candidate.targetSelectionRange) && (Range$9.is(candidate.originSelectionRange) || Is$2.undefined(candidate.originSelectionRange));
 		}
 		LocationLink.is = is;
-	})(LocationLink || (LocationLink = {}));
+	})(LocationLink$2 || (LocationLink$2 = {}));
 	(function(Color) {
 		/**
 		* Creates a new Color literal.
@@ -3384,10 +3384,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Is.numberRange(candidate.red, 0, 1) && Is.numberRange(candidate.green, 0, 1) && Is.numberRange(candidate.blue, 0, 1) && Is.numberRange(candidate.alpha, 0, 1);
+			return Is$2.objectLiteral(candidate) && Is$2.numberRange(candidate.red, 0, 1) && Is$2.numberRange(candidate.green, 0, 1) && Is$2.numberRange(candidate.blue, 0, 1) && Is$2.numberRange(candidate.alpha, 0, 1);
 		}
 		Color.is = is;
-	})(Color$1 || (Color$1 = {}));
+	})(Color$3 || (Color$3 = {}));
 	(function(ColorInformation) {
 		/**
 		* Creates a new ColorInformation literal.
@@ -3404,10 +3404,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Range$7.is(candidate.range) && Color$1.is(candidate.color);
+			return Is$2.objectLiteral(candidate) && Range$9.is(candidate.range) && Color$3.is(candidate.color);
 		}
 		ColorInformation.is = is;
-	})(ColorInformation$1 || (ColorInformation$1 = {}));
+	})(ColorInformation$3 || (ColorInformation$3 = {}));
 	(function(ColorPresentation) {
 		/**
 		* Creates a new ColorInformation literal.
@@ -3425,10 +3425,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Is.string(candidate.label) && (Is.undefined(candidate.textEdit) || TextEdit$4.is(candidate)) && (Is.undefined(candidate.additionalTextEdits) || Is.typedArray(candidate.additionalTextEdits, TextEdit$4.is));
+			return Is$2.objectLiteral(candidate) && Is$2.string(candidate.label) && (Is$2.undefined(candidate.textEdit) || TextEdit$6.is(candidate.textEdit)) && (Is$2.undefined(candidate.additionalTextEdits) || Is$2.typedArray(candidate.additionalTextEdits, TextEdit$6.is));
 		}
 		ColorPresentation.is = is;
-	})(ColorPresentation$1 || (ColorPresentation$1 = {}));
+	})(ColorPresentation$3 || (ColorPresentation$3 = {}));
 	(function(FoldingRangeKind) {
 		/**
 		* Folding range for a comment
@@ -3442,7 +3442,7 @@ var init_main = __esmMin((() => {
 		* Folding range for a region (e.g. `#region`)
 		*/
 		FoldingRangeKind.Region = "region";
-	})(FoldingRangeKind$2 || (FoldingRangeKind$2 = {}));
+	})(FoldingRangeKind$4 || (FoldingRangeKind$4 = {}));
 	(function(FoldingRange) {
 		/**
 		* Creates a new FoldingRange literal.
@@ -3452,10 +3452,10 @@ var init_main = __esmMin((() => {
 				startLine,
 				endLine
 			};
-			if (Is.defined(startCharacter)) result.startCharacter = startCharacter;
-			if (Is.defined(endCharacter)) result.endCharacter = endCharacter;
-			if (Is.defined(kind)) result.kind = kind;
-			if (Is.defined(collapsedText)) result.collapsedText = collapsedText;
+			if (Is$2.defined(startCharacter)) result.startCharacter = startCharacter;
+			if (Is$2.defined(endCharacter)) result.endCharacter = endCharacter;
+			if (Is$2.defined(kind)) result.kind = kind;
+			if (Is$2.defined(collapsedText)) result.collapsedText = collapsedText;
 			return result;
 		}
 		FoldingRange.create = create;
@@ -3464,10 +3464,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Is.uinteger(candidate.startLine) && Is.uinteger(candidate.startLine) && (Is.undefined(candidate.startCharacter) || Is.uinteger(candidate.startCharacter)) && (Is.undefined(candidate.endCharacter) || Is.uinteger(candidate.endCharacter)) && (Is.undefined(candidate.kind) || Is.string(candidate.kind));
+			return Is$2.objectLiteral(candidate) && Is$2.uinteger(candidate.startLine) && Is$2.uinteger(candidate.endLine) && (Is$2.undefined(candidate.startCharacter) || Is$2.uinteger(candidate.startCharacter)) && (Is$2.undefined(candidate.endCharacter) || Is$2.uinteger(candidate.endCharacter)) && (Is$2.undefined(candidate.kind) || Is$2.string(candidate.kind));
 		}
 		FoldingRange.is = is;
-	})(FoldingRange$1 || (FoldingRange$1 = {}));
+	})(FoldingRange$3 || (FoldingRange$3 = {}));
 	(function(DiagnosticRelatedInformation) {
 		/**
 		* Creates a new DiagnosticRelatedInformation literal.
@@ -3484,10 +3484,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Location$1.is(candidate.location) && Is.string(candidate.message);
+			return Is$2.defined(candidate) && Location$3.is(candidate.location) && Is$2.string(candidate.message);
 		}
 		DiagnosticRelatedInformation.is = is;
-	})(DiagnosticRelatedInformation || (DiagnosticRelatedInformation = {}));
+	})(DiagnosticRelatedInformation$2 || (DiagnosticRelatedInformation$2 = {}));
 	(function(DiagnosticSeverity) {
 		/**
 		* Reports an error.
@@ -3505,7 +3505,7 @@ var init_main = __esmMin((() => {
 		* Reports a hint.
 		*/
 		DiagnosticSeverity.Hint = 4;
-	})(DiagnosticSeverity$2 || (DiagnosticSeverity$2 = {}));
+	})(DiagnosticSeverity$4 || (DiagnosticSeverity$4 = {}));
 	(function(DiagnosticTag) {
 		/**
 		* Unused or unnecessary code.
@@ -3520,14 +3520,14 @@ var init_main = __esmMin((() => {
 		* Clients are allowed to rendered diagnostics with this tag strike through.
 		*/
 		DiagnosticTag.Deprecated = 2;
-	})(DiagnosticTag || (DiagnosticTag = {}));
+	})(DiagnosticTag$2 || (DiagnosticTag$2 = {}));
 	(function(CodeDescription) {
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Is.string(candidate.href);
+			return Is$2.objectLiteral(candidate) && Is$2.string(candidate.href);
 		}
 		CodeDescription.is = is;
-	})(CodeDescription || (CodeDescription = {}));
+	})(CodeDescription$2 || (CodeDescription$2 = {}));
 	(function(Diagnostic) {
 		/**
 		* Creates a new Diagnostic literal.
@@ -3537,10 +3537,10 @@ var init_main = __esmMin((() => {
 				range,
 				message
 			};
-			if (Is.defined(severity)) result.severity = severity;
-			if (Is.defined(code)) result.code = code;
-			if (Is.defined(source)) result.source = source;
-			if (Is.defined(relatedInformation)) result.relatedInformation = relatedInformation;
+			if (Is$2.defined(severity)) result.severity = severity;
+			if (Is$2.defined(code)) result.code = code;
+			if (Is$2.defined(source)) result.source = source;
+			if (Is$2.defined(relatedInformation)) result.relatedInformation = relatedInformation;
 			return result;
 		}
 		Diagnostic.create = create;
@@ -3550,7 +3550,7 @@ var init_main = __esmMin((() => {
 		function is(value) {
 			var _a;
 			const candidate = value;
-			return Is.defined(candidate) && Range$7.is(candidate.range) && (Is.string(candidate.message) || MarkupContent.is(candidate.message)) && (Is.number(candidate.severity) || Is.undefined(candidate.severity)) && (Is.integer(candidate.code) || Is.string(candidate.code) || Is.undefined(candidate.code)) && (Is.undefined(candidate.codeDescription) || Is.string((_a = candidate.codeDescription) === null || _a === void 0 ? void 0 : _a.href)) && (Is.string(candidate.source) || Is.undefined(candidate.source)) && (Is.undefined(candidate.relatedInformation) || Is.typedArray(candidate.relatedInformation, DiagnosticRelatedInformation.is));
+			return Is$2.defined(candidate) && Range$9.is(candidate.range) && (Is$2.string(candidate.message) || MarkupContent$2.is(candidate.message)) && (Is$2.number(candidate.severity) || Is$2.undefined(candidate.severity)) && (Is$2.integer(candidate.code) || Is$2.string(candidate.code) || Is$2.undefined(candidate.code)) && (Is$2.undefined(candidate.codeDescription) || Is$2.string((_a = candidate.codeDescription) === null || _a === void 0 ? void 0 : _a.href)) && (Is$2.string(candidate.source) || Is$2.undefined(candidate.source)) && (Is$2.undefined(candidate.relatedInformation) || Is$2.typedArray(candidate.relatedInformation, DiagnosticRelatedInformation$2.is));
 		}
 		Diagnostic.is = is;
 		/**
@@ -3561,7 +3561,7 @@ var init_main = __esmMin((() => {
 		* @returns true if the diagnostic's message is a string, false otherwise.
 		*/
 		function is3_17(value) {
-			return Is.string(value.message);
+			return Is$2.string(value.message);
 		}
 		Diagnostic.is3_17 = is3_17;
 		/**
@@ -3573,12 +3573,12 @@ var init_main = __esmMin((() => {
 		* @returns the message string of the given diagnostic.
 		*/
 		function getMessageString(diagnostic) {
-			if (Is.string(diagnostic.message)) return diagnostic.message;
-			else if (MarkupContent.is(diagnostic.message)) return diagnostic.message.value;
+			if (Is$2.string(diagnostic.message)) return diagnostic.message;
+			else if (MarkupContent$2.is(diagnostic.message)) return diagnostic.message.value;
 			else throw new Error(`Unknown message type ${typeof diagnostic.message}`);
 		}
 		Diagnostic.getMessageString = getMessageString;
-	})(Diagnostic$1 || (Diagnostic$1 = {}));
+	})(Diagnostic$3 || (Diagnostic$3 = {}));
 	(function(Command) {
 		/**
 		* Creates a new Command literal.
@@ -3588,7 +3588,7 @@ var init_main = __esmMin((() => {
 				title,
 				command
 			};
-			if (Is.defined(args) && args.length > 0) result.arguments = args;
+			if (Is$2.defined(args) && args.length > 0) result.arguments = args;
 			return result;
 		}
 		Command.create = create;
@@ -3597,10 +3597,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Is.string(candidate.title) && (candidate.tooltip === void 0 || Is.string(candidate.tooltip)) && Is.string(candidate.command);
+			return Is$2.defined(candidate) && Is$2.string(candidate.title) && (candidate.tooltip === void 0 || Is$2.string(candidate.tooltip)) && Is$2.string(candidate.command);
 		}
 		Command.is = is;
-	})(Command || (Command = {}));
+	})(Command$2 || (Command$2 = {}));
 	(function(TextEdit) {
 		/**
 		* Creates a replace text edit.
@@ -3642,10 +3642,10 @@ var init_main = __esmMin((() => {
 		TextEdit.del = del;
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Is.string(candidate.newText) && Range$7.is(candidate.range);
+			return Is$2.objectLiteral(candidate) && Is$2.string(candidate.newText) && Range$9.is(candidate.range);
 		}
 		TextEdit.is = is;
-	})(TextEdit$4 || (TextEdit$4 = {}));
+	})(TextEdit$6 || (TextEdit$6 = {}));
 	(function(ChangeAnnotation) {
 		function create(label, needsConfirmation, description) {
 			const result = { label };
@@ -3656,17 +3656,17 @@ var init_main = __esmMin((() => {
 		ChangeAnnotation.create = create;
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Is.string(candidate.label) && (Is.boolean(candidate.needsConfirmation) || candidate.needsConfirmation === void 0) && (Is.string(candidate.description) || candidate.description === void 0);
+			return Is$2.objectLiteral(candidate) && Is$2.string(candidate.label) && (Is$2.boolean(candidate.needsConfirmation) || candidate.needsConfirmation === void 0) && (Is$2.string(candidate.description) || candidate.description === void 0);
 		}
 		ChangeAnnotation.is = is;
-	})(ChangeAnnotation || (ChangeAnnotation = {}));
+	})(ChangeAnnotation$2 || (ChangeAnnotation$2 = {}));
 	(function(ChangeAnnotationIdentifier) {
 		function is(value) {
 			const candidate = value;
-			return Is.string(candidate);
+			return Is$2.string(candidate);
 		}
 		ChangeAnnotationIdentifier.is = is;
-	})(ChangeAnnotationIdentifier || (ChangeAnnotationIdentifier = {}));
+	})(ChangeAnnotationIdentifier$2 || (ChangeAnnotationIdentifier$2 = {}));
 	(function(AnnotatedTextEdit) {
 		/**
 		* Creates an annotated replace text edit.
@@ -3717,10 +3717,10 @@ var init_main = __esmMin((() => {
 		AnnotatedTextEdit.del = del;
 		function is(value) {
 			const candidate = value;
-			return TextEdit$4.is(candidate) && (ChangeAnnotation.is(candidate.annotationId) || ChangeAnnotationIdentifier.is(candidate.annotationId));
+			return TextEdit$6.is(candidate) && (ChangeAnnotation$2.is(candidate.annotationId) || ChangeAnnotationIdentifier$2.is(candidate.annotationId));
 		}
 		AnnotatedTextEdit.is = is;
-	})(AnnotatedTextEdit || (AnnotatedTextEdit = {}));
+	})(AnnotatedTextEdit$2 || (AnnotatedTextEdit$2 = {}));
 	(function(TextDocumentEdit) {
 		/**
 		* Creates a new `TextDocumentEdit`
@@ -3734,10 +3734,10 @@ var init_main = __esmMin((() => {
 		TextDocumentEdit.create = create;
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && OptionalVersionedTextDocumentIdentifier.is(candidate.textDocument) && Array.isArray(candidate.edits);
+			return Is$2.defined(candidate) && OptionalVersionedTextDocumentIdentifier$2.is(candidate.textDocument) && Array.isArray(candidate.edits);
 		}
 		TextDocumentEdit.is = is;
-	})(TextDocumentEdit || (TextDocumentEdit = {}));
+	})(TextDocumentEdit$2 || (TextDocumentEdit$2 = {}));
 	(function(CreateFile) {
 		function create(uri, options, annotation) {
 			const result = {
@@ -3751,10 +3751,10 @@ var init_main = __esmMin((() => {
 		CreateFile.create = create;
 		function is(value) {
 			const candidate = value;
-			return candidate && candidate.kind === "create" && Is.string(candidate.uri) && (candidate.options === void 0 || (candidate.options.overwrite === void 0 || Is.boolean(candidate.options.overwrite)) && (candidate.options.ignoreIfExists === void 0 || Is.boolean(candidate.options.ignoreIfExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier.is(candidate.annotationId));
+			return candidate && candidate.kind === "create" && Is$2.string(candidate.uri) && (candidate.options === void 0 || (candidate.options.overwrite === void 0 || Is$2.boolean(candidate.options.overwrite)) && (candidate.options.ignoreIfExists === void 0 || Is$2.boolean(candidate.options.ignoreIfExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier$2.is(candidate.annotationId));
 		}
 		CreateFile.is = is;
-	})(CreateFile || (CreateFile = {}));
+	})(CreateFile$2 || (CreateFile$2 = {}));
 	(function(RenameFile) {
 		function create(oldUri, newUri, options, annotation) {
 			const result = {
@@ -3769,10 +3769,10 @@ var init_main = __esmMin((() => {
 		RenameFile.create = create;
 		function is(value) {
 			const candidate = value;
-			return candidate && candidate.kind === "rename" && Is.string(candidate.oldUri) && Is.string(candidate.newUri) && (candidate.options === void 0 || (candidate.options.overwrite === void 0 || Is.boolean(candidate.options.overwrite)) && (candidate.options.ignoreIfExists === void 0 || Is.boolean(candidate.options.ignoreIfExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier.is(candidate.annotationId));
+			return candidate && candidate.kind === "rename" && Is$2.string(candidate.oldUri) && Is$2.string(candidate.newUri) && (candidate.options === void 0 || (candidate.options.overwrite === void 0 || Is$2.boolean(candidate.options.overwrite)) && (candidate.options.ignoreIfExists === void 0 || Is$2.boolean(candidate.options.ignoreIfExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier$2.is(candidate.annotationId));
 		}
 		RenameFile.is = is;
-	})(RenameFile || (RenameFile = {}));
+	})(RenameFile$2 || (RenameFile$2 = {}));
 	(function(DeleteFile) {
 		function create(uri, options, annotation) {
 			const result = {
@@ -3786,20 +3786,20 @@ var init_main = __esmMin((() => {
 		DeleteFile.create = create;
 		function is(value) {
 			const candidate = value;
-			return candidate && candidate.kind === "delete" && Is.string(candidate.uri) && (candidate.options === void 0 || (candidate.options.recursive === void 0 || Is.boolean(candidate.options.recursive)) && (candidate.options.ignoreIfNotExists === void 0 || Is.boolean(candidate.options.ignoreIfNotExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier.is(candidate.annotationId));
+			return candidate && candidate.kind === "delete" && Is$2.string(candidate.uri) && (candidate.options === void 0 || (candidate.options.recursive === void 0 || Is$2.boolean(candidate.options.recursive)) && (candidate.options.ignoreIfNotExists === void 0 || Is$2.boolean(candidate.options.ignoreIfNotExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier$2.is(candidate.annotationId));
 		}
 		DeleteFile.is = is;
-	})(DeleteFile || (DeleteFile = {}));
+	})(DeleteFile$2 || (DeleteFile$2 = {}));
 	(function(WorkspaceEdit) {
 		function is(value) {
 			const candidate = value;
 			return candidate && (candidate.changes !== void 0 || candidate.documentChanges !== void 0) && (candidate.documentChanges === void 0 || candidate.documentChanges.every((change) => {
-				if (Is.string(change.kind)) return CreateFile.is(change) || RenameFile.is(change) || DeleteFile.is(change);
-				else return TextDocumentEdit.is(change);
+				if (Is$2.string(change.kind)) return CreateFile$2.is(change) || RenameFile$2.is(change) || DeleteFile$2.is(change);
+				else return TextDocumentEdit$2.is(change);
 			}));
 		}
 		WorkspaceEdit.is = is;
-	})(WorkspaceEdit$1 || (WorkspaceEdit$1 = {}));
+	})(WorkspaceEdit$3 || (WorkspaceEdit$3 = {}));
 	TextEditChangeImpl = class {
 		constructor(edits, changeAnnotations) {
 			this.edits = edits;
@@ -3808,14 +3808,14 @@ var init_main = __esmMin((() => {
 		insert(position, newText, annotation) {
 			let edit;
 			let id;
-			if (annotation === void 0) edit = TextEdit$4.insert(position, newText);
-			else if (ChangeAnnotationIdentifier.is(annotation)) {
+			if (annotation === void 0) edit = TextEdit$6.insert(position, newText);
+			else if (ChangeAnnotationIdentifier$2.is(annotation)) {
 				id = annotation;
-				edit = AnnotatedTextEdit.insert(position, newText, annotation);
+				edit = AnnotatedTextEdit$2.insert(position, newText, annotation);
 			} else {
 				this.assertChangeAnnotations(this.changeAnnotations);
 				id = this.changeAnnotations.manage(annotation);
-				edit = AnnotatedTextEdit.insert(position, newText, id);
+				edit = AnnotatedTextEdit$2.insert(position, newText, id);
 			}
 			this.edits.push(edit);
 			if (id !== void 0) return id;
@@ -3823,14 +3823,14 @@ var init_main = __esmMin((() => {
 		replace(range, newText, annotation) {
 			let edit;
 			let id;
-			if (annotation === void 0) edit = TextEdit$4.replace(range, newText);
-			else if (ChangeAnnotationIdentifier.is(annotation)) {
+			if (annotation === void 0) edit = TextEdit$6.replace(range, newText);
+			else if (ChangeAnnotationIdentifier$2.is(annotation)) {
 				id = annotation;
-				edit = AnnotatedTextEdit.replace(range, newText, annotation);
+				edit = AnnotatedTextEdit$2.replace(range, newText, annotation);
 			} else {
 				this.assertChangeAnnotations(this.changeAnnotations);
 				id = this.changeAnnotations.manage(annotation);
-				edit = AnnotatedTextEdit.replace(range, newText, id);
+				edit = AnnotatedTextEdit$2.replace(range, newText, id);
 			}
 			this.edits.push(edit);
 			if (id !== void 0) return id;
@@ -3838,14 +3838,14 @@ var init_main = __esmMin((() => {
 		delete(range, annotation) {
 			let edit;
 			let id;
-			if (annotation === void 0) edit = TextEdit$4.del(range);
-			else if (ChangeAnnotationIdentifier.is(annotation)) {
+			if (annotation === void 0) edit = TextEdit$6.del(range);
+			else if (ChangeAnnotationIdentifier$2.is(annotation)) {
 				id = annotation;
-				edit = AnnotatedTextEdit.del(range, annotation);
+				edit = AnnotatedTextEdit$2.del(range, annotation);
 			} else {
 				this.assertChangeAnnotations(this.changeAnnotations);
 				id = this.changeAnnotations.manage(annotation);
-				edit = AnnotatedTextEdit.del(range, id);
+				edit = AnnotatedTextEdit$2.del(range, id);
 			}
 			this.edits.push(edit);
 			if (id !== void 0) return id;
@@ -3866,10 +3866,10 @@ var init_main = __esmMin((() => {
 	(function(SnippetTextEdit) {
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Range$7.is(candidate.range) && StringValue.isSnippet(candidate.snippet) && (candidate.annotationId === void 0 || ChangeAnnotation.is(candidate.annotationId) || ChangeAnnotationIdentifier.is(candidate.annotationId));
+			return Is$2.objectLiteral(candidate) && Range$9.is(candidate.range) && StringValue$2.isSnippet(candidate.snippet) && (candidate.annotationId === void 0 || ChangeAnnotation$2.is(candidate.annotationId) || ChangeAnnotationIdentifier$2.is(candidate.annotationId));
 		}
 		SnippetTextEdit.is = is;
-	})(SnippetTextEdit || (SnippetTextEdit = {}));
+	})(SnippetTextEdit$2 || (SnippetTextEdit$2 = {}));
 	ChangeAnnotations = class {
 		constructor(annotations) {
 			this._annotations = annotations === void 0 ? Object.create(null) : annotations;
@@ -3884,7 +3884,7 @@ var init_main = __esmMin((() => {
 		}
 		manage(idOrAnnotation, annotation) {
 			let id;
-			if (ChangeAnnotationIdentifier.is(idOrAnnotation)) id = idOrAnnotation;
+			if (ChangeAnnotationIdentifier$2.is(idOrAnnotation)) id = idOrAnnotation;
 			else {
 				id = this.nextId();
 				annotation = idOrAnnotation;
@@ -3909,7 +3909,7 @@ var init_main = __esmMin((() => {
 					this._changeAnnotations = new ChangeAnnotations(workspaceEdit.changeAnnotations);
 					workspaceEdit.changeAnnotations = this._changeAnnotations.all();
 					workspaceEdit.documentChanges.forEach((change) => {
-						if (TextDocumentEdit.is(change)) {
+						if (TextDocumentEdit$2.is(change)) {
 							const textEditChange = new TextEditChangeImpl(change.edits, this._changeAnnotations);
 							this._textEditChanges[change.textDocument.uri] = textEditChange;
 						}
@@ -3933,7 +3933,7 @@ var init_main = __esmMin((() => {
 			return this._workspaceEdit;
 		}
 		getTextEditChange(key) {
-			if (OptionalVersionedTextDocumentIdentifier.is(key)) {
+			if (OptionalVersionedTextDocumentIdentifier$2.is(key)) {
 				this.initDocumentChanges();
 				if (this._workspaceEdit.documentChanges === void 0) throw new Error("Workspace edit is not configured for document changes.");
 				const textDocument = {
@@ -3979,14 +3979,14 @@ var init_main = __esmMin((() => {
 			this.initDocumentChanges();
 			if (this._workspaceEdit.documentChanges === void 0) throw new Error("Workspace edit is not configured for document changes.");
 			let annotation;
-			if (ChangeAnnotation.is(optionsOrAnnotation) || ChangeAnnotationIdentifier.is(optionsOrAnnotation)) annotation = optionsOrAnnotation;
+			if (ChangeAnnotation$2.is(optionsOrAnnotation) || ChangeAnnotationIdentifier$2.is(optionsOrAnnotation)) annotation = optionsOrAnnotation;
 			else options = optionsOrAnnotation;
 			let operation;
 			let id;
-			if (annotation === void 0) operation = CreateFile.create(uri, options);
+			if (annotation === void 0) operation = CreateFile$2.create(uri, options);
 			else {
-				id = ChangeAnnotationIdentifier.is(annotation) ? annotation : this._changeAnnotations.manage(annotation);
-				operation = CreateFile.create(uri, options, id);
+				id = ChangeAnnotationIdentifier$2.is(annotation) ? annotation : this._changeAnnotations.manage(annotation);
+				operation = CreateFile$2.create(uri, options, id);
 			}
 			this._workspaceEdit.documentChanges.push(operation);
 			if (id !== void 0) return id;
@@ -3995,14 +3995,14 @@ var init_main = __esmMin((() => {
 			this.initDocumentChanges();
 			if (this._workspaceEdit.documentChanges === void 0) throw new Error("Workspace edit is not configured for document changes.");
 			let annotation;
-			if (ChangeAnnotation.is(optionsOrAnnotation) || ChangeAnnotationIdentifier.is(optionsOrAnnotation)) annotation = optionsOrAnnotation;
+			if (ChangeAnnotation$2.is(optionsOrAnnotation) || ChangeAnnotationIdentifier$2.is(optionsOrAnnotation)) annotation = optionsOrAnnotation;
 			else options = optionsOrAnnotation;
 			let operation;
 			let id;
-			if (annotation === void 0) operation = RenameFile.create(oldUri, newUri, options);
+			if (annotation === void 0) operation = RenameFile$2.create(oldUri, newUri, options);
 			else {
-				id = ChangeAnnotationIdentifier.is(annotation) ? annotation : this._changeAnnotations.manage(annotation);
-				operation = RenameFile.create(oldUri, newUri, options, id);
+				id = ChangeAnnotationIdentifier$2.is(annotation) ? annotation : this._changeAnnotations.manage(annotation);
+				operation = RenameFile$2.create(oldUri, newUri, options, id);
 			}
 			this._workspaceEdit.documentChanges.push(operation);
 			if (id !== void 0) return id;
@@ -4011,14 +4011,14 @@ var init_main = __esmMin((() => {
 			this.initDocumentChanges();
 			if (this._workspaceEdit.documentChanges === void 0) throw new Error("Workspace edit is not configured for document changes.");
 			let annotation;
-			if (ChangeAnnotation.is(optionsOrAnnotation) || ChangeAnnotationIdentifier.is(optionsOrAnnotation)) annotation = optionsOrAnnotation;
+			if (ChangeAnnotation$2.is(optionsOrAnnotation) || ChangeAnnotationIdentifier$2.is(optionsOrAnnotation)) annotation = optionsOrAnnotation;
 			else options = optionsOrAnnotation;
 			let operation;
 			let id;
-			if (annotation === void 0) operation = DeleteFile.create(uri, options);
+			if (annotation === void 0) operation = DeleteFile$2.create(uri, options);
 			else {
-				id = ChangeAnnotationIdentifier.is(annotation) ? annotation : this._changeAnnotations.manage(annotation);
-				operation = DeleteFile.create(uri, options, id);
+				id = ChangeAnnotationIdentifier$2.is(annotation) ? annotation : this._changeAnnotations.manage(annotation);
+				operation = DeleteFile$2.create(uri, options, id);
 			}
 			this._workspaceEdit.documentChanges.push(operation);
 			if (id !== void 0) return id;
@@ -4038,10 +4038,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Is.string(candidate.uri);
+			return Is$2.defined(candidate) && Is$2.string(candidate.uri);
 		}
 		TextDocumentIdentifier.is = is;
-	})(TextDocumentIdentifier$1 || (TextDocumentIdentifier$1 = {}));
+	})(TextDocumentIdentifier$3 || (TextDocumentIdentifier$3 = {}));
 	(function(VersionedTextDocumentIdentifier) {
 		/**
 		* Creates a new VersionedTextDocumentIdentifier literal.
@@ -4060,10 +4060,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Is.string(candidate.uri) && Is.integer(candidate.version);
+			return Is$2.defined(candidate) && Is$2.string(candidate.uri) && Is$2.integer(candidate.version);
 		}
 		VersionedTextDocumentIdentifier.is = is;
-	})(VersionedTextDocumentIdentifier || (VersionedTextDocumentIdentifier = {}));
+	})(VersionedTextDocumentIdentifier$2 || (VersionedTextDocumentIdentifier$2 = {}));
 	(function(OptionalVersionedTextDocumentIdentifier) {
 		/**
 		* Creates a new OptionalVersionedTextDocumentIdentifier literal.
@@ -4082,10 +4082,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Is.string(candidate.uri) && (candidate.version === null || Is.integer(candidate.version));
+			return Is$2.defined(candidate) && Is$2.string(candidate.uri) && (candidate.version === null || Is$2.integer(candidate.version));
 		}
 		OptionalVersionedTextDocumentIdentifier.is = is;
-	})(OptionalVersionedTextDocumentIdentifier || (OptionalVersionedTextDocumentIdentifier = {}));
+	})(OptionalVersionedTextDocumentIdentifier$2 || (OptionalVersionedTextDocumentIdentifier$2 = {}));
 	(function(LanguageKind) {
 		LanguageKind.ABAP = "abap";
 		LanguageKind.WindowsBat = "bat";
@@ -4158,7 +4158,7 @@ var init_main = __esmMin((() => {
 		LanguageKind.XML = "xml";
 		LanguageKind.XSL = "xsl";
 		LanguageKind.YAML = "yaml";
-	})(LanguageKind || (LanguageKind = {}));
+	})(LanguageKind$2 || (LanguageKind$2 = {}));
 	(function(TextDocumentItem) {
 		/**
 		* Creates a new TextDocumentItem literal.
@@ -4181,10 +4181,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Is.string(candidate.uri) && Is.string(candidate.languageId) && Is.integer(candidate.version) && Is.string(candidate.text);
+			return Is$2.defined(candidate) && Is$2.string(candidate.uri) && Is$2.string(candidate.languageId) && Is$2.integer(candidate.version) && Is$2.string(candidate.text);
 		}
 		TextDocumentItem.is = is;
-	})(TextDocumentItem || (TextDocumentItem = {}));
+	})(TextDocumentItem$2 || (TextDocumentItem$2 = {}));
 	(function(MarkupKind) {
 		/**
 		* Plain text is supported as a content format
@@ -4202,17 +4202,17 @@ var init_main = __esmMin((() => {
 			return candidate === MarkupKind.PlainText || candidate === MarkupKind.Markdown;
 		}
 		MarkupKind.is = is;
-	})(MarkupKind$1 || (MarkupKind$1 = {}));
+	})(MarkupKind$3 || (MarkupKind$3 = {}));
 	(function(MarkupContent) {
 		/**
 		* Checks whether the given value conforms to the {@link MarkupContent} interface.
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(value) && MarkupKind$1.is(candidate.kind) && Is.string(candidate.value);
+			return Is$2.objectLiteral(value) && MarkupKind$3.is(candidate.kind) && Is$2.string(candidate.value);
 		}
 		MarkupContent.is = is;
-	})(MarkupContent || (MarkupContent = {}));
+	})(MarkupContent$2 || (MarkupContent$2 = {}));
 	(function(CompletionItemKind) {
 		CompletionItemKind.Text = 1;
 		CompletionItemKind.Method = 2;
@@ -4239,7 +4239,7 @@ var init_main = __esmMin((() => {
 		CompletionItemKind.Event = 23;
 		CompletionItemKind.Operator = 24;
 		CompletionItemKind.TypeParameter = 25;
-	})(CompletionItemKind$2 || (CompletionItemKind$2 = {}));
+	})(CompletionItemKind$4 || (CompletionItemKind$4 = {}));
 	(function(InsertTextFormat) {
 		/**
 		* The primary text to be inserted is treated as a plain string.
@@ -4256,13 +4256,13 @@ var init_main = __esmMin((() => {
 		* See also: https://microsoft.github.io/language-server-protocol/specifications/specification-current/#snippet_syntax
 		*/
 		InsertTextFormat.Snippet = 2;
-	})(InsertTextFormat || (InsertTextFormat = {}));
+	})(InsertTextFormat$2 || (InsertTextFormat$2 = {}));
 	(function(CompletionItemTag) {
 		/**
 		* Render a completion as obsolete, usually using a strike-out.
 		*/
 		CompletionItemTag.Deprecated = 1;
-	})(CompletionItemTag || (CompletionItemTag = {}));
+	})(CompletionItemTag$2 || (CompletionItemTag$2 = {}));
 	(function(InsertReplaceEdit) {
 		/**
 		* Creates a new insert / replace edit
@@ -4280,10 +4280,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return candidate && Is.string(candidate.newText) && Range$7.is(candidate.insert) && Range$7.is(candidate.replace);
+			return candidate && Is$2.string(candidate.newText) && Range$9.is(candidate.insert) && Range$9.is(candidate.replace);
 		}
 		InsertReplaceEdit.is = is;
-	})(InsertReplaceEdit || (InsertReplaceEdit = {}));
+	})(InsertReplaceEdit$2 || (InsertReplaceEdit$2 = {}));
 	(function(InsertTextMode) {
 		/**
 		* The insertion or replace strings is taken as it is. If the
@@ -4303,7 +4303,7 @@ var init_main = __esmMin((() => {
 		* following lines inserted will be indented using 2 tabs as well.
 		*/
 		InsertTextMode.adjustIndentation = 2;
-	})(InsertTextMode || (InsertTextMode = {}));
+	})(InsertTextMode$2 || (InsertTextMode$2 = {}));
 	(function(ApplyKind) {
 		/**
 		* The value from the individual item (if provided and not `null`) will be
@@ -4317,14 +4317,14 @@ var init_main = __esmMin((() => {
 		* that supports merging.
 		*/
 		ApplyKind.Merge = 2;
-	})(ApplyKind || (ApplyKind = {}));
+	})(ApplyKind$2 || (ApplyKind$2 = {}));
 	(function(CompletionItemLabelDetails) {
 		function is(value) {
 			const candidate = value;
-			return candidate && (Is.string(candidate.detail) || candidate.detail === void 0) && (Is.string(candidate.description) || candidate.description === void 0);
+			return candidate && (Is$2.string(candidate.detail) || candidate.detail === void 0) && (Is$2.string(candidate.description) || candidate.description === void 0);
 		}
 		CompletionItemLabelDetails.is = is;
-	})(CompletionItemLabelDetails || (CompletionItemLabelDetails = {}));
+	})(CompletionItemLabelDetails$2 || (CompletionItemLabelDetails$2 = {}));
 	(function(CompletionItem) {
 		/**
 		* Create a completion item and seed it with a label.
@@ -4334,7 +4334,7 @@ var init_main = __esmMin((() => {
 			return { label };
 		}
 		CompletionItem.create = create;
-	})(CompletionItem$1 || (CompletionItem$1 = {}));
+	})(CompletionItem$3 || (CompletionItem$3 = {}));
 	(function(CompletionList) {
 		/**
 		* Creates a new completion list.
@@ -4349,7 +4349,7 @@ var init_main = __esmMin((() => {
 			};
 		}
 		CompletionList.create = create;
-	})(CompletionList$2 || (CompletionList$2 = {}));
+	})(CompletionList$4 || (CompletionList$4 = {}));
 	(function(MarkedString) {
 		/**
 		* Creates a marked string from plain text.
@@ -4365,20 +4365,20 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.string(candidate) || Is.objectLiteral(candidate) && Is.string(candidate.language) && Is.string(candidate.value);
+			return Is$2.string(candidate) || Is$2.objectLiteral(candidate) && Is$2.string(candidate.language) && Is$2.string(candidate.value);
 		}
 		MarkedString.is = is;
-	})(MarkedString || (MarkedString = {}));
+	})(MarkedString$2 || (MarkedString$2 = {}));
 	(function(Hover) {
 		/**
 		* Checks whether the given value conforms to the {@link Hover} interface.
 		*/
 		function is(value) {
 			const candidate = value;
-			return !!candidate && Is.objectLiteral(candidate) && (MarkupContent.is(candidate.contents) || MarkedString.is(candidate.contents) || Is.typedArray(candidate.contents, MarkedString.is)) && (value.range === void 0 || Range$7.is(value.range));
+			return !!candidate && Is$2.objectLiteral(candidate) && (MarkupContent$2.is(candidate.contents) || MarkedString$2.is(candidate.contents) || Is$2.typedArray(candidate.contents, MarkedString$2.is)) && (value.range === void 0 || Range$9.is(value.range));
 		}
 		Hover.is = is;
-	})(Hover$1 || (Hover$1 = {}));
+	})(Hover$3 || (Hover$3 = {}));
 	(function(ParameterInformation) {
 		/**
 		* Creates a new parameter information literal.
@@ -4393,17 +4393,17 @@ var init_main = __esmMin((() => {
 			} : { label };
 		}
 		ParameterInformation.create = create;
-	})(ParameterInformation$1 || (ParameterInformation$1 = {}));
+	})(ParameterInformation$3 || (ParameterInformation$3 = {}));
 	(function(SignatureInformation) {
 		function create(label, documentation, ...parameters) {
 			const result = { label };
-			if (Is.defined(documentation)) result.documentation = documentation;
-			if (Is.defined(parameters)) result.parameters = parameters;
+			if (Is$2.defined(documentation)) result.documentation = documentation;
+			if (Is$2.defined(parameters)) result.parameters = parameters;
 			else result.parameters = [];
 			return result;
 		}
 		SignatureInformation.create = create;
-	})(SignatureInformation$1 || (SignatureInformation$1 = {}));
+	})(SignatureInformation$3 || (SignatureInformation$3 = {}));
 	(function(DocumentHighlightKind) {
 		/**
 		* A textual occurrence.
@@ -4417,7 +4417,7 @@ var init_main = __esmMin((() => {
 		* Write-access of a symbol, like writing to a variable.
 		*/
 		DocumentHighlightKind.Write = 3;
-	})(DocumentHighlightKind$2 || (DocumentHighlightKind$2 = {}));
+	})(DocumentHighlightKind$4 || (DocumentHighlightKind$4 = {}));
 	(function(DocumentHighlight) {
 		/**
 		* Create a DocumentHighlight object.
@@ -4426,11 +4426,11 @@ var init_main = __esmMin((() => {
 		*/
 		function create(range, kind) {
 			const result = { range };
-			if (Is.number(kind)) result.kind = kind;
+			if (Is$2.number(kind)) result.kind = kind;
 			return result;
 		}
 		DocumentHighlight.create = create;
-	})(DocumentHighlight$1 || (DocumentHighlight$1 = {}));
+	})(DocumentHighlight$3 || (DocumentHighlight$3 = {}));
 	(function(SymbolKind) {
 		SymbolKind.File = 1;
 		SymbolKind.Module = 2;
@@ -4458,13 +4458,13 @@ var init_main = __esmMin((() => {
 		SymbolKind.Event = 24;
 		SymbolKind.Operator = 25;
 		SymbolKind.TypeParameter = 26;
-	})(SymbolKind$2 || (SymbolKind$2 = {}));
+	})(SymbolKind$4 || (SymbolKind$4 = {}));
 	(function(SymbolTag) {
 		/**
 		* Render a symbol as obsolete, usually using a strike-out.
 		*/
 		SymbolTag.Deprecated = 1;
-	})(SymbolTag || (SymbolTag = {}));
+	})(SymbolTag$2 || (SymbolTag$2 = {}));
 	(function(SymbolInformation) {
 		/**
 		* Creates a new symbol information literal.
@@ -4488,7 +4488,7 @@ var init_main = __esmMin((() => {
 			return result;
 		}
 		SymbolInformation.create = create;
-	})(SymbolInformation$1 || (SymbolInformation$1 = {}));
+	})(SymbolInformation$3 || (SymbolInformation$3 = {}));
 	(function(WorkspaceSymbol) {
 		/**
 		* Create a new workspace symbol.
@@ -4514,7 +4514,7 @@ var init_main = __esmMin((() => {
 			};
 		}
 		WorkspaceSymbol.create = create;
-	})(WorkspaceSymbol || (WorkspaceSymbol = {}));
+	})(WorkspaceSymbol$2 || (WorkspaceSymbol$2 = {}));
 	(function(DocumentSymbol) {
 		/**
 		* Creates a new symbol information literal.
@@ -4543,10 +4543,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return candidate && Is.string(candidate.name) && Is.number(candidate.kind) && Range$7.is(candidate.range) && Range$7.is(candidate.selectionRange) && (candidate.detail === void 0 || Is.string(candidate.detail)) && (candidate.deprecated === void 0 || Is.boolean(candidate.deprecated)) && (candidate.children === void 0 || Array.isArray(candidate.children)) && (candidate.tags === void 0 || Array.isArray(candidate.tags));
+			return candidate && Is$2.string(candidate.name) && Is$2.number(candidate.kind) && Range$9.is(candidate.range) && Range$9.is(candidate.selectionRange) && (candidate.detail === void 0 || Is$2.string(candidate.detail)) && (candidate.deprecated === void 0 || Is$2.boolean(candidate.deprecated)) && (candidate.children === void 0 || Array.isArray(candidate.children)) && (candidate.tags === void 0 || Array.isArray(candidate.tags));
 		}
 		DocumentSymbol.is = is;
-	})(DocumentSymbol || (DocumentSymbol = {}));
+	})(DocumentSymbol$2 || (DocumentSymbol$2 = {}));
 	(function(CodeActionKind) {
 		/**
 		* Empty kind.
@@ -4635,7 +4635,7 @@ var init_main = __esmMin((() => {
 		* @since 3.18.0
 		*/
 		CodeActionKind.Notebook = "notebook";
-	})(CodeActionKind || (CodeActionKind = {}));
+	})(CodeActionKind$2 || (CodeActionKind$2 = {}));
 	(function(CodeActionTriggerKind) {
 		/**
 		* Code actions were explicitly requested by the user or by an extension.
@@ -4648,7 +4648,7 @@ var init_main = __esmMin((() => {
 		* also be triggered when file content changes.
 		*/
 		CodeActionTriggerKind.Automatic = 2;
-	})(CodeActionTriggerKind || (CodeActionTriggerKind = {}));
+	})(CodeActionTriggerKind$2 || (CodeActionTriggerKind$2 = {}));
 	(function(CodeActionContext) {
 		/**
 		* Creates a new CodeActionContext literal.
@@ -4665,10 +4665,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Is.typedArray(candidate.diagnostics, Diagnostic$1.is) && (candidate.only === void 0 || Is.typedArray(candidate.only, Is.string)) && (candidate.triggerKind === void 0 || candidate.triggerKind === CodeActionTriggerKind.Invoked || candidate.triggerKind === CodeActionTriggerKind.Automatic);
+			return Is$2.defined(candidate) && Is$2.typedArray(candidate.diagnostics, Diagnostic$3.is) && (candidate.only === void 0 || Is$2.typedArray(candidate.only, Is$2.string)) && (candidate.triggerKind === void 0 || candidate.triggerKind === CodeActionTriggerKind$2.Invoked || candidate.triggerKind === CodeActionTriggerKind$2.Automatic);
 		}
 		CodeActionContext.is = is;
-	})(CodeActionContext || (CodeActionContext = {}));
+	})(CodeActionContext$2 || (CodeActionContext$2 = {}));
 	(function(CodeActionTag) {
 		/**
 		* Marks the code action as LLM-generated.
@@ -4678,10 +4678,10 @@ var init_main = __esmMin((() => {
 		* Checks whether the given literal conforms to the {@link CodeActionTag} interface.
 		*/
 		function is(value) {
-			return Is.defined(value) && value === CodeActionTag.LLMGenerated;
+			return Is$2.defined(value) && value === CodeActionTag.LLMGenerated;
 		}
 		CodeActionTag.is = is;
-	})(CodeActionTag || (CodeActionTag = {}));
+	})(CodeActionTag$2 || (CodeActionTag$2 = {}));
 	(function(CodeAction) {
 		function create(title, kindOrCommandOrEdit, kind) {
 			const result = { title };
@@ -4689,7 +4689,7 @@ var init_main = __esmMin((() => {
 			if (typeof kindOrCommandOrEdit === "string") {
 				checkKind = false;
 				result.kind = kindOrCommandOrEdit;
-			} else if (Command.is(kindOrCommandOrEdit)) result.command = kindOrCommandOrEdit;
+			} else if (Command$2.is(kindOrCommandOrEdit)) result.command = kindOrCommandOrEdit;
 			else result.edit = kindOrCommandOrEdit;
 			if (checkKind && kind !== void 0) result.kind = kind;
 			return result;
@@ -4697,17 +4697,17 @@ var init_main = __esmMin((() => {
 		CodeAction.create = create;
 		function is(value) {
 			const candidate = value;
-			return candidate && Is.string(candidate.title) && (candidate.diagnostics === void 0 || Is.typedArray(candidate.diagnostics, Diagnostic$1.is)) && (candidate.kind === void 0 || Is.string(candidate.kind)) && (candidate.edit !== void 0 || candidate.command !== void 0) && (candidate.command === void 0 || Command.is(candidate.command)) && (candidate.isPreferred === void 0 || Is.boolean(candidate.isPreferred)) && (candidate.edit === void 0 || WorkspaceEdit$1.is(candidate.edit)) && (candidate.tags === void 0 || Is.typedArray(candidate.tags, CodeActionTag.is));
+			return candidate && Is$2.string(candidate.title) && (candidate.diagnostics === void 0 || Is$2.typedArray(candidate.diagnostics, Diagnostic$3.is)) && (candidate.kind === void 0 || Is$2.string(candidate.kind)) && (candidate.edit !== void 0 || candidate.command !== void 0) && (candidate.command === void 0 || Command$2.is(candidate.command)) && (candidate.isPreferred === void 0 || Is$2.boolean(candidate.isPreferred)) && (candidate.edit === void 0 || WorkspaceEdit$3.is(candidate.edit)) && (candidate.tags === void 0 || Is$2.typedArray(candidate.tags, CodeActionTag$2.is));
 		}
 		CodeAction.is = is;
-	})(CodeAction || (CodeAction = {}));
+	})(CodeAction$2 || (CodeAction$2 = {}));
 	(function(CodeLens) {
 		/**
 		* Creates a new CodeLens literal.
 		*/
 		function create(range, data) {
 			const result = { range };
-			if (Is.defined(data)) result.data = data;
+			if (Is$2.defined(data)) result.data = data;
 			return result;
 		}
 		CodeLens.create = create;
@@ -4716,10 +4716,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Range$7.is(candidate.range) && (Is.undefined(candidate.command) || Command.is(candidate.command));
+			return Is$2.defined(candidate) && Range$9.is(candidate.range) && (Is$2.undefined(candidate.command) || Command$2.is(candidate.command));
 		}
 		CodeLens.is = is;
-	})(CodeLens || (CodeLens = {}));
+	})(CodeLens$2 || (CodeLens$2 = {}));
 	(function(FormattingOptions) {
 		/**
 		* Creates a new FormattingOptions literal.
@@ -4736,10 +4736,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Is.uinteger(candidate.tabSize) && Is.boolean(candidate.insertSpaces);
+			return Is$2.defined(candidate) && Is$2.uinteger(candidate.tabSize) && Is$2.boolean(candidate.insertSpaces);
 		}
 		FormattingOptions.is = is;
-	})(FormattingOptions$1 || (FormattingOptions$1 = {}));
+	})(FormattingOptions$3 || (FormattingOptions$3 = {}));
 	(function(DocumentLink) {
 		/**
 		* Creates a new DocumentLink literal.
@@ -4757,10 +4757,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Range$7.is(candidate.range) && (Is.undefined(candidate.target) || Is.string(candidate.target));
+			return Is$2.defined(candidate) && Range$9.is(candidate.range) && (Is$2.undefined(candidate.target) || Is$2.string(candidate.target));
 		}
 		DocumentLink.is = is;
-	})(DocumentLink$1 || (DocumentLink$1 = {}));
+	})(DocumentLink$3 || (DocumentLink$3 = {}));
 	(function(SelectionRange) {
 		/**
 		* Creates a new SelectionRange
@@ -4776,10 +4776,10 @@ var init_main = __esmMin((() => {
 		SelectionRange.create = create;
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Range$7.is(candidate.range) && (candidate.parent === void 0 || SelectionRange.is(candidate.parent));
+			return Is$2.objectLiteral(candidate) && Range$9.is(candidate.range) && (candidate.parent === void 0 || SelectionRange.is(candidate.parent));
 		}
 		SelectionRange.is = is;
-	})(SelectionRange$3 || (SelectionRange$3 = {}));
+	})(SelectionRange$5 || (SelectionRange$5 = {}));
 	(function(SemanticTokenTypes) {
 		SemanticTokenTypes["namespace"] = "namespace";
 		/**
@@ -4815,7 +4815,7 @@ var init_main = __esmMin((() => {
 		* @since 3.18.0
 		*/
 		SemanticTokenTypes["label"] = "label";
-	})(SemanticTokenTypes || (SemanticTokenTypes = {}));
+	})(SemanticTokenTypes$2 || (SemanticTokenTypes$2 = {}));
 	(function(SemanticTokenModifiers) {
 		SemanticTokenModifiers["declaration"] = "declaration";
 		SemanticTokenModifiers["definition"] = "definition";
@@ -4827,14 +4827,14 @@ var init_main = __esmMin((() => {
 		SemanticTokenModifiers["modification"] = "modification";
 		SemanticTokenModifiers["documentation"] = "documentation";
 		SemanticTokenModifiers["defaultLibrary"] = "defaultLibrary";
-	})(SemanticTokenModifiers || (SemanticTokenModifiers = {}));
+	})(SemanticTokenModifiers$2 || (SemanticTokenModifiers$2 = {}));
 	(function(SemanticTokens) {
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && (candidate.resultId === void 0 || typeof candidate.resultId === "string") && Array.isArray(candidate.data) && (candidate.data.length === 0 || typeof candidate.data[0] === "number");
+			return Is$2.objectLiteral(candidate) && (candidate.resultId === void 0 || typeof candidate.resultId === "string") && Array.isArray(candidate.data) && (candidate.data.length === 0 || typeof candidate.data[0] === "number");
 		}
 		SemanticTokens.is = is;
-	})(SemanticTokens || (SemanticTokens = {}));
+	})(SemanticTokens$2 || (SemanticTokens$2 = {}));
 	(function(InlineValueText) {
 		/**
 		* Creates a new InlineValueText literal.
@@ -4848,10 +4848,10 @@ var init_main = __esmMin((() => {
 		InlineValueText.create = create;
 		function is(value) {
 			const candidate = value;
-			return candidate !== void 0 && candidate !== null && Range$7.is(candidate.range) && Is.string(candidate.text);
+			return candidate !== void 0 && candidate !== null && Range$9.is(candidate.range) && Is$2.string(candidate.text);
 		}
 		InlineValueText.is = is;
-	})(InlineValueText || (InlineValueText = {}));
+	})(InlineValueText$2 || (InlineValueText$2 = {}));
 	(function(InlineValueVariableLookup) {
 		/**
 		* Creates a new InlineValueText literal.
@@ -4866,10 +4866,10 @@ var init_main = __esmMin((() => {
 		InlineValueVariableLookup.create = create;
 		function is(value) {
 			const candidate = value;
-			return candidate !== void 0 && candidate !== null && Range$7.is(candidate.range) && Is.boolean(candidate.caseSensitiveLookup) && (Is.string(candidate.variableName) || candidate.variableName === void 0);
+			return candidate !== void 0 && candidate !== null && Range$9.is(candidate.range) && Is$2.boolean(candidate.caseSensitiveLookup) && (Is$2.string(candidate.variableName) || candidate.variableName === void 0);
 		}
 		InlineValueVariableLookup.is = is;
-	})(InlineValueVariableLookup || (InlineValueVariableLookup = {}));
+	})(InlineValueVariableLookup$2 || (InlineValueVariableLookup$2 = {}));
 	(function(InlineValueEvaluatableExpression) {
 		/**
 		* Creates a new InlineValueEvaluatableExpression literal.
@@ -4883,10 +4883,10 @@ var init_main = __esmMin((() => {
 		InlineValueEvaluatableExpression.create = create;
 		function is(value) {
 			const candidate = value;
-			return candidate !== void 0 && candidate !== null && Range$7.is(candidate.range) && (Is.string(candidate.expression) || candidate.expression === void 0);
+			return candidate !== void 0 && candidate !== null && Range$9.is(candidate.range) && (Is$2.string(candidate.expression) || candidate.expression === void 0);
 		}
 		InlineValueEvaluatableExpression.is = is;
-	})(InlineValueEvaluatableExpression || (InlineValueEvaluatableExpression = {}));
+	})(InlineValueEvaluatableExpression$2 || (InlineValueEvaluatableExpression$2 = {}));
 	(function(InlineValueContext) {
 		/**
 		* Creates a new InlineValueContext literal.
@@ -4903,10 +4903,10 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Range$7.is(value.stoppedLocation);
+			return Is$2.defined(candidate) && Range$9.is(value.stoppedLocation);
 		}
 		InlineValueContext.is = is;
-	})(InlineValueContext || (InlineValueContext = {}));
+	})(InlineValueContext$2 || (InlineValueContext$2 = {}));
 	(function(InlayHintKind) {
 		/**
 		* An inlay hint that for a type annotation.
@@ -4920,7 +4920,7 @@ var init_main = __esmMin((() => {
 			return value === 1 || value === 2;
 		}
 		InlayHintKind.is = is;
-	})(InlayHintKind || (InlayHintKind = {}));
+	})(InlayHintKind$2 || (InlayHintKind$2 = {}));
 	(function(InlayHintLabelPart) {
 		function create(value) {
 			return { value };
@@ -4928,10 +4928,10 @@ var init_main = __esmMin((() => {
 		InlayHintLabelPart.create = create;
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && (candidate.tooltip === void 0 || Is.string(candidate.tooltip) || MarkupContent.is(candidate.tooltip)) && (candidate.location === void 0 || Location$1.is(candidate.location)) && (candidate.command === void 0 || Command.is(candidate.command));
+			return Is$2.objectLiteral(candidate) && (candidate.tooltip === void 0 || Is$2.string(candidate.tooltip) || MarkupContent$2.is(candidate.tooltip)) && (candidate.location === void 0 || Location$3.is(candidate.location)) && (candidate.command === void 0 || Command$2.is(candidate.command));
 		}
 		InlayHintLabelPart.is = is;
-	})(InlayHintLabelPart || (InlayHintLabelPart = {}));
+	})(InlayHintLabelPart$2 || (InlayHintLabelPart$2 = {}));
 	(function(InlayHint) {
 		function create(position, label, kind) {
 			const result = {
@@ -4944,10 +4944,10 @@ var init_main = __esmMin((() => {
 		InlayHint.create = create;
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Position$7.is(candidate.position) && (Is.string(candidate.label) || Is.typedArray(candidate.label, InlayHintLabelPart.is)) && (candidate.kind === void 0 || InlayHintKind.is(candidate.kind)) && candidate.textEdits === void 0 || Is.typedArray(candidate.textEdits, TextEdit$4.is) && (candidate.tooltip === void 0 || Is.string(candidate.tooltip) || MarkupContent.is(candidate.tooltip)) && (candidate.paddingLeft === void 0 || Is.boolean(candidate.paddingLeft)) && (candidate.paddingRight === void 0 || Is.boolean(candidate.paddingRight));
+			return Is$2.objectLiteral(candidate) && Position$9.is(candidate.position) && (Is$2.string(candidate.label) || Is$2.typedArray(candidate.label, InlayHintLabelPart$2.is)) && (candidate.kind === void 0 || InlayHintKind$2.is(candidate.kind)) && candidate.textEdits === void 0 || Is$2.typedArray(candidate.textEdits, TextEdit$6.is) && (candidate.tooltip === void 0 || Is$2.string(candidate.tooltip) || MarkupContent$2.is(candidate.tooltip)) && (candidate.paddingLeft === void 0 || Is$2.boolean(candidate.paddingLeft)) && (candidate.paddingRight === void 0 || Is$2.boolean(candidate.paddingRight));
 		}
 		InlayHint.is = is;
-	})(InlayHint || (InlayHint = {}));
+	})(InlayHint$2 || (InlayHint$2 = {}));
 	(function(StringValue) {
 		function createSnippet(value) {
 			return {
@@ -4958,10 +4958,10 @@ var init_main = __esmMin((() => {
 		StringValue.createSnippet = createSnippet;
 		function isSnippet(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && candidate.kind === "snippet" && Is.string(candidate.value);
+			return Is$2.objectLiteral(candidate) && candidate.kind === "snippet" && Is$2.string(candidate.value);
 		}
 		StringValue.isSnippet = isSnippet;
-	})(StringValue || (StringValue = {}));
+	})(StringValue$2 || (StringValue$2 = {}));
 	(function(InlineCompletionItem) {
 		function create(insertText, filterText, range, command) {
 			return {
@@ -4972,13 +4972,13 @@ var init_main = __esmMin((() => {
 			};
 		}
 		InlineCompletionItem.create = create;
-	})(InlineCompletionItem || (InlineCompletionItem = {}));
+	})(InlineCompletionItem$2 || (InlineCompletionItem$2 = {}));
 	(function(InlineCompletionList) {
 		function create(items) {
 			return { items };
 		}
 		InlineCompletionList.create = create;
-	})(InlineCompletionList || (InlineCompletionList = {}));
+	})(InlineCompletionList$2 || (InlineCompletionList$2 = {}));
 	(function(InlineCompletionTriggerKind) {
 		/**
 		* Completion was triggered explicitly by a user gesture.
@@ -4988,7 +4988,7 @@ var init_main = __esmMin((() => {
 		* Completion was triggered automatically while editing.
 		*/
 		InlineCompletionTriggerKind.Automatic = 2;
-	})(InlineCompletionTriggerKind || (InlineCompletionTriggerKind = {}));
+	})(InlineCompletionTriggerKind$2 || (InlineCompletionTriggerKind$2 = {}));
 	(function(SelectedCompletionInfo) {
 		function create(range, text) {
 			return {
@@ -4997,7 +4997,7 @@ var init_main = __esmMin((() => {
 			};
 		}
 		SelectedCompletionInfo.create = create;
-	})(SelectedCompletionInfo || (SelectedCompletionInfo = {}));
+	})(SelectedCompletionInfo$2 || (SelectedCompletionInfo$2 = {}));
 	(function(InlineCompletionContext) {
 		function create(triggerKind, selectedCompletionInfo) {
 			return {
@@ -5006,14 +5006,14 @@ var init_main = __esmMin((() => {
 			};
 		}
 		InlineCompletionContext.create = create;
-	})(InlineCompletionContext || (InlineCompletionContext = {}));
+	})(InlineCompletionContext$2 || (InlineCompletionContext$2 = {}));
 	(function(WorkspaceFolder) {
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && URI.is(candidate.uri) && Is.string(candidate.name);
+			return Is$2.objectLiteral(candidate) && URI$2.is(candidate.uri) && Is$2.string(candidate.name);
 		}
 		WorkspaceFolder.is = is;
-	})(WorkspaceFolder$1 || (WorkspaceFolder$1 = {}));
+	})(WorkspaceFolder$3 || (WorkspaceFolder$3 = {}));
 	EOL = [
 		"\n",
 		"\r\n",
@@ -5028,7 +5028,7 @@ var init_main = __esmMin((() => {
 		* @param content The document's content.
 		*/
 		function create(uri, languageId, version, content) {
-			return new FullTextDocument$1(uri, languageId, version, content);
+			return new FullTextDocument$3(uri, languageId, version, content);
 		}
 		TextDocument.create = create;
 		/**
@@ -5036,7 +5036,7 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.defined(candidate) && Is.string(candidate.uri) && (Is.undefined(candidate.languageId) || Is.string(candidate.languageId)) && Is.uinteger(candidate.lineCount) && Is.func(candidate.getText) && Is.func(candidate.positionAt) && Is.func(candidate.offsetAt) ? true : false;
+			return Is$2.defined(candidate) && Is$2.string(candidate.uri) && (Is$2.undefined(candidate.languageId) || Is$2.string(candidate.languageId)) && Is$2.uinteger(candidate.lineCount) && Is$2.func(candidate.getText) && Is$2.func(candidate.positionAt) && Is$2.func(candidate.offsetAt) ? true : false;
 		}
 		TextDocument.is = is;
 		function applyEdits(document, edits) {
@@ -5074,8 +5074,8 @@ var init_main = __esmMin((() => {
 			while (rightIdx < right.length) data[i++] = right[rightIdx++];
 			return data;
 		}
-	})(TextDocument$1 || (TextDocument$1 = {}));
-	FullTextDocument$1 = class {
+	})(TextDocument$3 || (TextDocument$3 = {}));
+	FullTextDocument$3 = class {
 		constructor(uri, languageId, version, content) {
 			this._uri = uri;
 			this._languageId = languageId;
@@ -5128,14 +5128,14 @@ var init_main = __esmMin((() => {
 			offset = Math.max(Math.min(offset, this._content.length), 0);
 			const lineOffsets = this.getLineOffsets();
 			let low = 0, high = lineOffsets.length;
-			if (high === 0) return Position$7.create(0, offset);
+			if (high === 0) return Position$9.create(0, offset);
 			while (low < high) {
 				const mid = Math.floor((low + high) / 2);
 				if (lineOffsets[mid] > offset) high = mid;
 				else low = mid + 1;
 			}
 			const line = low - 1;
-			return Position$7.create(line, offset - lineOffsets[line]);
+			return Position$9.create(line, offset - lineOffsets[line]);
 		}
 		offsetAt(position) {
 			const lineOffsets = this.getLineOffsets();
@@ -5195,7 +5195,7 @@ var init_main = __esmMin((() => {
 			return Array.isArray(value) && value.every(check);
 		}
 		Is.typedArray = typedArray;
-	})(Is || (Is = {}));
+	})(Is$2 || (Is$2 = {}));
 }));
 // servers/html/node_modules/vscode-languageserver-protocol/lib/common/messages.js
 var require_messages = /* @__PURE__ */ __commonJSMin(((exports) => {
@@ -7776,130 +7776,23 @@ var require_api$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$8) => 
 		LSPErrorCodes.lspReservedErrorRangeEnd = -32800;
 	})(LSPErrorCodes || (exports.LSPErrorCodes = LSPErrorCodes = {}));
 }));
-// servers/html/node_modules/vscode-languageserver/lib/common/utils/uuid.js
-var require_uuid = /* @__PURE__ */ __commonJSMin(((exports) => {
-	Object.defineProperty(exports, "__esModule", { value: true });
-	exports.empty = void 0;
-	exports.v4 = v4;
-	exports.isUUID = isUUID;
-	exports.parse = parse;
-	exports.generateUuid = generateUuid;
-	var ValueUUID = class {
-		_value;
-		constructor(_value) {
-			this._value = _value;
-		}
-		asHex() {
-			return this._value;
-		}
-		equals(other) {
-			return this.asHex() === other.asHex();
-		}
-	};
-	var V4UUID = class V4UUID extends ValueUUID {
-		static _chars = [
-			"0",
-			"1",
-			"2",
-			"3",
-			"4",
-			"5",
-			"6",
-			"6",
-			"7",
-			"8",
-			"9",
-			"a",
-			"b",
-			"c",
-			"d",
-			"e",
-			"f"
-		];
-		static _timeHighBits = [
-			"8",
-			"9",
-			"a",
-			"b"
-		];
-		static _oneOf(array) {
-			return array[Math.floor(array.length * Math.random())];
-		}
-		static _randomHex() {
-			return V4UUID._oneOf(V4UUID._chars);
-		}
-		constructor() {
-			super([
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				"-",
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				"-",
-				"4",
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				"-",
-				V4UUID._oneOf(V4UUID._timeHighBits),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				"-",
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex()
-			].join(""));
-		}
-	};
-	/**
-	* An empty UUID that contains only zeros.
-	*/
-	exports.empty = new ValueUUID("00000000-0000-0000-0000-000000000000");
-	function v4() {
-		return new V4UUID();
-	}
-	const _UUIDPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-	function isUUID(value) {
-		return _UUIDPattern.test(value);
-	}
-	/**
-	* Parses a UUID that is of the format xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.
-	* @param value A uuid string.
-	*/
-	function parse(value) {
-		if (!isUUID(value)) throw new Error("invalid uuid");
-		return new ValueUUID(value);
-	}
-	function generateUuid() {
-		return v4().asHex();
-	}
-}));
 // servers/html/node_modules/vscode-languageserver/lib/common/progress.js
 var require_progress = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
-	exports.ProgressFeature = void 0;
+	exports.ProgressFeature = exports.WorkDoneProgressReporter = void 0;
 	exports.attachWorkDone = attachWorkDone;
 	exports.attachPartialResult = attachPartialResult;
 	const vscode_languageserver_protocol_1 = require_api$1();
-	const uuid_1 = require_uuid();
+	var WorkDoneProgressReporter;
+	(function(WorkDoneProgressReporter) {
+		/**
+		* Tests whether the given work done progress reporter discards progress.
+		*/
+		function isNullInstance(reporter) {
+			return reporter instanceof NullProgressReporter;
+		}
+		WorkDoneProgressReporter.isNullInstance = isNullInstance;
+	})(WorkDoneProgressReporter || (exports.WorkDoneProgressReporter = WorkDoneProgressReporter = {}));
 	var WorkDoneProgressReporterImpl = class WorkDoneProgressReporterImpl {
 		_connection;
 		_token;
@@ -8000,7 +7893,7 @@ var require_progress = /* @__PURE__ */ __commonJSMin(((exports) => {
 			}
 			createWorkDoneProgress() {
 				if (this._progressSupported) {
-					const token = (0, uuid_1.generateUuid)();
+					const token = (0, vscode_languageserver_protocol_1.RAL)().crypto.randomUUID();
 					return this.connection.sendRequest(vscode_languageserver_protocol_1.WorkDoneProgressCreateRequest.type, { token }).then(() => {
 						return new WorkDoneProgressServerReporterImpl(this.connection, token);
 					});
@@ -8361,6 +8254,7 @@ var require_semanticTokens = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		previousResult(id) {
 			if (this.id === id) this._prevData = this.getFinalDataDelta();
+			else this._prevData = void 0;
 			this.initialize();
 		}
 		build() {
@@ -8960,6 +8854,11 @@ var require_notebook = /* @__PURE__ */ __commonJSMin(((exports) => {
 						text.push(cellTextDocument.document.uri);
 					}
 				}
+				const removed = [];
+				for (const close of closed) {
+					removed.push(this.getNotebookCell(close));
+					this.notebookCellMap.delete(close);
+				}
 				this.updateCellMap(notebookDocument);
 				const changeEvent = { notebookDocument };
 				if (metadataChanged) changeEvent.metadata = {
@@ -8968,8 +8867,6 @@ var require_notebook = /* @__PURE__ */ __commonJSMin(((exports) => {
 				};
 				const added = [];
 				for (const open of opened) added.push(this.getNotebookCell(open));
-				const removed = [];
-				for (const close of closed) removed.push(this.getNotebookCell(close));
 				const textContent = [];
 				for (const change of text) textContent.push(this.getNotebookCell(change));
 				if (added.length > 0 || removed.length > 0 || data.length > 0 || textContent.length > 0) changeEvent.cells = {
@@ -9122,7 +9019,6 @@ var require_server = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) =>
 	exports.createConnection = createConnection;
 	const vscode_languageserver_protocol_1 = require_api$1();
 	const Is = __importStar(require_is$2());
-	const UUID = __importStar(require_uuid());
 	const progress_1 = require_progress();
 	const configuration_1 = require_configuration();
 	const workspaceFolder_1 = require_workspaceFolder();
@@ -9273,7 +9169,7 @@ var require_server = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) =>
 		add(type, registerOptions) {
 			const method = Is.string(type) ? type : type.method;
 			if (this._registered.has(method)) throw new Error(`${method} is already added to this registration`);
-			const id = UUID.generateUuid();
+			const id = (0, vscode_languageserver_protocol_1.RAL)().crypto.randomUUID();
 			this._registrations.push({
 				id,
 				method,
@@ -9349,7 +9245,7 @@ var require_server = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) =>
 		}
 		registerSingle1(unregistration, type, registerOptions) {
 			const method = Is.string(type) ? type : type.method;
-			const id = UUID.generateUuid();
+			const id = (0, vscode_languageserver_protocol_1.RAL)().crypto.randomUUID();
 			const params = { registrations: [{
 				id,
 				method,
@@ -9369,7 +9265,7 @@ var require_server = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) =>
 		}
 		registerSingle2(type, registerOptions) {
 			const method = Is.string(type) ? type : type.method;
-			const id = UUID.generateUuid();
+			const id = (0, vscode_languageserver_protocol_1.RAL)().crypto.randomUUID();
 			const params = { registrations: [{
 				id,
 				method,
@@ -9941,7 +9837,6 @@ var require_files = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => 
 	* @param tracer the tracer to use
 	*/
 	function resolveGlobalNodePath(tracer) {
-		let npmCommand = "npm";
 		const env = Object.create(null);
 		Object.keys(process.env).forEach((key) => env[key] = process.env[key]);
 		env["NO_UPDATE_NOTIFIER"] = "true";
@@ -9949,18 +9844,15 @@ var require_files = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => 
 			encoding: "utf8",
 			env
 		};
-		if (isWindows()) {
-			npmCommand = "npm.cmd";
-			options.shell = true;
-		}
+		if (isWindows()) options.shell = true;
 		const handler = () => {};
 		try {
 			process.on("SIGPIPE", handler);
-			const stdout = (0, child_process_1.spawnSync)(npmCommand, [
+			const stdout = (isWindows() ? (0, child_process_1.spawnSync)("npm.cmd config get prefix", options) : (0, child_process_1.spawnSync)("npm", [
 				"config",
 				"get",
 				"prefix"
-			], options).stdout;
+			], options)).stdout;
 			if (!stdout) {
 				if (tracer) tracer(`'npm config get prefix' didn't return a value.`);
 				return;
@@ -9979,16 +9871,12 @@ var require_files = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => 
 		}
 	}
 	function resolveGlobalYarnPath(tracer) {
-		let yarnCommand = "yarn";
 		const options = { encoding: "utf8" };
-		if (isWindows()) {
-			yarnCommand = "yarn.cmd";
-			options.shell = true;
-		}
+		if (isWindows()) options.shell = true;
 		const handler = () => {};
 		try {
 			process.on("SIGPIPE", handler);
-			const results = (0, child_process_1.spawnSync)(yarnCommand, [
+			const results = isWindows() ? (0, child_process_1.spawnSync)("yarn.cmd global dir --json", options) : (0, child_process_1.spawnSync)("yarn", [
 				"global",
 				"dir",
 				"--json"
@@ -10045,6 +9933,7 @@ var require_files = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => 
 var require_ril = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const util_1 = require("util");
+	const crypto_1 = require("crypto");
 	const api_1 = require_api$2();
 	var MessageBuffer = class MessageBuffer extends api_1.AbstractMessageBuffer {
 		static emptyBuffer = Buffer.allocUnsafe(0);
@@ -10063,7 +9952,7 @@ var require_ril = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		asNative(buffer, length) {
 			if (length === void 0) return buffer instanceof Buffer ? buffer : Buffer.from(buffer);
-			else return buffer instanceof Buffer ? buffer.slice(0, length) : Buffer.from(buffer, 0, length);
+			else return buffer instanceof Buffer ? buffer.slice(0, length) : Buffer.from(buffer.subarray(0, length));
 		}
 		allocNative(length) {
 			return Buffer.allocUnsafe(length);
@@ -10123,6 +10012,7 @@ var require_ril = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 	const _ril = Object.freeze({
+		crypto: Object.freeze({ randomUUID: () => (0, crypto_1.randomUUID)() }),
 		messageBuffer: Object.freeze({ create: (encoding) => new MessageBuffer(encoding) }),
 		applicationJson: Object.freeze({
 			encoder: Object.freeze({
@@ -10268,7 +10158,7 @@ var require_main$3 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) =>
 			this.errorCount = 0;
 			const eventEmitter = this.process;
 			eventEmitter.on("error", (error) => this.fireError(error));
-			eventEmitter.on("close", () => this.fireClose);
+			eventEmitter.on("close", () => this.fireClose());
 		}
 		write(msg) {
 			try {
@@ -10296,7 +10186,7 @@ var require_main$3 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) =>
 		constructor(port) {
 			super();
 			this.onData = new api_1.Emitter();
-			port.on("close", () => this.fireClose);
+			port.on("close", () => this.fireClose());
 			port.on("error", (error) => this.fireError(error));
 			port.on("message", (message) => {
 				this.onData.fire(message);
@@ -10389,9 +10279,14 @@ var require_main$3 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) =>
 			server.on("error", reject);
 			server.listen(pipeName, () => {
 				server.removeListener("error", reject);
-				resolve({ onConnected: () => {
-					return connected;
-				} });
+				resolve({
+					onConnected: () => {
+						return connected;
+					},
+					close: () => {
+						server.close();
+					}
+				});
 			});
 		});
 	}
@@ -10412,9 +10307,21 @@ var require_main$3 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) =>
 			server.on("error", reject);
 			server.listen(port, "127.0.0.1", () => {
 				server.removeListener("error", reject);
-				resolve({ onConnected: () => {
-					return connected;
-				} });
+				const address = server.address();
+				if (address === null || typeof address === "string") {
+					reject(/* @__PURE__ */ new Error(`Unexpected server address: ${address}`));
+					return;
+				}
+				const boundPort = address.port;
+				resolve({
+					port: () => boundPort,
+					onConnected: () => {
+						return connected;
+					},
+					close: () => {
+						server.close();
+					}
+				});
 			});
 		});
 	}
@@ -10486,12 +10393,19 @@ var require_api = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) => {
 		for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
-	exports.ProposedFeatures = exports.NotebookDocuments = exports.TextDocuments = exports.SemanticTokensBuilder = void 0;
+	exports.ProposedFeatures = exports.NotebookDocuments = exports.TextDocuments = exports.SemanticTokensBuilder = exports.WorkDoneProgressReporter = void 0;
 	const semanticTokens_1 = require_semanticTokens();
 	Object.defineProperty(exports, "SemanticTokensBuilder", {
 		enumerable: true,
 		get: function() {
 			return semanticTokens_1.SemanticTokensBuilder;
+		}
+	});
+	const progress_1 = require_progress();
+	Object.defineProperty(exports, "WorkDoneProgressReporter", {
+		enumerable: true,
+		get: function() {
+			return progress_1.WorkDoneProgressReporter;
 		}
 	});
 	__exportStar(require_api$1(), exports);
@@ -10754,6 +10668,9 @@ var import_main = (/* @__PURE__ */ __commonJSMin(((exports, module, this$1) => {
 		};
 		console.warn = function warn(...args) {
 			logger.warn(serialize(args));
+		};
+		console.info = function info(...args) {
+			logger.info(serialize(args));
 		};
 	}
 })))();
@@ -11306,10 +11223,8 @@ function difference(first, second, maxLenDelta = 4) {
 	let lengthDifference = Math.abs(first.length - second.length);
 	if (lengthDifference > maxLenDelta) return 0;
 	let LCS = [];
-	let zeroArray = [];
 	let i, j;
-	for (i = 0; i < second.length + 1; ++i) zeroArray.push(0);
-	for (i = 0; i < first.length + 1; ++i) LCS.push(zeroArray);
+	for (i = 0; i < first.length + 1; ++i) LCS.push(new Array(second.length + 1).fill(0));
 	for (i = 1; i < first.length + 1; ++i) for (j = 1; j < second.length + 1; ++j) if (first[i - 1] === second[j - 1]) LCS[i][j] = LCS[i - 1][j - 1] + 1;
 	else LCS[i][j] = Math.max(LCS[i - 1][j], LCS[i][j - 1]);
 	return LCS[first.length][second.length] - Math.sqrt(lengthDifference);
@@ -12632,9 +12547,2067 @@ const ParseError = {
 	IdentifierOrVariableExpected: new CSSIssueType("css-idorvarexpected", import_main$1.t("identifier or variable expected")),
 	IfConditionExpected: new CSSIssueType("css-ifconditionexpected", import_main$1.t("if condition expected"))
 };
+// servers/html/node_modules/vscode-css-languageservice/node_modules/vscode-languageserver-types/lib/esm/main.js
+var DocumentUri$1;
+(function(DocumentUri) {
+	function is(value) {
+		return typeof value === "string";
+	}
+	DocumentUri.is = is;
+})(DocumentUri$1 || (DocumentUri$1 = {}));
+var URI$1;
+(function(URI) {
+	function is(value) {
+		return typeof value === "string";
+	}
+	URI.is = is;
+})(URI$1 || (URI$1 = {}));
+var integer$1;
+(function(integer) {
+	integer.MIN_VALUE = -2147483648;
+	integer.MAX_VALUE = 2147483647;
+	function is(value) {
+		return typeof value === "number" && integer.MIN_VALUE <= value && value <= integer.MAX_VALUE;
+	}
+	integer.is = is;
+})(integer$1 || (integer$1 = {}));
+var uinteger$1;
+(function(uinteger) {
+	uinteger.MIN_VALUE = 0;
+	uinteger.MAX_VALUE = 2147483647;
+	function is(value) {
+		return typeof value === "number" && uinteger.MIN_VALUE <= value && value <= uinteger.MAX_VALUE;
+	}
+	uinteger.is = is;
+})(uinteger$1 || (uinteger$1 = {}));
+/**
+* The Position namespace provides helper functions to work with
+* {@link Position} literals.
+*/
+var Position$8;
+(function(Position) {
+	/**
+	* Creates a new Position literal from the given line and character.
+	* @param line The position's line.
+	* @param character The position's character.
+	*/
+	function create(line, character) {
+		if (line === Number.MAX_VALUE) line = uinteger$1.MAX_VALUE;
+		if (character === Number.MAX_VALUE) character = uinteger$1.MAX_VALUE;
+		return {
+			line,
+			character
+		};
+	}
+	Position.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Position} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.uinteger(candidate.line) && Is$1.uinteger(candidate.character);
+	}
+	Position.is = is;
+})(Position$8 || (Position$8 = {}));
+/**
+* The Range namespace provides helper functions to work with
+* {@link Range} literals.
+*/
+var Range$8;
+(function(Range) {
+	function create(one, two, three, four) {
+		if (Is$1.uinteger(one) && Is$1.uinteger(two) && Is$1.uinteger(three) && Is$1.uinteger(four)) return {
+			start: Position$8.create(one, two),
+			end: Position$8.create(three, four)
+		};
+		else if (Position$8.is(one) && Position$8.is(two)) return {
+			start: one,
+			end: two
+		};
+		else throw new Error(`Range#create called with invalid arguments[${one}, ${two}, ${three}, ${four}]`);
+	}
+	Range.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Range} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Position$8.is(candidate.start) && Position$8.is(candidate.end);
+	}
+	Range.is = is;
+})(Range$8 || (Range$8 = {}));
+/**
+* The Location namespace provides helper functions to work with
+* {@link Location} literals.
+*/
+var Location$2;
+(function(Location) {
+	/**
+	* Creates a Location literal.
+	* @param uri The location's uri.
+	* @param range The location's range.
+	*/
+	function create(uri, range) {
+		return {
+			uri,
+			range
+		};
+	}
+	Location.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Location} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Range$8.is(candidate.range) && (Is$1.string(candidate.uri) || Is$1.undefined(candidate.uri));
+	}
+	Location.is = is;
+})(Location$2 || (Location$2 = {}));
+/**
+* The LocationLink namespace provides helper functions to work with
+* {@link LocationLink} literals.
+*/
+var LocationLink$1;
+(function(LocationLink) {
+	/**
+	* Creates a LocationLink literal.
+	* @param targetUri The definition's uri.
+	* @param targetRange The full range of the definition.
+	* @param targetSelectionRange The span of the symbol definition at the target.
+	* @param originSelectionRange The span of the symbol being defined in the originating source file.
+	*/
+	function create(targetUri, targetRange, targetSelectionRange, originSelectionRange) {
+		return {
+			targetUri,
+			targetRange,
+			targetSelectionRange,
+			originSelectionRange
+		};
+	}
+	LocationLink.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link LocationLink} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Range$8.is(candidate.targetRange) && Is$1.string(candidate.targetUri) && Range$8.is(candidate.targetSelectionRange) && (Range$8.is(candidate.originSelectionRange) || Is$1.undefined(candidate.originSelectionRange));
+	}
+	LocationLink.is = is;
+})(LocationLink$1 || (LocationLink$1 = {}));
+/**
+* The Color namespace provides helper functions to work with
+* {@link Color} literals.
+*/
+var Color$2;
+(function(Color) {
+	/**
+	* Creates a new Color literal.
+	*/
+	function create(red, green, blue, alpha) {
+		return {
+			red,
+			green,
+			blue,
+			alpha
+		};
+	}
+	Color.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Color} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.numberRange(candidate.red, 0, 1) && Is$1.numberRange(candidate.green, 0, 1) && Is$1.numberRange(candidate.blue, 0, 1) && Is$1.numberRange(candidate.alpha, 0, 1);
+	}
+	Color.is = is;
+})(Color$2 || (Color$2 = {}));
+/**
+* The ColorInformation namespace provides helper functions to work with
+* {@link ColorInformation} literals.
+*/
+var ColorInformation$2;
+(function(ColorInformation) {
+	/**
+	* Creates a new ColorInformation literal.
+	*/
+	function create(range, color) {
+		return {
+			range,
+			color
+		};
+	}
+	ColorInformation.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link ColorInformation} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Range$8.is(candidate.range) && Color$2.is(candidate.color);
+	}
+	ColorInformation.is = is;
+})(ColorInformation$2 || (ColorInformation$2 = {}));
+/**
+* The Color namespace provides helper functions to work with
+* {@link ColorPresentation} literals.
+*/
+var ColorPresentation$2;
+(function(ColorPresentation) {
+	/**
+	* Creates a new ColorInformation literal.
+	*/
+	function create(label, textEdit, additionalTextEdits) {
+		return {
+			label,
+			textEdit,
+			additionalTextEdits
+		};
+	}
+	ColorPresentation.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link ColorInformation} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.string(candidate.label) && (Is$1.undefined(candidate.textEdit) || TextEdit$5.is(candidate.textEdit)) && (Is$1.undefined(candidate.additionalTextEdits) || Is$1.typedArray(candidate.additionalTextEdits, TextEdit$5.is));
+	}
+	ColorPresentation.is = is;
+})(ColorPresentation$2 || (ColorPresentation$2 = {}));
+/**
+* A set of predefined range kinds.
+*/
+var FoldingRangeKind$3;
+(function(FoldingRangeKind) {
+	/**
+	* Folding range for a comment
+	*/
+	FoldingRangeKind.Comment = "comment";
+	/**
+	* Folding range for an import or include
+	*/
+	FoldingRangeKind.Imports = "imports";
+	/**
+	* Folding range for a region (e.g. `#region`)
+	*/
+	FoldingRangeKind.Region = "region";
+})(FoldingRangeKind$3 || (FoldingRangeKind$3 = {}));
+/**
+* The folding range namespace provides helper functions to work with
+* {@link FoldingRange} literals.
+*/
+var FoldingRange$2;
+(function(FoldingRange) {
+	/**
+	* Creates a new FoldingRange literal.
+	*/
+	function create(startLine, endLine, startCharacter, endCharacter, kind, collapsedText) {
+		const result = {
+			startLine,
+			endLine
+		};
+		if (Is$1.defined(startCharacter)) result.startCharacter = startCharacter;
+		if (Is$1.defined(endCharacter)) result.endCharacter = endCharacter;
+		if (Is$1.defined(kind)) result.kind = kind;
+		if (Is$1.defined(collapsedText)) result.collapsedText = collapsedText;
+		return result;
+	}
+	FoldingRange.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link FoldingRange} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.uinteger(candidate.startLine) && Is$1.uinteger(candidate.endLine) && (Is$1.undefined(candidate.startCharacter) || Is$1.uinteger(candidate.startCharacter)) && (Is$1.undefined(candidate.endCharacter) || Is$1.uinteger(candidate.endCharacter)) && (Is$1.undefined(candidate.kind) || Is$1.string(candidate.kind));
+	}
+	FoldingRange.is = is;
+})(FoldingRange$2 || (FoldingRange$2 = {}));
+/**
+* The DiagnosticRelatedInformation namespace provides helper functions to work with
+* {@link DiagnosticRelatedInformation} literals.
+*/
+var DiagnosticRelatedInformation$1;
+(function(DiagnosticRelatedInformation) {
+	/**
+	* Creates a new DiagnosticRelatedInformation literal.
+	*/
+	function create(location, message) {
+		return {
+			location,
+			message
+		};
+	}
+	DiagnosticRelatedInformation.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link DiagnosticRelatedInformation} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Location$2.is(candidate.location) && Is$1.string(candidate.message);
+	}
+	DiagnosticRelatedInformation.is = is;
+})(DiagnosticRelatedInformation$1 || (DiagnosticRelatedInformation$1 = {}));
+/**
+* The diagnostic's severity.
+*/
+var DiagnosticSeverity$3;
+(function(DiagnosticSeverity) {
+	/**
+	* Reports an error.
+	*/
+	DiagnosticSeverity.Error = 1;
+	/**
+	* Reports a warning.
+	*/
+	DiagnosticSeverity.Warning = 2;
+	/**
+	* Reports an information.
+	*/
+	DiagnosticSeverity.Information = 3;
+	/**
+	* Reports a hint.
+	*/
+	DiagnosticSeverity.Hint = 4;
+})(DiagnosticSeverity$3 || (DiagnosticSeverity$3 = {}));
+/**
+* The diagnostic tags.
+*
+* @since 3.15.0
+*/
+var DiagnosticTag$1;
+(function(DiagnosticTag) {
+	/**
+	* Unused or unnecessary code.
+	*
+	* Clients are allowed to render diagnostics with this tag faded out instead of having
+	* an error squiggle.
+	*/
+	DiagnosticTag.Unnecessary = 1;
+	/**
+	* Deprecated or obsolete code.
+	*
+	* Clients are allowed to rendered diagnostics with this tag strike through.
+	*/
+	DiagnosticTag.Deprecated = 2;
+})(DiagnosticTag$1 || (DiagnosticTag$1 = {}));
+/**
+* The CodeDescription namespace provides functions to deal with descriptions for diagnostic codes.
+*
+* @since 3.16.0
+*/
+var CodeDescription$1;
+(function(CodeDescription) {
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.string(candidate.href);
+	}
+	CodeDescription.is = is;
+})(CodeDescription$1 || (CodeDescription$1 = {}));
+/**
+* The Diagnostic namespace provides helper functions to work with
+* {@link Diagnostic} literals.
+*/
+var Diagnostic$2;
+(function(Diagnostic) {
+	/**
+	* Creates a new Diagnostic literal.
+	*/
+	function create(range, message, severity, code, source, relatedInformation) {
+		const result = {
+			range,
+			message
+		};
+		if (Is$1.defined(severity)) result.severity = severity;
+		if (Is$1.defined(code)) result.code = code;
+		if (Is$1.defined(source)) result.source = source;
+		if (Is$1.defined(relatedInformation)) result.relatedInformation = relatedInformation;
+		return result;
+	}
+	Diagnostic.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Diagnostic} interface.
+	*/
+	function is(value) {
+		var _a;
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Range$8.is(candidate.range) && (Is$1.string(candidate.message) || MarkupContent$1.is(candidate.message)) && (Is$1.number(candidate.severity) || Is$1.undefined(candidate.severity)) && (Is$1.integer(candidate.code) || Is$1.string(candidate.code) || Is$1.undefined(candidate.code)) && (Is$1.undefined(candidate.codeDescription) || Is$1.string((_a = candidate.codeDescription) === null || _a === void 0 ? void 0 : _a.href)) && (Is$1.string(candidate.source) || Is$1.undefined(candidate.source)) && (Is$1.undefined(candidate.relatedInformation) || Is$1.typedArray(candidate.relatedInformation, DiagnosticRelatedInformation$1.is));
+	}
+	Diagnostic.is = is;
+	/**
+	* Checks whether the given diagnostic's message conforms to the 3.17.0
+	* version of the protocol where the message is a string.
+	*
+	* @param value the diagnostic
+	* @returns true if the diagnostic's message is a string, false otherwise.
+	*/
+	function is3_17(value) {
+		return Is$1.string(value.message);
+	}
+	Diagnostic.is3_17 = is3_17;
+	/**
+	* Gets the message string of a diagnostic. If the message is already a
+	* string, it is returned as is. If the message is a MarkupContent,
+	* the value of the MarkupContent is returned. Otherwise an error is thrown.
+	*
+	* @param diagnostic the diagnostic to get the message string from.
+	* @returns the message string of the given diagnostic.
+	*/
+	function getMessageString(diagnostic) {
+		if (Is$1.string(diagnostic.message)) return diagnostic.message;
+		else if (MarkupContent$1.is(diagnostic.message)) return diagnostic.message.value;
+		else throw new Error(`Unknown message type ${typeof diagnostic.message}`);
+	}
+	Diagnostic.getMessageString = getMessageString;
+})(Diagnostic$2 || (Diagnostic$2 = {}));
+/**
+* The Command namespace provides helper functions to work with
+* {@link Command} literals.
+*/
+var Command$1;
+(function(Command) {
+	/**
+	* Creates a new Command literal.
+	*/
+	function create(title, command, ...args) {
+		const result = {
+			title,
+			command
+		};
+		if (Is$1.defined(args) && args.length > 0) result.arguments = args;
+		return result;
+	}
+	Command.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Command} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.string(candidate.title) && (candidate.tooltip === void 0 || Is$1.string(candidate.tooltip)) && Is$1.string(candidate.command);
+	}
+	Command.is = is;
+})(Command$1 || (Command$1 = {}));
+/**
+* The TextEdit namespace provides helper function to create replace,
+* insert and delete edits more easily.
+*/
+var TextEdit$5;
+(function(TextEdit) {
+	/**
+	* Creates a replace text edit.
+	* @param range The range of text to be replaced.
+	* @param newText The new text.
+	*/
+	function replace(range, newText) {
+		return {
+			range,
+			newText
+		};
+	}
+	TextEdit.replace = replace;
+	/**
+	* Creates an insert text edit.
+	* @param position The position to insert the text at.
+	* @param newText The text to be inserted.
+	*/
+	function insert(position, newText) {
+		return {
+			range: {
+				start: position,
+				end: position
+			},
+			newText
+		};
+	}
+	TextEdit.insert = insert;
+	/**
+	* Creates a delete text edit.
+	* @param range The range of text to be deleted.
+	*/
+	function del(range) {
+		return {
+			range,
+			newText: ""
+		};
+	}
+	TextEdit.del = del;
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.string(candidate.newText) && Range$8.is(candidate.range);
+	}
+	TextEdit.is = is;
+})(TextEdit$5 || (TextEdit$5 = {}));
+var ChangeAnnotation$1;
+(function(ChangeAnnotation) {
+	function create(label, needsConfirmation, description) {
+		const result = { label };
+		if (needsConfirmation !== void 0) result.needsConfirmation = needsConfirmation;
+		if (description !== void 0) result.description = description;
+		return result;
+	}
+	ChangeAnnotation.create = create;
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.string(candidate.label) && (Is$1.boolean(candidate.needsConfirmation) || candidate.needsConfirmation === void 0) && (Is$1.string(candidate.description) || candidate.description === void 0);
+	}
+	ChangeAnnotation.is = is;
+})(ChangeAnnotation$1 || (ChangeAnnotation$1 = {}));
+var ChangeAnnotationIdentifier$1;
+(function(ChangeAnnotationIdentifier) {
+	function is(value) {
+		const candidate = value;
+		return Is$1.string(candidate);
+	}
+	ChangeAnnotationIdentifier.is = is;
+})(ChangeAnnotationIdentifier$1 || (ChangeAnnotationIdentifier$1 = {}));
+var AnnotatedTextEdit$1;
+(function(AnnotatedTextEdit) {
+	/**
+	* Creates an annotated replace text edit.
+	*
+	* @param range The range of text to be replaced.
+	* @param newText The new text.
+	* @param annotation The annotation.
+	*/
+	function replace(range, newText, annotation) {
+		return {
+			range,
+			newText,
+			annotationId: annotation
+		};
+	}
+	AnnotatedTextEdit.replace = replace;
+	/**
+	* Creates an annotated insert text edit.
+	*
+	* @param position The position to insert the text at.
+	* @param newText The text to be inserted.
+	* @param annotation The annotation.
+	*/
+	function insert(position, newText, annotation) {
+		return {
+			range: {
+				start: position,
+				end: position
+			},
+			newText,
+			annotationId: annotation
+		};
+	}
+	AnnotatedTextEdit.insert = insert;
+	/**
+	* Creates an annotated delete text edit.
+	*
+	* @param range The range of text to be deleted.
+	* @param annotation The annotation.
+	*/
+	function del(range, annotation) {
+		return {
+			range,
+			newText: "",
+			annotationId: annotation
+		};
+	}
+	AnnotatedTextEdit.del = del;
+	function is(value) {
+		const candidate = value;
+		return TextEdit$5.is(candidate) && (ChangeAnnotation$1.is(candidate.annotationId) || ChangeAnnotationIdentifier$1.is(candidate.annotationId));
+	}
+	AnnotatedTextEdit.is = is;
+})(AnnotatedTextEdit$1 || (AnnotatedTextEdit$1 = {}));
+/**
+* The TextDocumentEdit namespace provides helper function to create
+* an edit that manipulates a text document.
+*/
+var TextDocumentEdit$1;
+(function(TextDocumentEdit) {
+	/**
+	* Creates a new `TextDocumentEdit`
+	*/
+	function create(textDocument, edits) {
+		return {
+			textDocument,
+			edits
+		};
+	}
+	TextDocumentEdit.create = create;
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && OptionalVersionedTextDocumentIdentifier$1.is(candidate.textDocument) && Array.isArray(candidate.edits);
+	}
+	TextDocumentEdit.is = is;
+})(TextDocumentEdit$1 || (TextDocumentEdit$1 = {}));
+var CreateFile$1;
+(function(CreateFile) {
+	function create(uri, options, annotation) {
+		const result = {
+			kind: "create",
+			uri
+		};
+		if (options !== void 0 && (options.overwrite !== void 0 || options.ignoreIfExists !== void 0)) result.options = options;
+		if (annotation !== void 0) result.annotationId = annotation;
+		return result;
+	}
+	CreateFile.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate && candidate.kind === "create" && Is$1.string(candidate.uri) && (candidate.options === void 0 || (candidate.options.overwrite === void 0 || Is$1.boolean(candidate.options.overwrite)) && (candidate.options.ignoreIfExists === void 0 || Is$1.boolean(candidate.options.ignoreIfExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier$1.is(candidate.annotationId));
+	}
+	CreateFile.is = is;
+})(CreateFile$1 || (CreateFile$1 = {}));
+var RenameFile$1;
+(function(RenameFile) {
+	function create(oldUri, newUri, options, annotation) {
+		const result = {
+			kind: "rename",
+			oldUri,
+			newUri
+		};
+		if (options !== void 0 && (options.overwrite !== void 0 || options.ignoreIfExists !== void 0)) result.options = options;
+		if (annotation !== void 0) result.annotationId = annotation;
+		return result;
+	}
+	RenameFile.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate && candidate.kind === "rename" && Is$1.string(candidate.oldUri) && Is$1.string(candidate.newUri) && (candidate.options === void 0 || (candidate.options.overwrite === void 0 || Is$1.boolean(candidate.options.overwrite)) && (candidate.options.ignoreIfExists === void 0 || Is$1.boolean(candidate.options.ignoreIfExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier$1.is(candidate.annotationId));
+	}
+	RenameFile.is = is;
+})(RenameFile$1 || (RenameFile$1 = {}));
+var DeleteFile$1;
+(function(DeleteFile) {
+	function create(uri, options, annotation) {
+		const result = {
+			kind: "delete",
+			uri
+		};
+		if (options !== void 0 && (options.recursive !== void 0 || options.ignoreIfNotExists !== void 0)) result.options = options;
+		if (annotation !== void 0) result.annotationId = annotation;
+		return result;
+	}
+	DeleteFile.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate && candidate.kind === "delete" && Is$1.string(candidate.uri) && (candidate.options === void 0 || (candidate.options.recursive === void 0 || Is$1.boolean(candidate.options.recursive)) && (candidate.options.ignoreIfNotExists === void 0 || Is$1.boolean(candidate.options.ignoreIfNotExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier$1.is(candidate.annotationId));
+	}
+	DeleteFile.is = is;
+})(DeleteFile$1 || (DeleteFile$1 = {}));
+var WorkspaceEdit$2;
+(function(WorkspaceEdit) {
+	function is(value) {
+		const candidate = value;
+		return candidate && (candidate.changes !== void 0 || candidate.documentChanges !== void 0) && (candidate.documentChanges === void 0 || candidate.documentChanges.every((change) => {
+			if (Is$1.string(change.kind)) return CreateFile$1.is(change) || RenameFile$1.is(change) || DeleteFile$1.is(change);
+			else return TextDocumentEdit$1.is(change);
+		}));
+	}
+	WorkspaceEdit.is = is;
+})(WorkspaceEdit$2 || (WorkspaceEdit$2 = {}));
+var SnippetTextEdit$1;
+(function(SnippetTextEdit) {
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Range$8.is(candidate.range) && StringValue$1.isSnippet(candidate.snippet) && (candidate.annotationId === void 0 || ChangeAnnotation$1.is(candidate.annotationId) || ChangeAnnotationIdentifier$1.is(candidate.annotationId));
+	}
+	SnippetTextEdit.is = is;
+})(SnippetTextEdit$1 || (SnippetTextEdit$1 = {}));
+/**
+* The TextDocumentIdentifier namespace provides helper functions to work with
+* {@link TextDocumentIdentifier} literals.
+*/
+var TextDocumentIdentifier$2;
+(function(TextDocumentIdentifier) {
+	/**
+	* Creates a new TextDocumentIdentifier literal.
+	* @param uri The document's uri.
+	*/
+	function create(uri) {
+		return { uri };
+	}
+	TextDocumentIdentifier.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link TextDocumentIdentifier} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.string(candidate.uri);
+	}
+	TextDocumentIdentifier.is = is;
+})(TextDocumentIdentifier$2 || (TextDocumentIdentifier$2 = {}));
+/**
+* The VersionedTextDocumentIdentifier namespace provides helper functions to work with
+* {@link VersionedTextDocumentIdentifier} literals.
+*/
+var VersionedTextDocumentIdentifier$1;
+(function(VersionedTextDocumentIdentifier) {
+	/**
+	* Creates a new VersionedTextDocumentIdentifier literal.
+	* @param uri The document's uri.
+	* @param version The document's version.
+	*/
+	function create(uri, version) {
+		return {
+			uri,
+			version
+		};
+	}
+	VersionedTextDocumentIdentifier.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link VersionedTextDocumentIdentifier} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.string(candidate.uri) && Is$1.integer(candidate.version);
+	}
+	VersionedTextDocumentIdentifier.is = is;
+})(VersionedTextDocumentIdentifier$1 || (VersionedTextDocumentIdentifier$1 = {}));
+/**
+* The OptionalVersionedTextDocumentIdentifier namespace provides helper functions to work with
+* {@link OptionalVersionedTextDocumentIdentifier} literals.
+*/
+var OptionalVersionedTextDocumentIdentifier$1;
+(function(OptionalVersionedTextDocumentIdentifier) {
+	/**
+	* Creates a new OptionalVersionedTextDocumentIdentifier literal.
+	* @param uri The document's uri.
+	* @param version The document's version.
+	*/
+	function create(uri, version) {
+		return {
+			uri,
+			version
+		};
+	}
+	OptionalVersionedTextDocumentIdentifier.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link OptionalVersionedTextDocumentIdentifier} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.string(candidate.uri) && (candidate.version === null || Is$1.integer(candidate.version));
+	}
+	OptionalVersionedTextDocumentIdentifier.is = is;
+})(OptionalVersionedTextDocumentIdentifier$1 || (OptionalVersionedTextDocumentIdentifier$1 = {}));
+/**
+* Predefined Language kinds
+* @since 3.18.0
+*/
+var LanguageKind$1;
+(function(LanguageKind) {
+	LanguageKind.ABAP = "abap";
+	LanguageKind.WindowsBat = "bat";
+	LanguageKind.BibTeX = "bibtex";
+	LanguageKind.Clojure = "clojure";
+	LanguageKind.Coffeescript = "coffeescript";
+	LanguageKind.C = "c";
+	LanguageKind.CPP = "cpp";
+	LanguageKind.CSharp = "csharp";
+	LanguageKind.CSS = "css";
+	/**
+	* @since 3.18.0
+	*/
+	LanguageKind.D = "d";
+	/**
+	* @since 3.18.0
+	*/
+	LanguageKind.Delphi = "pascal";
+	LanguageKind.Diff = "diff";
+	LanguageKind.Dart = "dart";
+	LanguageKind.Dockerfile = "dockerfile";
+	LanguageKind.Elixir = "elixir";
+	LanguageKind.Erlang = "erlang";
+	LanguageKind.FSharp = "fsharp";
+	LanguageKind.GitCommit = "git-commit";
+	LanguageKind.GitRebase = "git-rebase";
+	LanguageKind.Go = "go";
+	LanguageKind.Groovy = "groovy";
+	LanguageKind.Handlebars = "handlebars";
+	LanguageKind.Haskell = "haskell";
+	LanguageKind.HTML = "html";
+	LanguageKind.Ini = "ini";
+	LanguageKind.Java = "java";
+	LanguageKind.JavaScript = "javascript";
+	LanguageKind.JavaScriptReact = "javascriptreact";
+	LanguageKind.JSON = "json";
+	LanguageKind.LaTeX = "latex";
+	LanguageKind.Less = "less";
+	LanguageKind.Lua = "lua";
+	LanguageKind.Makefile = "makefile";
+	LanguageKind.Markdown = "markdown";
+	LanguageKind.ObjectiveC = "objective-c";
+	LanguageKind.ObjectiveCPP = "objective-cpp";
+	/**
+	* @since 3.18.0
+	*/
+	LanguageKind.Pascal = "pascal";
+	LanguageKind.Perl = "perl";
+	LanguageKind.Perl6 = "perl6";
+	LanguageKind.PHP = "php";
+	LanguageKind.Plaintext = "plaintext";
+	LanguageKind.Powershell = "powershell";
+	LanguageKind.Pug = "jade";
+	LanguageKind.Python = "python";
+	LanguageKind.R = "r";
+	LanguageKind.Razor = "razor";
+	LanguageKind.Ruby = "ruby";
+	LanguageKind.Rust = "rust";
+	LanguageKind.SCSS = "scss";
+	LanguageKind.SASS = "sass";
+	LanguageKind.Scala = "scala";
+	LanguageKind.ShaderLab = "shaderlab";
+	LanguageKind.ShellScript = "shellscript";
+	LanguageKind.SQL = "sql";
+	LanguageKind.Swift = "swift";
+	LanguageKind.TypeScript = "typescript";
+	LanguageKind.TypeScriptReact = "typescriptreact";
+	LanguageKind.TeX = "tex";
+	LanguageKind.VisualBasic = "vb";
+	LanguageKind.XML = "xml";
+	LanguageKind.XSL = "xsl";
+	LanguageKind.YAML = "yaml";
+})(LanguageKind$1 || (LanguageKind$1 = {}));
+/**
+* The TextDocumentItem namespace provides helper functions to work with
+* {@link TextDocumentItem} literals.
+*/
+var TextDocumentItem$1;
+(function(TextDocumentItem) {
+	/**
+	* Creates a new TextDocumentItem literal.
+	* @param uri The document's uri.
+	* @param languageId The document's language identifier.
+	* @param version The document's version number.
+	* @param text The document's text.
+	*/
+	function create(uri, languageId, version, text) {
+		return {
+			uri,
+			languageId,
+			version,
+			text
+		};
+	}
+	TextDocumentItem.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link TextDocumentItem} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.string(candidate.uri) && Is$1.string(candidate.languageId) && Is$1.integer(candidate.version) && Is$1.string(candidate.text);
+	}
+	TextDocumentItem.is = is;
+})(TextDocumentItem$1 || (TextDocumentItem$1 = {}));
+/**
+* Describes the content type that a client supports in various
+* result literals like `Hover`, `ParameterInfo` or `CompletionItem`.
+*
+* Please note that `MarkupKinds` must not start with a `$`. This kinds
+* are reserved for internal usage.
+*/
+var MarkupKind$2;
+(function(MarkupKind) {
+	/**
+	* Plain text is supported as a content format
+	*/
+	MarkupKind.PlainText = "plaintext";
+	/**
+	* Markdown is supported as a content format
+	*/
+	MarkupKind.Markdown = "markdown";
+	/**
+	* Checks whether the given value is a value of the {@link MarkupKind} type.
+	*/
+	function is(value) {
+		const candidate = value;
+		return candidate === MarkupKind.PlainText || candidate === MarkupKind.Markdown;
+	}
+	MarkupKind.is = is;
+})(MarkupKind$2 || (MarkupKind$2 = {}));
+var MarkupContent$1;
+(function(MarkupContent) {
+	/**
+	* Checks whether the given value conforms to the {@link MarkupContent} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(value) && MarkupKind$2.is(candidate.kind) && Is$1.string(candidate.value);
+	}
+	MarkupContent.is = is;
+})(MarkupContent$1 || (MarkupContent$1 = {}));
+/**
+* The kind of a completion entry.
+*/
+var CompletionItemKind$3;
+(function(CompletionItemKind) {
+	CompletionItemKind.Text = 1;
+	CompletionItemKind.Method = 2;
+	CompletionItemKind.Function = 3;
+	CompletionItemKind.Constructor = 4;
+	CompletionItemKind.Field = 5;
+	CompletionItemKind.Variable = 6;
+	CompletionItemKind.Class = 7;
+	CompletionItemKind.Interface = 8;
+	CompletionItemKind.Module = 9;
+	CompletionItemKind.Property = 10;
+	CompletionItemKind.Unit = 11;
+	CompletionItemKind.Value = 12;
+	CompletionItemKind.Enum = 13;
+	CompletionItemKind.Keyword = 14;
+	CompletionItemKind.Snippet = 15;
+	CompletionItemKind.Color = 16;
+	CompletionItemKind.File = 17;
+	CompletionItemKind.Reference = 18;
+	CompletionItemKind.Folder = 19;
+	CompletionItemKind.EnumMember = 20;
+	CompletionItemKind.Constant = 21;
+	CompletionItemKind.Struct = 22;
+	CompletionItemKind.Event = 23;
+	CompletionItemKind.Operator = 24;
+	CompletionItemKind.TypeParameter = 25;
+})(CompletionItemKind$3 || (CompletionItemKind$3 = {}));
+/**
+* Defines whether the insert text in a completion item should be interpreted as
+* plain text or a snippet.
+*/
+var InsertTextFormat$1;
+(function(InsertTextFormat) {
+	/**
+	* The primary text to be inserted is treated as a plain string.
+	*/
+	InsertTextFormat.PlainText = 1;
+	/**
+	* The primary text to be inserted is treated as a snippet.
+	*
+	* A snippet can define tab stops and placeholders with `$1`, `$2`
+	* and `${3:foo}`. `$0` defines the final tab stop, it defaults to
+	* the end of the snippet. Placeholders with equal identifiers are linked,
+	* that is typing in one will update others too.
+	*
+	* See also: https://microsoft.github.io/language-server-protocol/specifications/specification-current/#snippet_syntax
+	*/
+	InsertTextFormat.Snippet = 2;
+})(InsertTextFormat$1 || (InsertTextFormat$1 = {}));
+/**
+* Completion item tags are extra annotations that tweak the rendering of a completion
+* item.
+*
+* @since 3.15.0
+*/
+var CompletionItemTag$1;
+(function(CompletionItemTag) {
+	/**
+	* Render a completion as obsolete, usually using a strike-out.
+	*/
+	CompletionItemTag.Deprecated = 1;
+})(CompletionItemTag$1 || (CompletionItemTag$1 = {}));
+/**
+* The InsertReplaceEdit namespace provides functions to deal with insert / replace edits.
+*
+* @since 3.16.0
+*/
+var InsertReplaceEdit$1;
+(function(InsertReplaceEdit) {
+	/**
+	* Creates a new insert / replace edit
+	*/
+	function create(newText, insert, replace) {
+		return {
+			newText,
+			insert,
+			replace
+		};
+	}
+	InsertReplaceEdit.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link InsertReplaceEdit} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return candidate && Is$1.string(candidate.newText) && Range$8.is(candidate.insert) && Range$8.is(candidate.replace);
+	}
+	InsertReplaceEdit.is = is;
+})(InsertReplaceEdit$1 || (InsertReplaceEdit$1 = {}));
+/**
+* How whitespace and indentation is handled during completion
+* item insertion.
+*
+* @since 3.16.0
+*/
+var InsertTextMode$1;
+(function(InsertTextMode) {
+	/**
+	* The insertion or replace strings is taken as it is. If the
+	* value is multi line the lines below the cursor will be
+	* inserted using the indentation defined in the string value.
+	* The client will not apply any kind of adjustments to the
+	* string.
+	*/
+	InsertTextMode.asIs = 1;
+	/**
+	* The editor adjusts leading whitespace of new lines so that
+	* they match the indentation up to the cursor of the line for
+	* which the item is accepted.
+	*
+	* Consider a line like this: <2tabs><cursor><3tabs>foo. Accepting a
+	* multi line completion item is indented using 2 tabs and all
+	* following lines inserted will be indented using 2 tabs as well.
+	*/
+	InsertTextMode.adjustIndentation = 2;
+})(InsertTextMode$1 || (InsertTextMode$1 = {}));
+/**
+* Defines how values from a set of defaults and an individual item will be
+* merged.
+*
+* @since 3.18.0
+*/
+var ApplyKind$1;
+(function(ApplyKind) {
+	/**
+	* The value from the individual item (if provided and not `null`) will be
+	* used instead of the default.
+	*/
+	ApplyKind.Replace = 1;
+	/**
+	* The value from the item will be merged with the default.
+	*
+	* The specific rules for mergeing values are defined against each field
+	* that supports merging.
+	*/
+	ApplyKind.Merge = 2;
+})(ApplyKind$1 || (ApplyKind$1 = {}));
+var CompletionItemLabelDetails$1;
+(function(CompletionItemLabelDetails) {
+	function is(value) {
+		const candidate = value;
+		return candidate && (Is$1.string(candidate.detail) || candidate.detail === void 0) && (Is$1.string(candidate.description) || candidate.description === void 0);
+	}
+	CompletionItemLabelDetails.is = is;
+})(CompletionItemLabelDetails$1 || (CompletionItemLabelDetails$1 = {}));
+/**
+* The CompletionItem namespace provides functions to deal with
+* completion items.
+*/
+var CompletionItem$2;
+(function(CompletionItem) {
+	/**
+	* Create a completion item and seed it with a label.
+	* @param label The completion item's label
+	*/
+	function create(label) {
+		return { label };
+	}
+	CompletionItem.create = create;
+})(CompletionItem$2 || (CompletionItem$2 = {}));
+/**
+* The CompletionList namespace provides functions to deal with
+* completion lists.
+*/
+var CompletionList$3;
+(function(CompletionList) {
+	/**
+	* Creates a new completion list.
+	*
+	* @param items The completion items.
+	* @param isIncomplete The list is not complete.
+	*/
+	function create(items, isIncomplete) {
+		return {
+			items: items ? items : [],
+			isIncomplete: !!isIncomplete
+		};
+	}
+	CompletionList.create = create;
+})(CompletionList$3 || (CompletionList$3 = {}));
+var MarkedString$1;
+(function(MarkedString) {
+	/**
+	* Creates a marked string from plain text.
+	*
+	* @param plainText The plain text.
+	*/
+	function fromPlainText(plainText) {
+		return plainText.replace(/[\\`*_{}[\]()#+\-.!]/g, "\\$&");
+	}
+	MarkedString.fromPlainText = fromPlainText;
+	/**
+	* Checks whether the given value conforms to the {@link MarkedString} type.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.string(candidate) || Is$1.objectLiteral(candidate) && Is$1.string(candidate.language) && Is$1.string(candidate.value);
+	}
+	MarkedString.is = is;
+})(MarkedString$1 || (MarkedString$1 = {}));
+var Hover$2;
+(function(Hover) {
+	/**
+	* Checks whether the given value conforms to the {@link Hover} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return !!candidate && Is$1.objectLiteral(candidate) && (MarkupContent$1.is(candidate.contents) || MarkedString$1.is(candidate.contents) || Is$1.typedArray(candidate.contents, MarkedString$1.is)) && (value.range === void 0 || Range$8.is(value.range));
+	}
+	Hover.is = is;
+})(Hover$2 || (Hover$2 = {}));
+/**
+* The ParameterInformation namespace provides helper functions to work with
+* {@link ParameterInformation} literals.
+*/
+var ParameterInformation$2;
+(function(ParameterInformation) {
+	/**
+	* Creates a new parameter information literal.
+	*
+	* @param label A label string.
+	* @param documentation A doc string.
+	*/
+	function create(label, documentation) {
+		return documentation ? {
+			label,
+			documentation
+		} : { label };
+	}
+	ParameterInformation.create = create;
+})(ParameterInformation$2 || (ParameterInformation$2 = {}));
+/**
+* The SignatureInformation namespace provides helper functions to work with
+* {@link SignatureInformation} literals.
+*/
+var SignatureInformation$2;
+(function(SignatureInformation) {
+	function create(label, documentation, ...parameters) {
+		const result = { label };
+		if (Is$1.defined(documentation)) result.documentation = documentation;
+		if (Is$1.defined(parameters)) result.parameters = parameters;
+		else result.parameters = [];
+		return result;
+	}
+	SignatureInformation.create = create;
+})(SignatureInformation$2 || (SignatureInformation$2 = {}));
+/**
+* A document highlight kind.
+*/
+var DocumentHighlightKind$3;
+(function(DocumentHighlightKind) {
+	/**
+	* A textual occurrence.
+	*/
+	DocumentHighlightKind.Text = 1;
+	/**
+	* Read-access of a symbol, like reading a variable.
+	*/
+	DocumentHighlightKind.Read = 2;
+	/**
+	* Write-access of a symbol, like writing to a variable.
+	*/
+	DocumentHighlightKind.Write = 3;
+})(DocumentHighlightKind$3 || (DocumentHighlightKind$3 = {}));
+/**
+* DocumentHighlight namespace to provide helper functions to work with
+* {@link DocumentHighlight} literals.
+*/
+var DocumentHighlight$2;
+(function(DocumentHighlight) {
+	/**
+	* Create a DocumentHighlight object.
+	* @param range The range the highlight applies to.
+	* @param kind The highlight kind
+	*/
+	function create(range, kind) {
+		const result = { range };
+		if (Is$1.number(kind)) result.kind = kind;
+		return result;
+	}
+	DocumentHighlight.create = create;
+})(DocumentHighlight$2 || (DocumentHighlight$2 = {}));
+/**
+* A symbol kind.
+*/
+var SymbolKind$3;
+(function(SymbolKind) {
+	SymbolKind.File = 1;
+	SymbolKind.Module = 2;
+	SymbolKind.Namespace = 3;
+	SymbolKind.Package = 4;
+	SymbolKind.Class = 5;
+	SymbolKind.Method = 6;
+	SymbolKind.Property = 7;
+	SymbolKind.Field = 8;
+	SymbolKind.Constructor = 9;
+	SymbolKind.Enum = 10;
+	SymbolKind.Interface = 11;
+	SymbolKind.Function = 12;
+	SymbolKind.Variable = 13;
+	SymbolKind.Constant = 14;
+	SymbolKind.String = 15;
+	SymbolKind.Number = 16;
+	SymbolKind.Boolean = 17;
+	SymbolKind.Array = 18;
+	SymbolKind.Object = 19;
+	SymbolKind.Key = 20;
+	SymbolKind.Null = 21;
+	SymbolKind.EnumMember = 22;
+	SymbolKind.Struct = 23;
+	SymbolKind.Event = 24;
+	SymbolKind.Operator = 25;
+	SymbolKind.TypeParameter = 26;
+})(SymbolKind$3 || (SymbolKind$3 = {}));
+/**
+* Symbol tags are extra annotations that tweak the rendering of a symbol.
+*
+* @since 3.16
+*/
+var SymbolTag$1;
+(function(SymbolTag) {
+	/**
+	* Render a symbol as obsolete, usually using a strike-out.
+	*/
+	SymbolTag.Deprecated = 1;
+})(SymbolTag$1 || (SymbolTag$1 = {}));
+var SymbolInformation$2;
+(function(SymbolInformation) {
+	/**
+	* Creates a new symbol information literal.
+	*
+	* @param name The name of the symbol.
+	* @param kind The kind of the symbol.
+	* @param range The range of the location of the symbol.
+	* @param uri The resource of the location of symbol.
+	* @param containerName The name of the symbol containing the symbol.
+	*/
+	function create(name, kind, range, uri, containerName) {
+		const result = {
+			name,
+			kind,
+			location: {
+				uri,
+				range
+			}
+		};
+		if (containerName) result.containerName = containerName;
+		return result;
+	}
+	SymbolInformation.create = create;
+})(SymbolInformation$2 || (SymbolInformation$2 = {}));
+var WorkspaceSymbol$1;
+(function(WorkspaceSymbol) {
+	/**
+	* Create a new workspace symbol.
+	*
+	* @param name The name of the symbol.
+	* @param kind The kind of the symbol.
+	* @param uri The resource of the location of the symbol.
+	* @param range An options range of the location.
+	* @returns A WorkspaceSymbol.
+	*/
+	function create(name, kind, uri, range) {
+		return range !== void 0 ? {
+			name,
+			kind,
+			location: {
+				uri,
+				range
+			}
+		} : {
+			name,
+			kind,
+			location: { uri }
+		};
+	}
+	WorkspaceSymbol.create = create;
+})(WorkspaceSymbol$1 || (WorkspaceSymbol$1 = {}));
+var DocumentSymbol$1;
+(function(DocumentSymbol) {
+	/**
+	* Creates a new symbol information literal.
+	*
+	* @param name The name of the symbol.
+	* @param detail The detail of the symbol.
+	* @param kind The kind of the symbol.
+	* @param range The range of the symbol.
+	* @param selectionRange The selectionRange of the symbol.
+	* @param children Children of the symbol.
+	*/
+	function create(name, detail, kind, range, selectionRange, children) {
+		const result = {
+			name,
+			detail,
+			kind,
+			range,
+			selectionRange
+		};
+		if (children !== void 0) result.children = children;
+		return result;
+	}
+	DocumentSymbol.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link DocumentSymbol} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return candidate && Is$1.string(candidate.name) && Is$1.number(candidate.kind) && Range$8.is(candidate.range) && Range$8.is(candidate.selectionRange) && (candidate.detail === void 0 || Is$1.string(candidate.detail)) && (candidate.deprecated === void 0 || Is$1.boolean(candidate.deprecated)) && (candidate.children === void 0 || Array.isArray(candidate.children)) && (candidate.tags === void 0 || Array.isArray(candidate.tags));
+	}
+	DocumentSymbol.is = is;
+})(DocumentSymbol$1 || (DocumentSymbol$1 = {}));
+/**
+* A set of predefined code action kinds
+*/
+var CodeActionKind$1;
+(function(CodeActionKind) {
+	/**
+	* Empty kind.
+	*/
+	CodeActionKind.Empty = "";
+	/**
+	* Base kind for quickfix actions: 'quickfix'
+	*/
+	CodeActionKind.QuickFix = "quickfix";
+	/**
+	* Base kind for refactoring actions: 'refactor'
+	*/
+	CodeActionKind.Refactor = "refactor";
+	/**
+	* Base kind for refactoring extraction actions: 'refactor.extract'
+	*
+	* Example extract actions:
+	*
+	* - Extract method
+	* - Extract function
+	* - Extract variable
+	* - Extract interface from class
+	* - ...
+	*/
+	CodeActionKind.RefactorExtract = "refactor.extract";
+	/**
+	* Base kind for refactoring inline actions: 'refactor.inline'
+	*
+	* Example inline actions:
+	*
+	* - Inline function
+	* - Inline variable
+	* - Inline constant
+	* - ...
+	*/
+	CodeActionKind.RefactorInline = "refactor.inline";
+	/**
+	* Base kind for refactoring move actions: `refactor.move`
+	*
+	* Example move actions:
+	*
+	* - Move a function to a new file
+	* - Move a property between classes
+	* - Move method to base class
+	* - ...
+	*
+	* @since 3.18.0
+	*/
+	CodeActionKind.RefactorMove = "refactor.move";
+	/**
+	* Base kind for refactoring rewrite actions: 'refactor.rewrite'
+	*
+	* Example rewrite actions:
+	*
+	* - Convert JavaScript function to class
+	* - Add or remove parameter
+	* - Encapsulate field
+	* - Make method static
+	* - Move method to base class
+	* - ...
+	*/
+	CodeActionKind.RefactorRewrite = "refactor.rewrite";
+	/**
+	* Base kind for source actions: `source`
+	*
+	* Source code actions apply to the entire file.
+	*/
+	CodeActionKind.Source = "source";
+	/**
+	* Base kind for an organize imports source action: `source.organizeImports`
+	*/
+	CodeActionKind.SourceOrganizeImports = "source.organizeImports";
+	/**
+	* Base kind for auto-fix source actions: `source.fixAll`.
+	*
+	* Fix all actions automatically fix errors that have a clear fix that do not require user input.
+	* They should not suppress errors or perform unsafe fixes such as generating new types or classes.
+	*
+	* @since 3.15.0
+	*/
+	CodeActionKind.SourceFixAll = "source.fixAll";
+	/**
+	* Base kind for all code actions applying to the entire notebook's scope. CodeActionKinds using
+	* this should always begin with `notebook.`
+	*
+	* @since 3.18.0
+	*/
+	CodeActionKind.Notebook = "notebook";
+})(CodeActionKind$1 || (CodeActionKind$1 = {}));
+/**
+* The reason why code actions were requested.
+*
+* @since 3.17.0
+*/
+var CodeActionTriggerKind$1;
+(function(CodeActionTriggerKind) {
+	/**
+	* Code actions were explicitly requested by the user or by an extension.
+	*/
+	CodeActionTriggerKind.Invoked = 1;
+	/**
+	* Code actions were requested automatically.
+	*
+	* This typically happens when current selection in a file changes, but can
+	* also be triggered when file content changes.
+	*/
+	CodeActionTriggerKind.Automatic = 2;
+})(CodeActionTriggerKind$1 || (CodeActionTriggerKind$1 = {}));
+/**
+* The CodeActionContext namespace provides helper functions to work with
+* {@link CodeActionContext} literals.
+*/
+var CodeActionContext$1;
+(function(CodeActionContext) {
+	/**
+	* Creates a new CodeActionContext literal.
+	*/
+	function create(diagnostics, only, triggerKind) {
+		const result = { diagnostics };
+		if (only !== void 0 && only !== null) result.only = only;
+		if (triggerKind !== void 0 && triggerKind !== null) result.triggerKind = triggerKind;
+		return result;
+	}
+	CodeActionContext.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link CodeActionContext} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.typedArray(candidate.diagnostics, Diagnostic$2.is) && (candidate.only === void 0 || Is$1.typedArray(candidate.only, Is$1.string)) && (candidate.triggerKind === void 0 || candidate.triggerKind === CodeActionTriggerKind$1.Invoked || candidate.triggerKind === CodeActionTriggerKind$1.Automatic);
+	}
+	CodeActionContext.is = is;
+})(CodeActionContext$1 || (CodeActionContext$1 = {}));
+/**
+* Code action tags are extra annotations that tweak the behavior of a code action.
+*
+* @since 3.18.0
+*/
+var CodeActionTag$1;
+(function(CodeActionTag) {
+	/**
+	* Marks the code action as LLM-generated.
+	*/
+	CodeActionTag.LLMGenerated = 1;
+	/**
+	* Checks whether the given literal conforms to the {@link CodeActionTag} interface.
+	*/
+	function is(value) {
+		return Is$1.defined(value) && value === CodeActionTag.LLMGenerated;
+	}
+	CodeActionTag.is = is;
+})(CodeActionTag$1 || (CodeActionTag$1 = {}));
+var CodeAction$1;
+(function(CodeAction) {
+	function create(title, kindOrCommandOrEdit, kind) {
+		const result = { title };
+		let checkKind = true;
+		if (typeof kindOrCommandOrEdit === "string") {
+			checkKind = false;
+			result.kind = kindOrCommandOrEdit;
+		} else if (Command$1.is(kindOrCommandOrEdit)) result.command = kindOrCommandOrEdit;
+		else result.edit = kindOrCommandOrEdit;
+		if (checkKind && kind !== void 0) result.kind = kind;
+		return result;
+	}
+	CodeAction.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate && Is$1.string(candidate.title) && (candidate.diagnostics === void 0 || Is$1.typedArray(candidate.diagnostics, Diagnostic$2.is)) && (candidate.kind === void 0 || Is$1.string(candidate.kind)) && (candidate.edit !== void 0 || candidate.command !== void 0) && (candidate.command === void 0 || Command$1.is(candidate.command)) && (candidate.isPreferred === void 0 || Is$1.boolean(candidate.isPreferred)) && (candidate.edit === void 0 || WorkspaceEdit$2.is(candidate.edit)) && (candidate.tags === void 0 || Is$1.typedArray(candidate.tags, CodeActionTag$1.is));
+	}
+	CodeAction.is = is;
+})(CodeAction$1 || (CodeAction$1 = {}));
+/**
+* The CodeLens namespace provides helper functions to work with
+* {@link CodeLens} literals.
+*/
+var CodeLens$1;
+(function(CodeLens) {
+	/**
+	* Creates a new CodeLens literal.
+	*/
+	function create(range, data) {
+		const result = { range };
+		if (Is$1.defined(data)) result.data = data;
+		return result;
+	}
+	CodeLens.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link CodeLens} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Range$8.is(candidate.range) && (Is$1.undefined(candidate.command) || Command$1.is(candidate.command));
+	}
+	CodeLens.is = is;
+})(CodeLens$1 || (CodeLens$1 = {}));
+/**
+* The FormattingOptions namespace provides helper functions to work with
+* {@link FormattingOptions} literals.
+*/
+var FormattingOptions$2;
+(function(FormattingOptions) {
+	/**
+	* Creates a new FormattingOptions literal.
+	*/
+	function create(tabSize, insertSpaces) {
+		return {
+			tabSize,
+			insertSpaces
+		};
+	}
+	FormattingOptions.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link FormattingOptions} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.uinteger(candidate.tabSize) && Is$1.boolean(candidate.insertSpaces);
+	}
+	FormattingOptions.is = is;
+})(FormattingOptions$2 || (FormattingOptions$2 = {}));
+/**
+* The DocumentLink namespace provides helper functions to work with
+* {@link DocumentLink} literals.
+*/
+var DocumentLink$2;
+(function(DocumentLink) {
+	/**
+	* Creates a new DocumentLink literal.
+	*/
+	function create(range, target, data) {
+		return {
+			range,
+			target,
+			data
+		};
+	}
+	DocumentLink.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link DocumentLink} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Range$8.is(candidate.range) && (Is$1.undefined(candidate.target) || Is$1.string(candidate.target));
+	}
+	DocumentLink.is = is;
+})(DocumentLink$2 || (DocumentLink$2 = {}));
+/**
+* The SelectionRange namespace provides helper function to work with
+* SelectionRange literals.
+*/
+var SelectionRange$4;
+(function(SelectionRange) {
+	/**
+	* Creates a new SelectionRange
+	* @param range the range.
+	* @param parent an optional parent.
+	*/
+	function create(range, parent) {
+		return {
+			range,
+			parent
+		};
+	}
+	SelectionRange.create = create;
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Range$8.is(candidate.range) && (candidate.parent === void 0 || SelectionRange.is(candidate.parent));
+	}
+	SelectionRange.is = is;
+})(SelectionRange$4 || (SelectionRange$4 = {}));
+/**
+* A set of predefined token types. This set is not fixed
+* an clients can specify additional token types via the
+* corresponding client capabilities.
+*
+* @since 3.16.0
+*/
+var SemanticTokenTypes$1;
+(function(SemanticTokenTypes) {
+	SemanticTokenTypes["namespace"] = "namespace";
+	/**
+	* Represents a generic type. Acts as a fallback for types which can't be mapped to
+	* a specific type like class or enum.
+	*/
+	SemanticTokenTypes["type"] = "type";
+	SemanticTokenTypes["class"] = "class";
+	SemanticTokenTypes["enum"] = "enum";
+	SemanticTokenTypes["interface"] = "interface";
+	SemanticTokenTypes["struct"] = "struct";
+	SemanticTokenTypes["typeParameter"] = "typeParameter";
+	SemanticTokenTypes["parameter"] = "parameter";
+	SemanticTokenTypes["variable"] = "variable";
+	SemanticTokenTypes["property"] = "property";
+	SemanticTokenTypes["enumMember"] = "enumMember";
+	SemanticTokenTypes["event"] = "event";
+	SemanticTokenTypes["function"] = "function";
+	SemanticTokenTypes["method"] = "method";
+	SemanticTokenTypes["macro"] = "macro";
+	SemanticTokenTypes["keyword"] = "keyword";
+	SemanticTokenTypes["modifier"] = "modifier";
+	SemanticTokenTypes["comment"] = "comment";
+	SemanticTokenTypes["string"] = "string";
+	SemanticTokenTypes["number"] = "number";
+	SemanticTokenTypes["regexp"] = "regexp";
+	SemanticTokenTypes["operator"] = "operator";
+	/**
+	* @since 3.17.0
+	*/
+	SemanticTokenTypes["decorator"] = "decorator";
+	/**
+	* @since 3.18.0
+	*/
+	SemanticTokenTypes["label"] = "label";
+})(SemanticTokenTypes$1 || (SemanticTokenTypes$1 = {}));
+/**
+* A set of predefined token modifiers. This set is not fixed
+* an clients can specify additional token types via the
+* corresponding client capabilities.
+*
+* @since 3.16.0
+*/
+var SemanticTokenModifiers$1;
+(function(SemanticTokenModifiers) {
+	SemanticTokenModifiers["declaration"] = "declaration";
+	SemanticTokenModifiers["definition"] = "definition";
+	SemanticTokenModifiers["readonly"] = "readonly";
+	SemanticTokenModifiers["static"] = "static";
+	SemanticTokenModifiers["deprecated"] = "deprecated";
+	SemanticTokenModifiers["abstract"] = "abstract";
+	SemanticTokenModifiers["async"] = "async";
+	SemanticTokenModifiers["modification"] = "modification";
+	SemanticTokenModifiers["documentation"] = "documentation";
+	SemanticTokenModifiers["defaultLibrary"] = "defaultLibrary";
+})(SemanticTokenModifiers$1 || (SemanticTokenModifiers$1 = {}));
+/**
+* @since 3.16.0
+*/
+var SemanticTokens$1;
+(function(SemanticTokens) {
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && (candidate.resultId === void 0 || typeof candidate.resultId === "string") && Array.isArray(candidate.data) && (candidate.data.length === 0 || typeof candidate.data[0] === "number");
+	}
+	SemanticTokens.is = is;
+})(SemanticTokens$1 || (SemanticTokens$1 = {}));
+/**
+* The InlineValueText namespace provides functions to deal with InlineValueTexts.
+*
+* @since 3.17.0
+*/
+var InlineValueText$1;
+(function(InlineValueText) {
+	/**
+	* Creates a new InlineValueText literal.
+	*/
+	function create(range, text) {
+		return {
+			range,
+			text
+		};
+	}
+	InlineValueText.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate !== void 0 && candidate !== null && Range$8.is(candidate.range) && Is$1.string(candidate.text);
+	}
+	InlineValueText.is = is;
+})(InlineValueText$1 || (InlineValueText$1 = {}));
+/**
+* The InlineValueVariableLookup namespace provides functions to
+* deal with InlineValueVariableLookups.
+*
+* @since 3.17.0
+*/
+var InlineValueVariableLookup$1;
+(function(InlineValueVariableLookup) {
+	/**
+	* Creates a new InlineValueText literal.
+	*/
+	function create(range, variableName, caseSensitiveLookup) {
+		return {
+			range,
+			variableName,
+			caseSensitiveLookup
+		};
+	}
+	InlineValueVariableLookup.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate !== void 0 && candidate !== null && Range$8.is(candidate.range) && Is$1.boolean(candidate.caseSensitiveLookup) && (Is$1.string(candidate.variableName) || candidate.variableName === void 0);
+	}
+	InlineValueVariableLookup.is = is;
+})(InlineValueVariableLookup$1 || (InlineValueVariableLookup$1 = {}));
+/**
+* The InlineValueEvaluatableExpression namespace provides functions to deal with InlineValueEvaluatableExpression.
+*
+* @since 3.17.0
+*/
+var InlineValueEvaluatableExpression$1;
+(function(InlineValueEvaluatableExpression) {
+	/**
+	* Creates a new InlineValueEvaluatableExpression literal.
+	*/
+	function create(range, expression) {
+		return {
+			range,
+			expression
+		};
+	}
+	InlineValueEvaluatableExpression.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate !== void 0 && candidate !== null && Range$8.is(candidate.range) && (Is$1.string(candidate.expression) || candidate.expression === void 0);
+	}
+	InlineValueEvaluatableExpression.is = is;
+})(InlineValueEvaluatableExpression$1 || (InlineValueEvaluatableExpression$1 = {}));
+/**
+* The InlineValueContext namespace provides helper functions to work with
+* {@link InlineValueContext} literals.
+*
+* @since 3.17.0
+*/
+var InlineValueContext$1;
+(function(InlineValueContext) {
+	/**
+	* Creates a new InlineValueContext literal.
+	*/
+	function create(frameId, stoppedLocation) {
+		return {
+			frameId,
+			stoppedLocation
+		};
+	}
+	InlineValueContext.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link InlineValueContext} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Range$8.is(value.stoppedLocation);
+	}
+	InlineValueContext.is = is;
+})(InlineValueContext$1 || (InlineValueContext$1 = {}));
+/**
+* Inlay hint kinds.
+*
+* @since 3.17.0
+*/
+var InlayHintKind$1;
+(function(InlayHintKind) {
+	/**
+	* An inlay hint that for a type annotation.
+	*/
+	InlayHintKind.Type = 1;
+	/**
+	* An inlay hint that is for a parameter.
+	*/
+	InlayHintKind.Parameter = 2;
+	function is(value) {
+		return value === 1 || value === 2;
+	}
+	InlayHintKind.is = is;
+})(InlayHintKind$1 || (InlayHintKind$1 = {}));
+var InlayHintLabelPart$1;
+(function(InlayHintLabelPart) {
+	function create(value) {
+		return { value };
+	}
+	InlayHintLabelPart.create = create;
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && (candidate.tooltip === void 0 || Is$1.string(candidate.tooltip) || MarkupContent$1.is(candidate.tooltip)) && (candidate.location === void 0 || Location$2.is(candidate.location)) && (candidate.command === void 0 || Command$1.is(candidate.command));
+	}
+	InlayHintLabelPart.is = is;
+})(InlayHintLabelPart$1 || (InlayHintLabelPart$1 = {}));
+var InlayHint$1;
+(function(InlayHint) {
+	function create(position, label, kind) {
+		const result = {
+			position,
+			label
+		};
+		if (kind !== void 0) result.kind = kind;
+		return result;
+	}
+	InlayHint.create = create;
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Position$8.is(candidate.position) && (Is$1.string(candidate.label) || Is$1.typedArray(candidate.label, InlayHintLabelPart$1.is)) && (candidate.kind === void 0 || InlayHintKind$1.is(candidate.kind)) && candidate.textEdits === void 0 || Is$1.typedArray(candidate.textEdits, TextEdit$5.is) && (candidate.tooltip === void 0 || Is$1.string(candidate.tooltip) || MarkupContent$1.is(candidate.tooltip)) && (candidate.paddingLeft === void 0 || Is$1.boolean(candidate.paddingLeft)) && (candidate.paddingRight === void 0 || Is$1.boolean(candidate.paddingRight));
+	}
+	InlayHint.is = is;
+})(InlayHint$1 || (InlayHint$1 = {}));
+var StringValue$1;
+(function(StringValue) {
+	function createSnippet(value) {
+		return {
+			kind: "snippet",
+			value
+		};
+	}
+	StringValue.createSnippet = createSnippet;
+	function isSnippet(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && candidate.kind === "snippet" && Is$1.string(candidate.value);
+	}
+	StringValue.isSnippet = isSnippet;
+})(StringValue$1 || (StringValue$1 = {}));
+var InlineCompletionItem$1;
+(function(InlineCompletionItem) {
+	function create(insertText, filterText, range, command) {
+		return {
+			insertText,
+			filterText,
+			range,
+			command
+		};
+	}
+	InlineCompletionItem.create = create;
+})(InlineCompletionItem$1 || (InlineCompletionItem$1 = {}));
+var InlineCompletionList$1;
+(function(InlineCompletionList) {
+	function create(items) {
+		return { items };
+	}
+	InlineCompletionList.create = create;
+})(InlineCompletionList$1 || (InlineCompletionList$1 = {}));
+/**
+* Describes how an {@link InlineCompletionItemProvider inline completion provider} was triggered.
+*
+* @since 3.18.0
+*/
+var InlineCompletionTriggerKind$1;
+(function(InlineCompletionTriggerKind) {
+	/**
+	* Completion was triggered explicitly by a user gesture.
+	*/
+	InlineCompletionTriggerKind.Invoked = 1;
+	/**
+	* Completion was triggered automatically while editing.
+	*/
+	InlineCompletionTriggerKind.Automatic = 2;
+})(InlineCompletionTriggerKind$1 || (InlineCompletionTriggerKind$1 = {}));
+var SelectedCompletionInfo$1;
+(function(SelectedCompletionInfo) {
+	function create(range, text) {
+		return {
+			range,
+			text
+		};
+	}
+	SelectedCompletionInfo.create = create;
+})(SelectedCompletionInfo$1 || (SelectedCompletionInfo$1 = {}));
+var InlineCompletionContext$1;
+(function(InlineCompletionContext) {
+	function create(triggerKind, selectedCompletionInfo) {
+		return {
+			triggerKind,
+			selectedCompletionInfo
+		};
+	}
+	InlineCompletionContext.create = create;
+})(InlineCompletionContext$1 || (InlineCompletionContext$1 = {}));
+var WorkspaceFolder$2;
+(function(WorkspaceFolder) {
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && URI$1.is(candidate.uri) && Is$1.string(candidate.name);
+	}
+	WorkspaceFolder.is = is;
+})(WorkspaceFolder$2 || (WorkspaceFolder$2 = {}));
+/**
+* @deprecated Use the text document from the new vscode-languageserver-textdocument package.
+*/
+var TextDocument$2;
+(function(TextDocument) {
+	/**
+	* Creates a new ITextDocument literal from the given uri and content.
+	* @param uri The document's uri.
+	* @param languageId The document's language Id.
+	* @param version The document's version.
+	* @param content The document's content.
+	*/
+	function create(uri, languageId, version, content) {
+		return new FullTextDocument$2(uri, languageId, version, content);
+	}
+	TextDocument.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link ITextDocument} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is$1.objectLiteral(candidate) && Is$1.string(candidate.uri) && (Is$1.undefined(candidate.languageId) || Is$1.string(candidate.languageId)) && Is$1.uinteger(candidate.lineCount) && Is$1.func(candidate.getText) && Is$1.func(candidate.positionAt) && Is$1.func(candidate.offsetAt) ? true : false;
+	}
+	TextDocument.is = is;
+	function applyEdits(document, edits) {
+		let text = document.getText();
+		const sortedEdits = mergeSort(edits, (a, b) => {
+			const diff = a.range.start.line - b.range.start.line;
+			if (diff === 0) return a.range.start.character - b.range.start.character;
+			return diff;
+		});
+		let lastModifiedOffset = text.length;
+		for (let i = sortedEdits.length - 1; i >= 0; i--) {
+			const e = sortedEdits[i];
+			const startOffset = document.offsetAt(e.range.start);
+			const endOffset = document.offsetAt(e.range.end);
+			if (endOffset <= lastModifiedOffset) text = text.substring(0, startOffset) + e.newText + text.substring(endOffset, text.length);
+			else throw new Error("Overlapping edit");
+			lastModifiedOffset = startOffset;
+		}
+		return text;
+	}
+	TextDocument.applyEdits = applyEdits;
+	function mergeSort(data, compare) {
+		if (data.length <= 1) return data;
+		const p = data.length / 2 | 0;
+		const left = data.slice(0, p);
+		const right = data.slice(p);
+		mergeSort(left, compare);
+		mergeSort(right, compare);
+		let leftIdx = 0;
+		let rightIdx = 0;
+		let i = 0;
+		while (leftIdx < left.length && rightIdx < right.length) if (compare(left[leftIdx], right[rightIdx]) <= 0) data[i++] = left[leftIdx++];
+		else data[i++] = right[rightIdx++];
+		while (leftIdx < left.length) data[i++] = left[leftIdx++];
+		while (rightIdx < right.length) data[i++] = right[rightIdx++];
+		return data;
+	}
+})(TextDocument$2 || (TextDocument$2 = {}));
+/**
+* @deprecated Use the text document from the new vscode-languageserver-textdocument package.
+*/
+var FullTextDocument$2 = class {
+	constructor(uri, languageId, version, content) {
+		this._uri = uri;
+		this._languageId = languageId;
+		this._version = version;
+		this._content = content;
+		this._lineOffsets = void 0;
+	}
+	get uri() {
+		return this._uri;
+	}
+	get languageId() {
+		return this._languageId;
+	}
+	get version() {
+		return this._version;
+	}
+	getText(range) {
+		if (range) {
+			const start = this.offsetAt(range.start);
+			const end = this.offsetAt(range.end);
+			return this._content.substring(start, end);
+		}
+		return this._content;
+	}
+	update(event, version) {
+		this._content = event.text;
+		this._version = version;
+		this._lineOffsets = void 0;
+	}
+	getLineOffsets() {
+		if (this._lineOffsets === void 0) {
+			const lineOffsets = [];
+			const text = this._content;
+			let isLineStart = true;
+			for (let i = 0; i < text.length; i++) {
+				if (isLineStart) {
+					lineOffsets.push(i);
+					isLineStart = false;
+				}
+				const ch = text.charAt(i);
+				isLineStart = ch === "\r" || ch === "\n";
+				if (ch === "\r" && i + 1 < text.length && text.charAt(i + 1) === "\n") i++;
+			}
+			if (isLineStart && text.length > 0) lineOffsets.push(text.length);
+			this._lineOffsets = lineOffsets;
+		}
+		return this._lineOffsets;
+	}
+	positionAt(offset) {
+		offset = Math.max(Math.min(offset, this._content.length), 0);
+		const lineOffsets = this.getLineOffsets();
+		let low = 0, high = lineOffsets.length;
+		if (high === 0) return Position$8.create(0, offset);
+		while (low < high) {
+			const mid = Math.floor((low + high) / 2);
+			if (lineOffsets[mid] > offset) high = mid;
+			else low = mid + 1;
+		}
+		const line = low - 1;
+		return Position$8.create(line, offset - lineOffsets[line]);
+	}
+	offsetAt(position) {
+		const lineOffsets = this.getLineOffsets();
+		if (position.line >= lineOffsets.length) return this._content.length;
+		else if (position.line < 0) return 0;
+		const lineOffset = lineOffsets[position.line];
+		const nextLineOffset = position.line + 1 < lineOffsets.length ? lineOffsets[position.line + 1] : this._content.length;
+		return Math.max(Math.min(lineOffset + position.character, nextLineOffset), lineOffset);
+	}
+	get lineCount() {
+		return this.getLineOffsets().length;
+	}
+};
+var Is$1;
+(function(Is) {
+	const toString = Object.prototype.toString;
+	function defined(value) {
+		return typeof value !== "undefined";
+	}
+	Is.defined = defined;
+	function undefined(value) {
+		return typeof value === "undefined";
+	}
+	Is.undefined = undefined;
+	function boolean(value) {
+		return value === true || value === false;
+	}
+	Is.boolean = boolean;
+	function string(value) {
+		return toString.call(value) === "[object String]";
+	}
+	Is.string = string;
+	function number(value) {
+		return toString.call(value) === "[object Number]";
+	}
+	Is.number = number;
+	function numberRange(value, min, max) {
+		return toString.call(value) === "[object Number]" && min <= value && value <= max;
+	}
+	Is.numberRange = numberRange;
+	function integer(value) {
+		return toString.call(value) === "[object Number]" && -2147483648 <= value && value <= 2147483647;
+	}
+	Is.integer = integer;
+	function uinteger(value) {
+		return toString.call(value) === "[object Number]" && 0 <= value && value <= 2147483647;
+	}
+	Is.uinteger = uinteger;
+	function func(value) {
+		return toString.call(value) === "[object Function]";
+	}
+	Is.func = func;
+	function objectLiteral(value) {
+		return value !== null && typeof value === "object";
+	}
+	Is.objectLiteral = objectLiteral;
+	function typedArray(value, check) {
+		return Array.isArray(value) && value.every(check);
+	}
+	Is.typedArray = typedArray;
+})(Is$1 || (Is$1 = {}));
 // servers/html/node_modules/vscode-languageserver-textdocument/lib/esm/main.js
-init_main();
-var FullTextDocument = class FullTextDocument {
+var FullTextDocument$1 = class FullTextDocument$1 {
 	constructor(uri, languageId, version, content) {
 		this._uri = uri;
 		this._languageId = languageId;
@@ -12660,11 +14633,18 @@ var FullTextDocument = class FullTextDocument {
 		return this._content;
 	}
 	update(changes, version) {
-		for (const change of changes) if (FullTextDocument.isIncremental(change)) {
+		for (const change of changes) if (FullTextDocument$1.isIncremental(change)) {
 			const range = getWellformedRange(change.range);
 			const startOffset = this.offsetAt(range.start);
 			const endOffset = this.offsetAt(range.end);
 			this._content = this._content.substring(0, startOffset) + change.text + this._content.substring(endOffset, this._content.length);
+			const insertedEndOffset = startOffset + change.text.length;
+			const crlfAtStart = this._content.charCodeAt(startOffset - 1) === 13 && this._content.charCodeAt(startOffset) === 10;
+			const crlfAtEnd = this._content.charCodeAt(insertedEndOffset - 1) === 13 && this._content.charCodeAt(insertedEndOffset) === 10;
+			if (crlfAtStart || crlfAtEnd) {
+				this._lineOffsets = void 0;
+				continue;
+			}
 			const startLine = Math.max(range.start.line, 0);
 			const endLine = Math.max(range.end.line, 0);
 			let lineOffsets = this._lineOffsets;
@@ -12674,7 +14654,7 @@ var FullTextDocument = class FullTextDocument {
 			else this._lineOffsets = lineOffsets = lineOffsets.slice(0, startLine + 1).concat(addedLineOffsets, lineOffsets.slice(endLine + 1));
 			const diff = change.text.length - (endOffset - startOffset);
 			if (diff !== 0) for (let i = startLine + 1 + addedLineOffsets.length, len = lineOffsets.length; i < len; i++) lineOffsets[i] = lineOffsets[i] + diff;
-		} else if (FullTextDocument.isFull(change)) {
+		} else if (FullTextDocument$1.isFull(change)) {
 			this._content = change.text;
 			this._lineOffsets = void 0;
 		} else throw new Error("Unknown change event received");
@@ -12776,7 +14756,7 @@ var FullTextDocument = class FullTextDocument {
 		return candidate !== void 0 && candidate !== null && typeof candidate.text === "string" && candidate.range === void 0 && candidate.rangeLength === void 0;
 	}
 };
-var TextDocument;
+var TextDocument$1;
 (function(TextDocument) {
 	/**
 	* Creates a new text document.
@@ -12787,7 +14767,7 @@ var TextDocument;
 	* @param content The document's content.
 	*/
 	function create(uri, languageId, version, content) {
-		return new FullTextDocument(uri, languageId, version, content);
+		return new FullTextDocument$1(uri, languageId, version, content);
 	}
 	TextDocument.create = create;
 	/**
@@ -12800,7 +14780,7 @@ var TextDocument;
 	*
 	*/
 	function update(document, changes, version) {
-		if (document instanceof FullTextDocument) {
+		if (document instanceof FullTextDocument$1) {
 			document.update(changes, version);
 			return document;
 		} else throw new Error("TextDocument.update: document must be created by TextDocument.create");
@@ -12826,7 +14806,7 @@ var TextDocument;
 		return spans.join("");
 	}
 	TextDocument.applyEdits = applyEdits;
-})(TextDocument || (TextDocument = {}));
+})(TextDocument$1 || (TextDocument$1 = {}));
 function mergeSort(data, compare) {
 	if (data.length <= 1) return data;
 	const p = data.length / 2 | 0;
@@ -12878,8 +14858,8 @@ function getWellformedEdit(textEdit) {
 var ClientCapabilities$1;
 (function(ClientCapabilities) {
 	ClientCapabilities.LATEST = { textDocument: {
-		completion: { completionItem: { documentationFormat: [MarkupKind$1.Markdown, MarkupKind$1.PlainText] } },
-		hover: { contentFormat: [MarkupKind$1.Markdown, MarkupKind$1.PlainText] }
+		completion: { completionItem: { documentationFormat: [MarkupKind$2.Markdown, MarkupKind$2.PlainText] } },
+		hover: { contentFormat: [MarkupKind$2.Markdown, MarkupKind$2.PlainText] }
 	} };
 })(ClientCapabilities$1 || (ClientCapabilities$1 = {}));
 var FileType$1;
@@ -13018,7 +14998,7 @@ function getEntryMarkdownDescription(entry, settings) {
 			result += status;
 		}
 		if (typeof entry.description === "string") result += textToMarkedString(entry.description);
-		else result += entry.description.kind === MarkupKind$1.Markdown ? entry.description.value : textToMarkedString(entry.description.value);
+		else result += entry.description.kind === MarkupKind$2.Markdown ? entry.description.value : textToMarkedString(entry.description.value);
 		if (entry.baseline && !status) result += `\n\n${getEntryBaselineImage$1(entry.baseline)} _${getEntryBaselineStatus$1(entry.baseline, entry.browsers)}_`;
 		if ("syntax" in entry && entry.syntax) result += `\n\nSyntax: ${textToMarkedString(entry.syntax)}`;
 	}
@@ -13158,13 +15138,13 @@ const colorFunctions = [
 	{
 		label: "color",
 		func: "color($color-space $red $green $blue)",
-		insertText: "color(${1|srgb,srgb-linear,display-p3,a98-rgb,prophoto-rgb,rec2020,xyx,xyz-d50,xyz-d65|} ${2:red} ${3:green} ${4:blue})",
+		insertText: "color(${1|srgb,srgb-linear,display-p3,a98-rgb,prophoto-rgb,rec2020,xyz,xyz-d50,xyz-d65|} ${2:red} ${3:green} ${4:blue})",
 		desc: import_main$1.t("Creates a Color in a specific color space from red, green, and blue values.")
 	},
 	{
 		label: "color relative",
 		func: "color(from $color $color-space $red $green $blue)",
-		insertText: "color(from ${1:color} ${2|srgb,srgb-linear,display-p3,a98-rgb,prophoto-rgb,rec2020,xyx,xyz-d50,xyz-d65|} ${3:r} ${4:g} ${5:b})",
+		insertText: "color(from ${1:color} ${2|srgb,srgb-linear,display-p3,a98-rgb,prophoto-rgb,rec2020,xyz,xyz-d50,xyz-d65|} ${3:r} ${4:g} ${5:b})",
 		desc: import_main$1.t("Creates a Color in a specific color space from the red, green, and blue values of another Color.")
 	},
 	{
@@ -13178,33 +15158,9 @@ const colorFunctions = [
 		func: "color-mix(in $color-space $interpolation-method hue, $color $percentage, $color $percentage)",
 		insertText: "color-mix(in ${1|hsl,hwb,lch,oklch|} ${2|shorter hue,longer hue,increasing hue,decreasing hue|}, ${3:color} ${4:percentage}, ${5:color} ${6:percentage})",
 		desc: import_main$1.t("Mix two colors together in a polar color space.")
-	},
-	{
-		label: "lab",
-		func: "lab($lightness $channel_a $channel_b $alpha)",
-		insertText: "lab(${1:lightness} ${2:a} ${3:b} ${4:alpha})",
-		desc: import_main$1.t("css.builtin.lab", "Creates a Color from Lightness, Channel a, Channel b and alpha values.")
-	},
-	{
-		label: "lab relative",
-		func: "lab(from $color $lightness $channel_a $channel_b $alpha)",
-		insertText: "lab(from ${1:color} ${2:lightness} ${3:channel_a} ${4:channel_b} ${5:alpha})",
-		desc: import_main$1.t("css.builtin.lab", "Creates a Color from Lightness, Channel a, Channel b and alpha values of another Color.")
-	},
-	{
-		label: "lch",
-		func: "lch($lightness $chrome $hue $alpha)",
-		insertText: "lch(${1:lightness} ${2:chrome} ${3:hue} ${4:alpha})",
-		desc: import_main$1.t("css.builtin.lab", "Creates a Color from Lightness, Chroma, Hue and alpha values.")
-	},
-	{
-		label: "lch relative",
-		func: "lch(from $color $lightness $chrome $hue $alpha)",
-		insertText: "lch(from ${1:color} ${2:lightness} ${3:chrome} ${4:hue} ${5:alpha})",
-		desc: import_main$1.t("css.builtin.lab", "Creates a Color from Lightness, Chroma, Hue and alpha values of another Color.")
 	}
 ];
-const colorFunctionNameRegExp = /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)$/iu;
+const colorFunctionNameRegExp = /^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)$/iu;
 const colors = {
 	aliceblue: "#f0f8ff",
 	antiquewhite: "#faebd7",
@@ -13296,7 +15252,7 @@ const colors = {
 	mediumaquamarine: "#66cdaa",
 	mediumblue: "#0000cd",
 	mediumorchid: "#ba55d3",
-	mediumpurple: "#9370d8",
+	mediumpurple: "#9370db",
 	mediumseagreen: "#3cb371",
 	mediumslateblue: "#7b68ee",
 	mediumspringgreen: "#00fa9a",
@@ -13317,7 +15273,7 @@ const colors = {
 	palegoldenrod: "#eee8aa",
 	palegreen: "#98fb98",
 	paleturquoise: "#afeeee",
-	palevioletred: "#d87093",
+	palevioletred: "#db7093",
 	papayawhip: "#ffefd5",
 	peachpuff: "#ffdab9",
 	peru: "#cd853f",
@@ -13379,7 +15335,7 @@ function getAngle(node) {
 	const m = /^(?<numberString>[-+]?[0-9]*\.?[0-9]+)(?<unit>deg|rad|grad|turn)?$/iu.exec(textValue);
 	if (m?.groups?.["numberString"]) {
 		const value = Number.parseFloat(m.groups["numberString"]);
-		if (!Number.isNaN(value)) switch (m.groups["unit"]) {
+		if (!Number.isNaN(value)) switch (m.groups["unit"]?.toLowerCase()) {
 			case "deg": return value % DEGREES_PER_CIRCLE;
 			case "grad": return value * GRAD_TO_DEGREE_FACTOR % DEGREES_PER_CIRCLE;
 			case "rad": return value * RADIANS_TO_DEGREES_FACTOR % DEGREES_PER_CIRCLE;
@@ -13744,6 +15700,189 @@ function colorFromOKLCH(l, c, h, alpha = 1) {
 	const lab = labFromLCH(l, c, h, alpha);
 	return colorFromOKLAB(lab.l, lab.a, lab.b, alpha);
 }
+function multiplyMatrix(m, v) {
+	return [
+		m[0][0] * v[0] + m[0][1] * v[1] + m[0][2] * v[2],
+		m[1][0] * v[0] + m[1][1] * v[1] + m[1][2] * v[2],
+		m[2][0] * v[0] + m[2][1] * v[1] + m[2][2] * v[2]
+	];
+}
+const D50_TO_D65 = [
+	[
+		.955473421488075,
+		-.02309845494876471,
+		.06325924320057072
+	],
+	[
+		-.0283697093338637,
+		1.0099953980813041,
+		.021041441191917323
+	],
+	[
+		.012314014864481998,
+		-.020507649298898964,
+		1.330365926242124
+	]
+];
+const XYZ_D65_TO_LINEAR_SRGB = [
+	[
+		12831 / 3959,
+		-329 / 214,
+		-1974 / 3959
+	],
+	[
+		-851781 / 878810,
+		1648619 / 878810,
+		36519 / 878810
+	],
+	[
+		705 / 12673,
+		-2585 / 12673,
+		705 / 667
+	]
+];
+const LINEAR_SRGB_TO_XYZ_D65 = [
+	[
+		506752 / 1228815,
+		87881 / 245763,
+		12673 / 70218
+	],
+	[
+		87098 / 409605,
+		175762 / 245763,
+		12673 / 175545
+	],
+	[
+		7918 / 409605,
+		87881 / 737289,
+		1001167 / 1053270
+	]
+];
+const LINEAR_DISPLAY_P3_TO_XYZ_D65 = [
+	[
+		608311 / 1250200,
+		189793 / 714400,
+		198249 / 1000160
+	],
+	[
+		35783 / 156275,
+		247089 / 357200,
+		198249 / 2500400
+	],
+	[
+		0,
+		32229 / 714400,
+		5220557 / 5000800
+	]
+];
+const LINEAR_A98_RGB_TO_XYZ_D65 = [
+	[
+		573536 / 994567,
+		263643 / 1420810,
+		187206 / 994567
+	],
+	[
+		591459 / 1989134,
+		6239551 / 9945670,
+		374412 / 4972835
+	],
+	[
+		53769 / 1989134,
+		351524 / 4972835,
+		4929758 / 4972835
+	]
+];
+const LINEAR_PROPHOTO_RGB_TO_XYZ_D50 = [
+	[
+		.7977666449006423,
+		.13518129740053308,
+		.0313477341283922
+	],
+	[
+		.2880748288194013,
+		.711835234241873,
+		8993693872564e-17
+	],
+	[
+		0,
+		0,
+		.8251046025104602
+	]
+];
+const LINEAR_REC2020_TO_XYZ_D65 = [
+	[
+		63426534 / 99577255,
+		20160776 / 139408157,
+		47086771 / 278816314
+	],
+	[
+		26158966 / 99577255,
+		472592308 / 697040785,
+		8267143 / 139408157
+	],
+	[
+		0,
+		19567812 / 697040785,
+		295819943 / 278816314
+	]
+];
+function srgbToLinear(c) {
+	const abs = Math.abs(c);
+	return abs <= .04045 ? c / 12.92 : Math.sign(c) * Math.pow((abs + .055) / 1.055, 2.4);
+}
+function linearToSrgb(c) {
+	const abs = Math.abs(c);
+	return abs > .0031308 ? Math.sign(c) * (1.055 * Math.pow(abs, 1 / 2.4) - .055) : 12.92 * c;
+}
+const colorSpaceToXYZD65 = {
+	"srgb": (rgb) => multiplyMatrix(LINEAR_SRGB_TO_XYZ_D65, rgb.map(srgbToLinear)),
+	"srgb-linear": (rgb) => multiplyMatrix(LINEAR_SRGB_TO_XYZ_D65, rgb),
+	"display-p3": (rgb) => multiplyMatrix(LINEAR_DISPLAY_P3_TO_XYZ_D65, rgb.map(srgbToLinear)),
+	"a98-rgb": (rgb) => multiplyMatrix(LINEAR_A98_RGB_TO_XYZ_D65, rgb.map((c) => Math.sign(c) * Math.pow(Math.abs(c), 563 / 256))),
+	"prophoto-rgb": (rgb) => multiplyMatrix(D50_TO_D65, multiplyMatrix(LINEAR_PROPHOTO_RGB_TO_XYZ_D50, rgb.map((c) => {
+		const abs = Math.abs(c);
+		return abs <= 16 / 512 ? c / 16 : Math.sign(c) * Math.pow(abs, 1.8);
+	}))),
+	"rec2020": (rgb) => multiplyMatrix(LINEAR_REC2020_TO_XYZ_D65, rgb.map((c) => Math.sign(c) * Math.pow(Math.abs(c), 2.4))),
+	"xyz": (xyz) => xyz,
+	"xyz-d65": (xyz) => xyz,
+	"xyz-d50": (xyz) => multiplyMatrix(D50_TO_D65, xyz)
+};
+/**
+* `color(<colorspace> c1 c2 c3 [/ alpha])`, converted to sRGB and clipped to its gamut.
+* https://www.w3.org/TR/css-color-4/#color-function
+*/
+function colorFromColorFunction(values) {
+	let alpha = 1;
+	try {
+		const last = values[values.length - 1];
+		if (values.length === 4 && last instanceof BinaryExpression) {
+			const left = last.getLeft(), right = last.getRight(), operator = last.getOperator();
+			if (left && right && operator && operator.matches("/")) {
+				values = [
+					values[0],
+					values[1],
+					values[2],
+					left
+				];
+				alpha = getNumericValue(right, 1);
+			}
+		}
+		if (values.length !== 4) return null;
+		const toXYZD65 = colorSpaceToXYZD65[values[0].getText().toLowerCase()];
+		if (!toXYZD65) return null;
+		const channels = values.slice(1).map((value) => value.getText() === "none" ? 0 : getNumericValue(value, 1, -1e400, 1e400));
+		const [red, green, blue] = multiplyMatrix(XYZ_D65_TO_LINEAR_SRGB, toXYZD65(channels)).map((c) => Math.min(Math.max(linearToSrgb(c), 0), 1));
+		return {
+			red,
+			green,
+			blue,
+			alpha
+		};
+	} catch {
+		return null;
+	}
+}
 function getColorValue(node) {
 	if (node.type === NodeType.HexColorValue) return colorFromHex(node.getText());
 	else if (node.type === NodeType.Function) {
@@ -13754,7 +15893,7 @@ function getColorValue(node) {
 			const functionArg = colorValues[0].getChildren();
 			if (functionArg.length === 1 && functionArg[0].type === NodeType.Expression) {
 				colorValues = functionArg[0].getChildren();
-				if (colorValues.length === 3) {
+				if (colorValues.length === 3 && name !== "color") {
 					const lastValue = colorValues[2];
 					if (lastValue instanceof BinaryExpression) {
 						const left = lastValue.getLeft(), right = lastValue.getRight(), operator = lastValue.getOperator();
@@ -13768,6 +15907,7 @@ function getColorValue(node) {
 				}
 			}
 		}
+		if (name === "color") return colorFromColorFunction(colorValues);
 		if (!name || colorValues.length < 3 || colorValues.length > 4) return null;
 		try {
 			const alpha = colorValues.length === 4 ? getNumericValue(colorValues[3], 1) : 1;
@@ -14425,7 +16565,8 @@ var Parser = class {
 			}
 			this.consumeToken();
 		} while (!this.peek(TokenType$2.EOF));
-		return this.finish(node);
+		node.length = this.token.offset - node.offset;
+		return node;
 	}
 	_parseStylesheetStart() {
 		return this._parseCharset();
@@ -15115,7 +17256,7 @@ var Parser = class {
 		} else return this.finish(node, ParseError.LeftParenthesisExpected, [], [TokenType$2.CurlyL]);
 		return this.finish(node);
 	}
-	_parseUnknownAtRule() {
+	_parseUnknownAtRule(interpolationToken) {
 		if (!this.peek(TokenType$2.AtKeyword)) return null;
 		const node = this.create(UnknownAtRule);
 		node.addChild(this._parseUnknownAtRuleName());
@@ -15125,6 +17266,11 @@ var Parser = class {
 		let parensDepth = 0;
 		let bracketsDepth = 0;
 		done: while (true) {
+			if (this.token.type === interpolationToken) {
+				curlyDepth++;
+				this.consumeToken();
+				continue;
+			}
 			switch (this.token.type) {
 				case TokenType$2.SemiColon:
 					if (isTopLevel()) break done;
@@ -15706,6 +17852,7 @@ var ScopeBuilder = class {
 		return true;
 	}
 	visitVariableDeclarationNode(node) {
+		if (!node.getVariable()) return true;
 		const value = node.getValue() ? node.getValue().getText() : void 0;
 		this.addSymbol(node, node.getName(), value, ReferenceType.Variable);
 		return true;
@@ -16270,7 +18417,7 @@ function pathToReplaceRange$1(valueBeforeCursor, fullValue, fullValueRange) {
 		let endPos;
 		if (whitespaceIndex !== -1) endPos = shiftPosition$1(startPos, whitespaceIndex);
 		else endPos = fullValueRange.end;
-		replaceRange = Range$7.create(startPos, endPos);
+		replaceRange = Range$8.create(startPos, endPos);
 	}
 	return replaceRange;
 }
@@ -16279,8 +18426,8 @@ function createCompletionItem$1(name, isDir, replaceRange) {
 		name = name + "/";
 		return {
 			label: escapePath(name),
-			kind: CompletionItemKind$2.Folder,
-			textEdit: TextEdit$4.replace(replaceRange, escapePath(name)),
+			kind: CompletionItemKind$3.Folder,
+			textEdit: TextEdit$5.replace(replaceRange, escapePath(name)),
 			command: {
 				title: "Suggest",
 				command: "editor.action.triggerSuggest"
@@ -16288,23 +18435,23 @@ function createCompletionItem$1(name, isDir, replaceRange) {
 		};
 	} else return {
 		label: escapePath(name),
-		kind: CompletionItemKind$2.File,
-		textEdit: TextEdit$4.replace(replaceRange, escapePath(name))
+		kind: CompletionItemKind$3.File,
+		textEdit: TextEdit$5.replace(replaceRange, escapePath(name))
 	};
 }
 function escapePath(p) {
 	return p.replace(/(\s|\(|\)|,|"|')/g, "\\$1");
 }
 function shiftPosition$1(pos, offset) {
-	return Position$7.create(pos.line, pos.character + offset);
+	return Position$8.create(pos.line, pos.character + offset);
 }
 function shiftRange$1(range, startOffset, endOffset) {
 	const start = shiftPosition$1(range.start, startOffset);
 	const end = shiftPosition$1(range.end, endOffset);
-	return Range$7.create(start, end);
+	return Range$8.create(start, end);
 }
 // servers/html/node_modules/vscode-css-languageservice/lib/esm/services/cssCompletion.js
-const SnippetFormat = InsertTextFormat.Snippet;
+const SnippetFormat = InsertTextFormat$1.Snippet;
 const retriggerCommand = {
 	title: "Suggest",
 	command: "editor.action.triggerSuggest"
@@ -16405,7 +18552,7 @@ var CSSCompletion = class {
 		};
 		this.position = position;
 		this.currentWord = getCurrentWord(document, this.offset);
-		this.defaultReplaceRange = Range$7.create(Position$7.create(this.position.line, this.position.character - this.currentWord.length), this.position);
+		this.defaultReplaceRange = Range$8.create(Position$8.create(this.position.line, this.position.character - this.currentWord.length), this.position);
 		this.textDocument = document;
 		this.styleSheet = styleSheet;
 		this.documentSettings = documentSettings;
@@ -16443,21 +18590,27 @@ var CSSCompletion = class {
 				else if (node instanceof RuleSet) this.getCompletionsForRuleSet(node, result);
 				else if (node instanceof Interpolation) this.getCompletionsForInterpolation(node, result);
 				else if (node instanceof FunctionDeclaration) this.getCompletionsForFunctionDeclaration(node, result);
-				else if (node instanceof MixinReference) this.getCompletionsForMixinReference(node, result);
+				else if (node.type === NodeType.ReturnStatement) {
+					this.getVariableProposals(null, result);
+					this.getTermProposals(void 0, null, result);
+				} else if (node instanceof MixinReference) this.getCompletionsForMixinReference(node, result);
 				else if (node instanceof Function) this.getCompletionsForFunctionArgument(null, node, result);
 				else if (node instanceof Supports) this.getCompletionsForSupports(node, result);
 				else if (node instanceof SupportsCondition) this.getCompletionsForSupportsCondition(node, result);
 				else if (node instanceof MediaCondition) this.getCompletionsForMediaCondition(node, result);
 				else if (node instanceof ExtendsReference) this.getCompletionsForExtendsReference(node, null, result);
 				else if (node.type === NodeType.URILiteral) this.getCompletionForUriLiteralValue(node, result);
-				else if (node.parent === null) this.getCompletionForTopLevel(result);
-				else if (node.type === NodeType.StringLiteral && this.isImportPathParent(node.parent.type)) this.getCompletionForImportPath(node, result);
+				else if (node.parent === null) {
+					if (this.nodePath.length === 1) break;
+					this.getCompletionForTopLevel(result);
+				} else if (node.type === NodeType.StringLiteral && this.isImportPathParent(node.parent.type)) this.getCompletionForImportPath(node, result);
 				else continue;
 				if (result.items.length > 0 || this.offset > node.offset) return this.finalize(result);
 			}
 			this.getCompletionsForStylesheet(result);
 			if (result.items.length === 0) {
 				if (this.variablePrefix && this.currentWord.indexOf(this.variablePrefix) === 0) this.getVariableProposals(null, result);
+				else if (this.nodePath.length === 1) this.getCompletionForTopLevel(result);
 			}
 			return this.finalize(result);
 		} finally {
@@ -16512,10 +18665,10 @@ var CSSCompletion = class {
 			const item = {
 				label: entry.name,
 				documentation: getEntryDescription(entry, this.doesSupportMarkdown()),
-				tags: isDeprecated(entry) ? [CompletionItemTag.Deprecated] : [],
-				textEdit: TextEdit$4.replace(range, insertText),
-				insertTextFormat: InsertTextFormat.Snippet,
-				kind: CompletionItemKind$2.Property
+				tags: isDeprecated(entry) ? [CompletionItemTag$1.Deprecated] : [],
+				textEdit: TextEdit$5.replace(range, insertText),
+				insertTextFormat: InsertTextFormat$1.Snippet,
+				kind: CompletionItemKind$3.Property
 			};
 			if (triggerPropertyValueCompletion && retrigger) item.command = retriggerCommand;
 			const sortTextSuffix = (255 - (typeof entry.relevance === "number" ? Math.min(Math.max(entry.relevance, 0), 99) : 50)).toString(16);
@@ -16586,8 +18739,8 @@ var CSSCompletion = class {
 			const existingValues = collectValues(this.styleSheet, node);
 			for (const existingValue of existingValues.getEntries()) result.items.push({
 				label: existingValue,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), existingValue),
-				kind: CompletionItemKind$2.Value
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), existingValue),
+				kind: CompletionItemKind$3.Value
 			});
 		}
 		this.getVariableProposals(existingNode, result);
@@ -16610,10 +18763,10 @@ var CSSCompletion = class {
 			const item = {
 				label: value.name,
 				documentation: getEntryDescription(value, this.doesSupportMarkdown()),
-				tags: isDeprecated(entry) ? [CompletionItemTag.Deprecated] : [],
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), insertString),
+				tags: isDeprecated(entry) ? [CompletionItemTag$1.Deprecated] : [],
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), insertString),
 				sortText,
-				kind: CompletionItemKind$2.Value,
+				kind: CompletionItemKind$3.Value,
 				insertTextFormat
 			};
 			result.items.push(item);
@@ -16624,16 +18777,16 @@ var CSSCompletion = class {
 		for (const keywords in cssWideKeywords) result.items.push({
 			label: keywords,
 			documentation: cssWideKeywords[keywords],
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), keywords),
-			kind: CompletionItemKind$2.Value
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), keywords),
+			kind: CompletionItemKind$3.Value
 		});
 		for (const func in cssWideFunctions) {
 			const insertText = moveCursorInsideParenthesis(func);
 			result.items.push({
 				label: func,
 				documentation: cssWideFunctions[func],
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), insertText),
-				kind: CompletionItemKind$2.Function,
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), insertText),
+				kind: CompletionItemKind$3.Function,
 				insertTextFormat: SnippetFormat,
 				command: startsWith$2(func, "var") ? retriggerCommand : void 0
 			});
@@ -16651,11 +18804,11 @@ var CSSCompletion = class {
 			const completionItem = {
 				label: symbol.name,
 				documentation: symbol.value ? getLimitedString(symbol.value) : symbol.value,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), insertText),
-				kind: CompletionItemKind$2.Variable,
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), insertText),
+				kind: CompletionItemKind$3.Variable,
 				sortText: SortTexts.Variable
 			};
-			if (typeof completionItem.documentation === "string" && isColorString(completionItem.documentation)) completionItem.kind = CompletionItemKind$2.Color;
+			if (typeof completionItem.documentation === "string" && isColorString(completionItem.documentation)) completionItem.kind = CompletionItemKind$3.Color;
 			if (symbol.node.type === NodeType.FunctionParameter) {
 				const mixinNode = symbol.node.getParent();
 				if (mixinNode.type === NodeType.MixinDeclaration) completionItem.detail = import_main$1.t("argument from '{0}'", mixinNode.getName());
@@ -16673,10 +18826,10 @@ var CSSCompletion = class {
 				const completionItem = {
 					label: symbol.name,
 					documentation: symbol.value ? getLimitedString(symbol.value) : symbol.value,
-					textEdit: TextEdit$4.replace(this.getCompletionRange(null), symbol.name),
-					kind: CompletionItemKind$2.Variable
+					textEdit: TextEdit$5.replace(this.getCompletionRange(null), symbol.name),
+					kind: CompletionItemKind$3.Variable
 				};
-				if (typeof completionItem.documentation === "string" && isColorString(completionItem.documentation)) completionItem.kind = CompletionItemKind$2.Color;
+				if (typeof completionItem.documentation === "string" && isColorString(completionItem.documentation)) completionItem.kind = CompletionItemKind$3.Color;
 				result.items.push(completionItem);
 			}
 			allReferencedVariables.remove(symbol.name);
@@ -16684,8 +18837,8 @@ var CSSCompletion = class {
 		for (const name of allReferencedVariables.getEntries()) if (startsWith$2(name, "--")) {
 			const completionItem = {
 				label: name,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(null), name),
-				kind: CompletionItemKind$2.Variable
+				textEdit: TextEdit$5.replace(this.getCompletionRange(null), name),
+				kind: CompletionItemKind$3.Variable
 			};
 			result.items.push(completionItem);
 		}
@@ -16707,8 +18860,8 @@ var CSSCompletion = class {
 				const insertText = currentWord + unit;
 				result.items.push({
 					label: insertText,
-					textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), insertText),
-					kind: CompletionItemKind$2.Unit
+					textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), insertText),
+					kind: CompletionItemKind$3.Unit
 				});
 			}
 		}
@@ -16718,7 +18871,7 @@ var CSSCompletion = class {
 		if (existingNode && existingNode.offset <= this.offset && this.offset <= existingNode.end) {
 			const end = existingNode.end !== -1 ? this.textDocument.positionAt(existingNode.end) : this.position;
 			const start = this.textDocument.positionAt(existingNode.offset);
-			if (start.line === end.line) return Range$7.create(start, end);
+			if (start.line === end.line) return Range$8.create(start, end);
 		}
 		return this.defaultReplaceRange;
 	}
@@ -16726,29 +18879,29 @@ var CSSCompletion = class {
 		for (const color in colors) result.items.push({
 			label: color,
 			documentation: colors[color],
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), color),
-			kind: CompletionItemKind$2.Color
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), color),
+			kind: CompletionItemKind$3.Color
 		});
 		for (const color in colorKeywords) result.items.push({
 			label: color,
 			documentation: colorKeywords[color],
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), color),
-			kind: CompletionItemKind$2.Value
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), color),
+			kind: CompletionItemKind$3.Value
 		});
 		const colorValues = new Set$1();
 		this.styleSheet.acceptVisitor(new ColorValueCollector(colorValues, this.offset));
 		for (const color of colorValues.getEntries()) result.items.push({
 			label: color,
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), color),
-			kind: CompletionItemKind$2.Color
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), color),
+			kind: CompletionItemKind$3.Color
 		});
 		for (const p of colorFunctions) result.items.push({
 			label: p.label,
 			detail: p.func,
 			documentation: p.desc,
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), p.insertText),
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), p.insertText),
 			insertTextFormat: SnippetFormat,
-			kind: CompletionItemKind$2.Function
+			kind: CompletionItemKind$3.Function
 		});
 		return result;
 	}
@@ -16756,8 +18909,8 @@ var CSSCompletion = class {
 		for (const position in positionKeywords) result.items.push({
 			label: position,
 			documentation: positionKeywords[position],
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), position),
-			kind: CompletionItemKind$2.Value
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), position),
+			kind: CompletionItemKind$3.Value
 		});
 		return result;
 	}
@@ -16765,8 +18918,8 @@ var CSSCompletion = class {
 		for (const repeat in repeatStyleKeywords) result.items.push({
 			label: repeat,
 			documentation: repeatStyleKeywords[repeat],
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), repeat),
-			kind: CompletionItemKind$2.Value
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), repeat),
+			kind: CompletionItemKind$3.Value
 		});
 		return result;
 	}
@@ -16774,16 +18927,16 @@ var CSSCompletion = class {
 		for (const lineStyle in lineStyleKeywords) result.items.push({
 			label: lineStyle,
 			documentation: lineStyleKeywords[lineStyle],
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), lineStyle),
-			kind: CompletionItemKind$2.Value
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), lineStyle),
+			kind: CompletionItemKind$3.Value
 		});
 		return result;
 	}
 	getLineWidthProposals(entry, existingNode, result) {
 		for (const lineWidth of lineWidthKeywords) result.items.push({
 			label: lineWidth,
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), lineWidth),
-			kind: CompletionItemKind$2.Value
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), lineWidth),
+			kind: CompletionItemKind$3.Value
 		});
 		return result;
 	}
@@ -16791,8 +18944,8 @@ var CSSCompletion = class {
 		for (const box in geometryBoxKeywords) result.items.push({
 			label: box,
 			documentation: geometryBoxKeywords[box],
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), box),
-			kind: CompletionItemKind$2.Value
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), box),
+			kind: CompletionItemKind$3.Value
 		});
 		return result;
 	}
@@ -16800,8 +18953,8 @@ var CSSCompletion = class {
 		for (const box in boxKeywords) result.items.push({
 			label: box,
 			documentation: boxKeywords[box],
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), box),
-			kind: CompletionItemKind$2.Value
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), box),
+			kind: CompletionItemKind$3.Value
 		});
 		return result;
 	}
@@ -16811,8 +18964,8 @@ var CSSCompletion = class {
 			result.items.push({
 				label: image,
 				documentation: imageFunctions[image],
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), insertText),
-				kind: CompletionItemKind$2.Function,
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), insertText),
+				kind: CompletionItemKind$3.Function,
 				insertTextFormat: image !== insertText ? SnippetFormat : void 0
 			});
 		}
@@ -16824,8 +18977,8 @@ var CSSCompletion = class {
 			result.items.push({
 				label: timing,
 				documentation: transitionTimingFunctions[timing],
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), insertText),
-				kind: CompletionItemKind$2.Function,
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), insertText),
+				kind: CompletionItemKind$3.Function,
 				insertTextFormat: timing !== insertText ? SnippetFormat : void 0
 			});
 		}
@@ -16837,8 +18990,8 @@ var CSSCompletion = class {
 			result.items.push({
 				label: shape,
 				documentation: basicShapeFunctions[shape],
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), insertText),
-				kind: CompletionItemKind$2.Function,
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), insertText),
+				kind: CompletionItemKind$3.Function,
 				insertTextFormat: shape !== insertText ? SnippetFormat : void 0
 			});
 		}
@@ -16855,10 +19008,10 @@ var CSSCompletion = class {
 		this.cssDataManager.getAtDirectives().forEach((entry) => {
 			result.items.push({
 				label: entry.name,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(null), entry.name),
+				textEdit: TextEdit$5.replace(this.getCompletionRange(null), entry.name),
 				documentation: getEntryDescription(entry, this.doesSupportMarkdown()),
-				tags: isDeprecated(entry) ? [CompletionItemTag.Deprecated] : [],
-				kind: CompletionItemKind$2.Keyword
+				tags: isDeprecated(entry) ? [CompletionItemTag$1.Deprecated] : [],
+				kind: CompletionItemKind$3.Keyword
 			});
 		});
 		this.getCompletionsForSelector(null, false, result);
@@ -16875,16 +19028,16 @@ var CSSCompletion = class {
 		if (!existingNode && this.hasCharacterAtPosition(this.offset - this.currentWord.length - 1, ":")) {
 			this.currentWord = ":" + this.currentWord;
 			if (this.hasCharacterAtPosition(this.offset - this.currentWord.length - 1, ":")) this.currentWord = ":" + this.currentWord;
-			this.defaultReplaceRange = Range$7.create(Position$7.create(this.position.line, this.position.character - this.currentWord.length), this.position);
+			this.defaultReplaceRange = Range$8.create(Position$8.create(this.position.line, this.position.character - this.currentWord.length), this.position);
 		}
 		this.cssDataManager.getPseudoClasses().forEach((entry) => {
 			const insertText = moveCursorInsideParenthesis(entry.name);
 			const item = {
 				label: entry.name,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), insertText),
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), insertText),
 				documentation: getEntryDescription(entry, this.doesSupportMarkdown()),
-				tags: isDeprecated(entry) ? [CompletionItemTag.Deprecated] : [],
-				kind: CompletionItemKind$2.Function,
+				tags: isDeprecated(entry) ? [CompletionItemTag$1.Deprecated] : [],
+				kind: CompletionItemKind$3.Function,
 				insertTextFormat: entry.name !== insertText ? SnippetFormat : void 0
 			};
 			if (startsWith$2(entry.name, ":-")) item.sortText = SortTexts.VendorPrefixed;
@@ -16894,10 +19047,10 @@ var CSSCompletion = class {
 			const insertText = moveCursorInsideParenthesis(entry.name);
 			const item = {
 				label: entry.name,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), insertText),
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), insertText),
 				documentation: getEntryDescription(entry, this.doesSupportMarkdown()),
-				tags: isDeprecated(entry) ? [CompletionItemTag.Deprecated] : [],
-				kind: CompletionItemKind$2.Function,
+				tags: isDeprecated(entry) ? [CompletionItemTag$1.Deprecated] : [],
+				kind: CompletionItemKind$3.Function,
 				insertTextFormat: entry.name !== insertText ? SnippetFormat : void 0
 			};
 			if (startsWith$2(entry.name, "::-")) item.sortText = SortTexts.VendorPrefixed;
@@ -16906,13 +19059,13 @@ var CSSCompletion = class {
 		if (!isNested) {
 			for (const entry of html5Tags) result.items.push({
 				label: entry,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), entry),
-				kind: CompletionItemKind$2.Keyword
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), entry),
+				kind: CompletionItemKind$3.Keyword
 			});
 			for (const entry of svgElements) result.items.push({
 				label: entry,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), entry),
-				kind: CompletionItemKind$2.Keyword
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), entry),
+				kind: CompletionItemKind$3.Keyword
 			});
 		}
 		const visited = {};
@@ -16925,8 +19078,8 @@ var CSSCompletion = class {
 					visited[selector] = true;
 					result.items.push({
 						label: selector,
-						textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), selector),
-						kind: CompletionItemKind$2.Keyword
+						textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), selector),
+						kind: CompletionItemKind$3.Keyword
 					});
 				}
 				return false;
@@ -16962,6 +19115,7 @@ var CSSCompletion = class {
 	}
 	getCompletionsForExpression(expression, result) {
 		const parent = expression.getParent();
+		if (parent?.type === NodeType.ReturnStatement) this.getVariableProposals(null, result);
 		if (parent instanceof FunctionArgument) {
 			this.getCompletionsForFunctionArgument(parent, parent.getParent(), result);
 			return result;
@@ -17014,9 +19168,9 @@ var CSSCompletion = class {
 		return {
 			label: symbol.name,
 			detail: symbol.name + "(" + params.join(", ") + ")",
-			textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), insertText),
+			textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), insertText),
 			insertTextFormat: SnippetFormat,
-			kind: CompletionItemKind$2.Function,
+			kind: CompletionItemKind$3.Function,
 			sortText: SortTexts.Term
 		};
 	}
@@ -17062,10 +19216,10 @@ var CSSCompletion = class {
 			}
 			result.items.push({
 				label: descriptor.name,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(null), text),
+				textEdit: TextEdit$5.replace(this.getCompletionRange(null), text),
 				documentation: getEntryDescription(descriptor, this.doesSupportMarkdown()),
-				tags: isDeprecated(descriptor) ? [CompletionItemTag.Deprecated] : [],
-				kind: CompletionItemKind$2.Keyword,
+				tags: isDeprecated(descriptor) ? [CompletionItemTag$1.Deprecated] : [],
+				kind: CompletionItemKind$3.Keyword,
 				command
 			});
 		}
@@ -17082,7 +19236,7 @@ var CSSCompletion = class {
 			uriValue = "";
 			position = this.position;
 			const emptyURIValuePosition = this.textDocument.positionAt(uriLiteralNode.offset + 4);
-			range = Range$7.create(emptyURIValuePosition, emptyURIValuePosition);
+			range = Range$8.create(emptyURIValuePosition, emptyURIValuePosition);
 		} else {
 			const uriValueNode = uriLiteralNode.getChild(0);
 			uriValue = uriValueNode.getText();
@@ -17119,7 +19273,7 @@ var CSSCompletion = class {
 				return this.supportsMarkdown;
 			}
 			const documentationFormat = this.lsOptions.clientCapabilities.textDocument?.completion?.completionItem?.documentationFormat;
-			this.supportsMarkdown = Array.isArray(documentationFormat) && documentationFormat.indexOf(MarkupKind$1.Markdown) !== -1;
+			this.supportsMarkdown = Array.isArray(documentationFormat) && documentationFormat.indexOf(MarkupKind$2.Markdown) !== -1;
 		}
 		return this.supportsMarkdown;
 	}
@@ -17391,7 +19545,10 @@ function toElement(node, parentElement) {
 			result.addAttr("class", child.getName());
 			break;
 		case NodeType.PseudoSelector:
-			result.addAttr(unescape(child.getText()), "");
+			const pseudoIdentifier = child.getChild(0);
+			const pseudoText = child.getText();
+			const identifierEnd = pseudoIdentifier ? pseudoIdentifier.end - child.offset : pseudoText.length;
+			result.addAttr(unescape(pseudoText.substring(0, identifierEnd)) + pseudoText.substring(identifierEnd), "");
 			break;
 		case NodeType.AttributeSelector:
 			const selector = child;
@@ -17493,7 +19650,7 @@ var SelectorPrinting = class {
 						specificity.tag++;
 						break;
 					case NodeType.PseudoSelector:
-						const text = element.getText();
+						const text = unescape(element.getText());
 						const childElements = element.getChildren();
 						if (this.isPseudoElementIdentifier(text)) {
 							if (text.match(/^::slotted/i) && childElements.length > 0) {
@@ -17647,7 +19804,7 @@ var CSSHover = class {
 	}
 	doHover(document, position, stylesheet, settings = this.defaultSettings) {
 		function getRange(node) {
-			return Range$7.create(document.positionAt(node.offset), document.positionAt(node.end));
+			return Range$8.create(document.positionAt(node.offset), document.positionAt(node.end));
 		}
 		const nodepath = getNodePath(stylesheet, document.offsetAt(position));
 		/**
@@ -17753,7 +19910,7 @@ var CSSHover = class {
 				return this.supportsMarkdown;
 			}
 			const hover = this.clientCapabilities.textDocument && this.clientCapabilities.textDocument.hover;
-			this.supportsMarkdown = hover && hover.contentFormat && Array.isArray(hover.contentFormat) && hover.contentFormat.indexOf(MarkupKind$1.Markdown) !== -1;
+			this.supportsMarkdown = hover && hover.contentFormat && Array.isArray(hover.contentFormat) && hover.contentFormat.indexOf(MarkupKind$2.Markdown) !== -1;
 		}
 		return this.supportsMarkdown;
 	}
@@ -17895,7 +20052,7 @@ var CSSNavigation = class {
 			const entry = {
 				name: name || import_main$1.t("<undefined>"),
 				kind,
-				location: Location$1.create(document.uri, range)
+				location: Location$2.create(document.uri, range)
 			};
 			result.push(entry);
 		};
@@ -17908,7 +20065,7 @@ var CSSNavigation = class {
 		const addDocumentSymbol = (name, kind, symbolNodeOrRange, nameNodeOrRange, bodyNode) => {
 			const range = symbolNodeOrRange instanceof Node$1 ? getRange(symbolNodeOrRange, document) : symbolNodeOrRange;
 			let selectionRange = nameNodeOrRange instanceof Node$1 ? getRange(nameNodeOrRange, document) : nameNodeOrRange;
-			if (!selectionRange || !containsRange(range, selectionRange)) selectionRange = Range$7.create(range.start, range.start);
+			if (!selectionRange || !containsRange(range, selectionRange)) selectionRange = Range$8.create(range.start, range.start);
 			const entry = {
 				name: name || import_main$1.t("<undefined>"),
 				kind,
@@ -17932,22 +20089,24 @@ var CSSNavigation = class {
 		stylesheet.accept((node) => {
 			if (node instanceof RuleSet) {
 				for (const selector of node.getSelectors().getChildren()) if (selector instanceof Selector) {
-					const range = Range$7.create(document.positionAt(selector.offset), document.positionAt(node.end));
-					collect(selector.getText(), SymbolKind$2.Class, range, selector, node.getDeclarations());
+					const range = Range$8.create(document.positionAt(selector.offset), document.positionAt(node.end));
+					collect(selector.getText(), SymbolKind$3.Class, range, selector, node.getDeclarations());
 				}
-			} else if (node instanceof VariableDeclaration) collect(node.getName(), SymbolKind$2.Variable, node, node.getVariable(), void 0);
-			else if (node instanceof MixinDeclaration) collect(node.getName(), SymbolKind$2.Method, node, node.getIdentifier(), node.getDeclarations());
-			else if (node instanceof FunctionDeclaration) collect(node.getName(), SymbolKind$2.Function, node, node.getIdentifier(), node.getDeclarations());
-			else if (node instanceof Keyframe) collect(import_main$1.t("@keyframes {0}", node.getName()), SymbolKind$2.Class, node, node.getIdentifier(), node.getDeclarations());
-			else if (node instanceof FontFace) collect(import_main$1.t("@font-face"), SymbolKind$2.Class, node, void 0, node.getDeclarations());
+			} else if (node instanceof VariableDeclaration) {
+				const variable = node.getVariable();
+				if (variable) collect(node.getName(), SymbolKind$3.Variable, node, variable, void 0);
+			} else if (node instanceof MixinDeclaration) collect(node.getName(), SymbolKind$3.Method, node, node.getIdentifier(), node.getDeclarations());
+			else if (node instanceof FunctionDeclaration) collect(node.getName(), SymbolKind$3.Function, node, node.getIdentifier(), node.getDeclarations());
+			else if (node instanceof Keyframe) collect(import_main$1.t("@keyframes {0}", node.getName()), SymbolKind$3.Class, node, node.getIdentifier(), node.getDeclarations());
+			else if (node instanceof FontFace) collect(import_main$1.t("@font-face"), SymbolKind$3.Class, node, void 0, node.getDeclarations());
 			else if (node instanceof Media) {
 				const mediaList = node.getChild(0);
-				if (mediaList instanceof Medialist) collect("@media " + mediaList.getText(), SymbolKind$2.Module, node, mediaList, node.getDeclarations());
+				if (mediaList instanceof Medialist) collect("@media " + mediaList.getText(), SymbolKind$3.Module, node, mediaList, node.getDeclarations());
 			} else if (node instanceof Scope$1) {
 				let scopeName = "";
 				const scopeLimits = node.getChild(0);
 				if (scopeLimits instanceof ScopeLimits) scopeName = `${scopeLimits.getName()}`;
-				collect(`@scope${scopeName ? ` ${scopeName}` : ""}`, SymbolKind$2.Module, node, scopeLimits ?? void 0, node.getDeclarations());
+				collect(`@scope${scopeName ? ` ${scopeName}` : ""}`, SymbolKind$3.Module, node, scopeLimits ?? void 0, node.getDeclarations());
 			}
 			return true;
 		});
@@ -17969,62 +20128,62 @@ var CSSNavigation = class {
 		else label = `rgba(${red256}, ${green256}, ${blue256}, ${color.alpha})`;
 		result.push({
 			label,
-			textEdit: TextEdit$4.replace(range, label)
+			textEdit: TextEdit$5.replace(range, label)
 		});
 		if (color.alpha === 1) label = `#${toTwoDigitHex(red256)}${toTwoDigitHex(green256)}${toTwoDigitHex(blue256)}`;
 		else label = `#${toTwoDigitHex(red256)}${toTwoDigitHex(green256)}${toTwoDigitHex(blue256)}${toTwoDigitHex(Math.round(color.alpha * 255))}`;
 		result.push({
 			label,
-			textEdit: TextEdit$4.replace(range, label)
+			textEdit: TextEdit$5.replace(range, label)
 		});
 		const hsl = hslFromColor(color);
 		if (hsl.a === 1) label = `hsl(${hsl.h}, ${Math.round(hsl.s * 100)}%, ${Math.round(hsl.l * 100)}%)`;
 		else label = `hsla(${hsl.h}, ${Math.round(hsl.s * 100)}%, ${Math.round(hsl.l * 100)}%, ${hsl.a})`;
 		result.push({
 			label,
-			textEdit: TextEdit$4.replace(range, label)
+			textEdit: TextEdit$5.replace(range, label)
 		});
 		const hwb = hwbFromColor(color);
 		if (hwb.a === 1) label = `hwb(${hwb.h} ${Math.round(hwb.w * 100)}% ${Math.round(hwb.b * 100)}%)`;
 		else label = `hwb(${hwb.h} ${Math.round(hwb.w * 100)}% ${Math.round(hwb.b * 100)}% / ${hwb.a})`;
 		result.push({
 			label,
-			textEdit: TextEdit$4.replace(range, label)
+			textEdit: TextEdit$5.replace(range, label)
 		});
 		const lab = labFromColor(color);
 		if (lab.alpha === 1) label = `lab(${lab.l}% ${lab.a} ${lab.b})`;
 		else label = `lab(${lab.l}% ${lab.a} ${lab.b} / ${lab.alpha})`;
 		result.push({
 			label,
-			textEdit: TextEdit$4.replace(range, label)
+			textEdit: TextEdit$5.replace(range, label)
 		});
 		const lch = lchFromColor(color);
 		if (lch.alpha === 1) label = `lch(${lch.l}% ${lch.c} ${lch.h})`;
 		else label = `lch(${lch.l}% ${lch.c} ${lch.h} / ${lch.alpha})`;
 		result.push({
 			label,
-			textEdit: TextEdit$4.replace(range, label)
+			textEdit: TextEdit$5.replace(range, label)
 		});
 		const oklab = oklabFromColor(color);
 		label = oklab.alpha === 1 ? `oklab(${oklab.l}% ${oklab.a} ${oklab.b})` : `oklab(${oklab.l}% ${oklab.a} ${oklab.b} / ${oklab.alpha})`;
 		result.push({
 			label,
-			textEdit: TextEdit$4.replace(range, label)
+			textEdit: TextEdit$5.replace(range, label)
 		});
 		const oklch = oklchFromColor(color);
 		label = oklch.alpha === 1 ? `oklch(${oklch.l}% ${oklch.c} ${oklch.h})` : `oklch(${oklch.l}% ${oklch.c} ${oklch.h} / ${oklch.alpha})`;
 		result.push({
 			label,
-			textEdit: TextEdit$4.replace(range, label)
+			textEdit: TextEdit$5.replace(range, label)
 		});
 		return result;
 	}
 	prepareRename(document, position, stylesheet) {
 		const node = this.getHighlightNode(document, position, stylesheet);
-		if (node) return Range$7.create(document.positionAt(node.offset), document.positionAt(node.end));
+		if (node) return Range$8.create(document.positionAt(node.offset), document.positionAt(node.end));
 	}
 	doRename(document, position, newName, stylesheet) {
-		const edits = this.findDocumentHighlights(document, position, stylesheet).map((h) => TextEdit$4.replace(h.range, newName));
+		const edits = this.findDocumentHighlights(document, position, stylesheet).map((h) => TextEdit$5.replace(h.range, newName));
 		return { changes: { [document.uri]: edits } };
 	}
 	async resolveModuleReference(ref, documentUri, documentContext) {
@@ -18099,7 +20258,7 @@ function getColorInformation(node, document) {
 	return null;
 }
 function getRange(node, document) {
-	return Range$7.create(document.positionAt(node.offset), document.positionAt(node.end));
+	return Range$8.create(document.positionAt(node.offset), document.positionAt(node.end));
 }
 /**
 * Test if `otherRange` is in `range`. If the ranges are equal, will return true.
@@ -18114,10 +20273,10 @@ function containsRange(range, otherRange) {
 	return true;
 }
 function getHighlightKind(node) {
-	if (node.type === NodeType.Selector) return DocumentHighlightKind$2.Write;
+	if (node.type === NodeType.Selector) return DocumentHighlightKind$3.Write;
 	if (node instanceof Identifier) {
 		if (node.parent && node.parent instanceof Property) {
-			if (node.isCustomProperty) return DocumentHighlightKind$2.Write;
+			if (node.isCustomProperty) return DocumentHighlightKind$3.Write;
 		}
 	}
 	if (node.parent) switch (node.parent.type) {
@@ -18125,9 +20284,9 @@ function getHighlightKind(node) {
 		case NodeType.MixinDeclaration:
 		case NodeType.Keyframe:
 		case NodeType.VariableDeclaration:
-		case NodeType.FunctionParameter: return DocumentHighlightKind$2.Write;
+		case NodeType.FunctionParameter: return DocumentHighlightKind$3.Write;
 	}
-	return DocumentHighlightKind$2.Read;
+	return DocumentHighlightKind$3.Read;
 }
 function toTwoDigitHex(n) {
 	const r = n.toString(16);
@@ -18214,7 +20373,7 @@ var CSSCodeActions = class {
 	doCodeActions(document, range, context, stylesheet) {
 		return this.doCodeActions2(document, range, context, stylesheet).map((ca) => {
 			const textDocumentEdit = ca.edit && ca.edit.documentChanges && ca.edit.documentChanges[0];
-			return Command.create(ca.title, "_css.applyCodeAction", document.uri, document.version, textDocumentEdit && textDocumentEdit.edits);
+			return Command$1.create(ca.title, "_css.applyCodeAction", document.uri, document.version, textDocumentEdit && textDocumentEdit.edits);
 		});
 	}
 	doCodeActions2(document, range, context, stylesheet) {
@@ -18239,10 +20398,10 @@ var CSSCodeActions = class {
 		for (const candidate of candidates) {
 			const propertyName = candidate.property;
 			const title = import_main$1.t("Rename to '{0}'", propertyName);
-			const edit = TextEdit$4.replace(marker.range, propertyName);
-			const documentIdentifier = VersionedTextDocumentIdentifier.create(document.uri, document.version);
-			const workspaceEdit = { documentChanges: [TextDocumentEdit.create(documentIdentifier, [edit])] };
-			const codeAction = CodeAction.create(title, workspaceEdit, CodeActionKind.QuickFix);
+			const edit = TextEdit$5.replace(marker.range, propertyName);
+			const documentIdentifier = VersionedTextDocumentIdentifier$1.create(document.uri, document.version);
+			const workspaceEdit = { documentChanges: [TextDocumentEdit$1.create(documentIdentifier, [edit])] };
+			const codeAction = CodeAction$1.create(title, workspaceEdit, CodeActionKind$1.QuickFix);
 			codeAction.diagnostics = [marker];
 			result.push(codeAction);
 			if (--maxActions <= 0) return;
@@ -18636,19 +20795,16 @@ var LintVisitor = class LintVisitor {
 			const element = elements[index];
 			if (!this.isValidPropertyDeclaration(element)) this.addEntry(element.node, Rules.AvoidFloat);
 		}
-		for (let i = 0; i < propertyTable.length; i++) {
-			const element = propertyTable[i];
-			if (element.fullPropertyName !== "background" && !this.validProperties[element.fullPropertyName]) {
-				const value = element.node.getValue();
-				if (value && this.documentText.charAt(value.offset) !== "-") {
-					const elements = this.fetch(propertyTable, element.fullPropertyName);
-					if (elements.length > 1) for (let k = 0; k < elements.length; k++) {
-						const value = elements[k].node.getValue();
-						if (value && this.documentText.charAt(value.offset) !== "-" && elements[k] !== element) this.addEntry(element.node, Rules.DuplicateDeclarations);
-					}
-				}
-			}
+		const duplicateCandidates = [];
+		const duplicateCandidateCountsByName = /* @__PURE__ */ new Map();
+		for (const element of propertyTable) {
+			if (element.fullPropertyName === "background" || this.validProperties[element.fullPropertyName]) continue;
+			const value = element.node.getValue();
+			if (!value || this.documentText.charAt(value.offset) === "-") continue;
+			duplicateCandidates.push(element);
+			duplicateCandidateCountsByName.set(element.fullPropertyName, (duplicateCandidateCountsByName.get(element.fullPropertyName) ?? 0) + 1);
 		}
+		for (const element of duplicateCandidates) if ((duplicateCandidateCountsByName.get(element.fullPropertyName) ?? 0) > 1) this.addEntry(element.node, Rules.DuplicateDeclarations);
 		const selectors = node.getSelectors();
 		if (!(selectors.matches(":export") || selectors.startsWith(":import(") && selectors.endsWith(")"))) {
 			const propertiesBySuffix = new NodesByRootMap();
@@ -18834,13 +20990,13 @@ var CSSValidation = class {
 		const ruleIds = [];
 		for (const r in Rules) ruleIds.push(Rules[r].id);
 		function toDiagnostic(marker) {
-			const range = Range$7.create(document.positionAt(marker.getOffset()), document.positionAt(marker.getOffset() + marker.getLength()));
+			const range = Range$8.create(document.positionAt(marker.getOffset()), document.positionAt(marker.getOffset() + marker.getLength()));
 			const source = document.languageId;
 			return {
 				code: marker.getRule().id,
 				source,
 				message: marker.getMessage(),
-				severity: marker.getLevel() === Level.Warning ? DiagnosticSeverity$2.Warning : DiagnosticSeverity$2.Error,
+				severity: marker.getLevel() === Level.Warning ? DiagnosticSeverity$3.Warning : DiagnosticSeverity$3.Error,
 				range
 			};
 		}
@@ -18939,8 +21095,8 @@ var SCSSCompletion = class SCSSCompletion extends CSSCompletion {
 			const item = {
 				label: p.label,
 				documentation: p.documentation,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(importPathNode), `'${p.label}'`),
-				kind: CompletionItemKind$2.Module
+				textEdit: TextEdit$5.replace(this.getCompletionRange(importPathNode), `'${p.label}'`),
+				kind: CompletionItemKind$3.Module
 			};
 			result.items.push(item);
 		}
@@ -18959,9 +21115,9 @@ var SCSSCompletion = class SCSSCompletion extends CSSCompletion {
 				label: p.func.substr(0, p.func.indexOf("(")),
 				detail: p.func,
 				documentation: p.desc,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), insertText),
-				insertTextFormat: InsertTextFormat.Snippet,
-				kind: CompletionItemKind$2.Function
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), insertText),
+				insertTextFormat: InsertTextFormat$1.Snippet,
+				kind: CompletionItemKind$3.Function
 			};
 			if (sortToEnd) item.sortText = "z";
 			result.items.push(item);
@@ -18992,8 +21148,8 @@ var SCSSCompletion = class SCSSCompletion extends CSSCompletion {
 		for (const symbol of symbols) {
 			const suggest = {
 				label: symbol.name,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), symbol.name),
-				kind: CompletionItemKind$2.Function
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), symbol.name),
+				kind: CompletionItemKind$3.Function
 			};
 			result.items.push(suggest);
 		}
@@ -19346,72 +21502,72 @@ SCSSCompletion.scssAtDirectives = [
 	{
 		label: "@extend",
 		documentation: import_main$1.t("Inherits the styles of another selector."),
-		kind: CompletionItemKind$2.Keyword
+		kind: CompletionItemKind$3.Keyword
 	},
 	{
 		label: "@at-root",
 		documentation: import_main$1.t("Causes one or more rules to be emitted at the root of the document."),
-		kind: CompletionItemKind$2.Keyword
+		kind: CompletionItemKind$3.Keyword
 	},
 	{
 		label: "@debug",
 		documentation: import_main$1.t("Prints the value of an expression to the standard error output stream. Useful for debugging complicated Sass files."),
-		kind: CompletionItemKind$2.Keyword
+		kind: CompletionItemKind$3.Keyword
 	},
 	{
 		label: "@warn",
 		documentation: import_main$1.t("Prints the value of an expression to the standard error output stream. Useful for libraries that need to warn users of deprecations or recovering from minor mixin usage mistakes. Warnings can be turned off with the `--quiet` command-line option or the `:quiet` Sass option."),
-		kind: CompletionItemKind$2.Keyword
+		kind: CompletionItemKind$3.Keyword
 	},
 	{
 		label: "@error",
 		documentation: import_main$1.t("Throws the value of an expression as a fatal error with stack trace. Useful for validating arguments to mixins and functions."),
-		kind: CompletionItemKind$2.Keyword
+		kind: CompletionItemKind$3.Keyword
 	},
 	{
 		label: "@if",
 		documentation: import_main$1.t("Includes the body if the expression does not evaluate to `false` or `null`."),
 		insertText: "@if ${1:expr} {\n	$0\n}",
-		insertTextFormat: InsertTextFormat.Snippet,
-		kind: CompletionItemKind$2.Keyword
+		insertTextFormat: InsertTextFormat$1.Snippet,
+		kind: CompletionItemKind$3.Keyword
 	},
 	{
 		label: "@for",
 		documentation: import_main$1.t("For loop that repeatedly outputs a set of styles for each `$var` in the `from/through` or `from/to` clause."),
 		insertText: "@for \\$${1:var} from ${2:start} ${3|to,through|} ${4:end} {\n	$0\n}",
-		insertTextFormat: InsertTextFormat.Snippet,
-		kind: CompletionItemKind$2.Keyword
+		insertTextFormat: InsertTextFormat$1.Snippet,
+		kind: CompletionItemKind$3.Keyword
 	},
 	{
 		label: "@each",
 		documentation: import_main$1.t("Each loop that sets `$var` to each item in the list or map, then outputs the styles it contains using that value of `$var`."),
 		insertText: "@each \\$${1:var} in ${2:list} {\n	$0\n}",
-		insertTextFormat: InsertTextFormat.Snippet,
-		kind: CompletionItemKind$2.Keyword
+		insertTextFormat: InsertTextFormat$1.Snippet,
+		kind: CompletionItemKind$3.Keyword
 	},
 	{
 		label: "@while",
 		documentation: import_main$1.t("While loop that takes an expression and repeatedly outputs the nested styles until the statement evaluates to `false`."),
 		insertText: "@while ${1:condition} {\n	$0\n}",
-		insertTextFormat: InsertTextFormat.Snippet,
-		kind: CompletionItemKind$2.Keyword
+		insertTextFormat: InsertTextFormat$1.Snippet,
+		kind: CompletionItemKind$3.Keyword
 	},
 	{
 		label: "@mixin",
 		documentation: import_main$1.t("Defines styles that can be re-used throughout the stylesheet with `@include`."),
 		insertText: "@mixin ${1:name} {\n	$0\n}",
-		insertTextFormat: InsertTextFormat.Snippet,
-		kind: CompletionItemKind$2.Keyword
+		insertTextFormat: InsertTextFormat$1.Snippet,
+		kind: CompletionItemKind$3.Keyword
 	},
 	{
 		label: "@include",
 		documentation: import_main$1.t("Includes the styles defined by another mixin into the current rule."),
-		kind: CompletionItemKind$2.Keyword
+		kind: CompletionItemKind$3.Keyword
 	},
 	{
 		label: "@function",
 		documentation: import_main$1.t("Defines complex operations that can be re-used throughout stylesheets."),
-		kind: CompletionItemKind$2.Keyword
+		kind: CompletionItemKind$3.Keyword
 	}
 ];
 SCSSCompletion.scssModuleLoaders = [{
@@ -19422,8 +21578,8 @@ SCSSCompletion.scssModuleLoaders = [{
 		url: "https://sass-lang.com/documentation/at-rules/use"
 	}],
 	insertText: "@use $0;",
-	insertTextFormat: InsertTextFormat.Snippet,
-	kind: CompletionItemKind$2.Keyword
+	insertTextFormat: InsertTextFormat$1.Snippet,
+	kind: CompletionItemKind$3.Keyword
 }, {
 	label: "@forward",
 	documentation: import_main$1.t("Loads a Sass stylesheet and makes its mixins, functions, and variables available when this stylesheet is loaded with the @use rule."),
@@ -19432,8 +21588,8 @@ SCSSCompletion.scssModuleLoaders = [{
 		url: "https://sass-lang.com/documentation/at-rules/forward"
 	}],
 	insertText: "@forward $0;",
-	insertTextFormat: InsertTextFormat.Snippet,
-	kind: CompletionItemKind$2.Keyword
+	insertTextFormat: InsertTextFormat$1.Snippet,
+	kind: CompletionItemKind$3.Keyword
 }];
 SCSSCompletion.scssModuleBuiltIns = [
 	{
@@ -19573,9 +21729,9 @@ var LESSCompletion = class LESSCompletion extends CSSCompletion {
 				label: p.name,
 				detail: p.example,
 				documentation: p.description,
-				textEdit: TextEdit$4.replace(this.getCompletionRange(existingNode), p.name + "($0)"),
-				insertTextFormat: InsertTextFormat.Snippet,
-				kind: CompletionItemKind$2.Function
+				textEdit: TextEdit$5.replace(this.getCompletionRange(existingNode), p.name + "($0)"),
+				insertTextFormat: InsertTextFormat$1.Snippet,
+				kind: CompletionItemKind$3.Function
 			};
 			if (sortToEnd) item.sortText = "z";
 			result.items.push(item);
@@ -20061,11 +22217,12 @@ function limitFoldingRanges(ranges, context) {
 		return diff;
 	});
 	const validRanges = [];
-	let prevEndLine = -1;
+	const endLines = [];
 	sortedRanges.forEach((r) => {
-		if (!(r.startLine < prevEndLine && prevEndLine < r.endLine)) {
+		while (endLines.length > 0 && r.startLine >= endLines[endLines.length - 1]) endLines.pop();
+		if (endLines.length === 0 || r.endLine <= endLines[endLines.length - 1]) {
 			validRanges.push(r);
-			prevEndLine = r.endLine;
+			endLines.push(r.endLine);
 		}
 	});
 	if (validRanges.length < maxRanges) return validRanges;
@@ -20982,16 +23139,16 @@ function format$2(document, range, options) {
 		let extendedEnd = endOffset;
 		while (extendedEnd < value.length && isWhitespace$1(value, extendedEnd)) extendedEnd++;
 		if (extendedEnd === value.length || isEOL$2(value, extendedEnd)) endOffset = extendedEnd;
-		range = Range$7.create(document.positionAt(startOffset), document.positionAt(endOffset));
+		range = Range$8.create(document.positionAt(startOffset), document.positionAt(endOffset));
 		inRule = isInRule(value, startOffset);
 		includesEnd = endOffset === value.length;
 		value = value.substring(startOffset, endOffset);
 		if (startOffset !== 0) {
-			const startOfLineOffset = document.offsetAt(Position$7.create(range.start.line, 0));
+			const startOfLineOffset = document.offsetAt(Position$8.create(range.start.line, 0));
 			initialIndentLevel = computeIndentLevel$1(document.getText(), startOfLineOffset, options);
 		}
 		if (inRule) value = `{\n${trimLeft$1(value)}`;
-	} else range = Range$7.create(Position$7.create(0, 0), document.positionAt(value.length));
+	} else range = Range$8.create(Position$8.create(0, 0), document.positionAt(value.length));
 	const cssOptions = {
 		indent_size: tabSize,
 		indent_char: options.insertSpaces ? " " : "	",
@@ -21138,15 +23295,12 @@ const cssData = {
 				{ "name": "baseline" },
 				{ "name": "first baseline" },
 				{ "name": "last baseline" },
-				{ "name": "space-around" },
-				{ "name": "space-between" },
 				{ "name": "space-evenly" },
-				{ "name": "stretch" },
 				{ "name": "safe" },
 				{ "name": "unsafe" }
 			],
 			"syntax": "normal | <baseline-position> | <content-distribution> | <overflow-position>? <content-position>",
-			"relevance": 68,
+			"relevance": 71,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-content"
@@ -21200,12 +23354,11 @@ const cssData = {
 				{ "name": "self-end" },
 				{ "name": "first baseline" },
 				{ "name": "last baseline" },
-				{ "name": "stretch" },
 				{ "name": "safe" },
 				{ "name": "unsafe" }
 			],
 			"syntax": "normal | stretch | <baseline-position> | [ <overflow-position>? <self-position> ] | anchor-center",
-			"relevance": 90,
+			"relevance": 91,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-items"
@@ -21336,7 +23489,7 @@ const cssData = {
 				}
 			],
 			"syntax": "normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | legacy | legacy && [ left | right | center ] | anchor-center",
-			"relevance": 58,
+			"relevance": 60,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/justify-items"
@@ -21483,7 +23636,7 @@ const cssData = {
 				{ "name": "unsave" }
 			],
 			"syntax": "auto | normal | stretch | <baseline-position> | <overflow-position>? [ <self-position> | left | right ] | anchor-center",
-			"relevance": 59,
+			"relevance": 63,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/justify-self"
@@ -21584,14 +23737,13 @@ const cssData = {
 					},
 					"description": "If the cross size property of the flex item computes to auto, and neither of the cross-axis margins are auto, the flex item is stretched."
 				},
-				{ "name": "baseline" },
 				{ "name": "first baseline" },
 				{ "name": "last baseline" },
 				{ "name": "safe" },
 				{ "name": "unsafe" }
 			],
 			"syntax": "auto | normal | stretch | <baseline-position> | <overflow-position>? <self-position> | anchor-center",
-			"relevance": 76,
+			"relevance": 79,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/align-self"
@@ -21618,7 +23770,7 @@ const cssData = {
 			],
 			"values": [],
 			"syntax": "initial | inherit | unset | revert | revert-layer",
-			"relevance": 56,
+			"relevance": 59,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/all"
@@ -21826,7 +23978,7 @@ const cssData = {
 				}
 			],
 			"syntax": "<single-animation>#",
-			"relevance": 84,
+			"relevance": 86,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation"
@@ -21859,7 +24011,7 @@ const cssData = {
 				"O30"
 			],
 			"syntax": "<time>#",
-			"relevance": 67,
+			"relevance": 69,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-delay"
@@ -21968,7 +24120,7 @@ const cssData = {
 				}
 			],
 			"syntax": "<single-animation-direction>#",
-			"relevance": 56,
+			"relevance": 57,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-direction"
@@ -21995,7 +24147,7 @@ const cssData = {
 				"O30"
 			],
 			"syntax": "[ auto | <time [0s,∞]> ]#",
-			"relevance": 72,
+			"relevance": 75,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-duration"
@@ -22104,7 +24256,7 @@ const cssData = {
 				}
 			],
 			"syntax": "<single-animation-fill-mode>#",
-			"relevance": 63,
+			"relevance": 66,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-fill-mode"
@@ -22151,7 +24303,7 @@ const cssData = {
 				"description": "Causes the animation to repeat forever."
 			}],
 			"syntax": "<single-animation-iteration-count>#",
-			"relevance": 63,
+			"relevance": 67,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-iteration-count"
@@ -22198,7 +24350,7 @@ const cssData = {
 				"description": "No animation is performed"
 			}],
 			"syntax": "[ none | <keyframes-name> ]#",
-			"relevance": 71,
+			"relevance": 73,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-name"
@@ -22264,7 +24416,7 @@ const cssData = {
 				"description": "Resume playback of a paused animation."
 			}],
 			"syntax": "<single-animation-play-state>#",
-			"relevance": 57,
+			"relevance": 59,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-play-state"
@@ -22291,7 +24443,7 @@ const cssData = {
 				"O30"
 			],
 			"syntax": "<easing-function>#",
-			"relevance": 73,
+			"relevance": 75,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation-timing-function"
@@ -22355,7 +24507,7 @@ const cssData = {
 				"description": "Back side is visible."
 			}],
 			"syntax": "visible | hidden",
-			"relevance": 60,
+			"relevance": 63,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/backface-visibility"
@@ -22712,7 +24864,7 @@ const cssData = {
 				"O10.5"
 			],
 			"syntax": "<bg-clip>#",
-			"relevance": 70,
+			"relevance": 84,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-clip"
@@ -22786,7 +24938,7 @@ const cssData = {
 				"description": "Counts as an image layer but draws nothing."
 			}],
 			"syntax": "<bg-image>#",
-			"relevance": 88,
+			"relevance": 89,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-image"
@@ -22885,7 +25037,7 @@ const cssData = {
 				}
 			],
 			"syntax": "[ center | [ [ left | right | x-start | x-end ]? <length-percentage>? ]! ]#",
-			"relevance": 57,
+			"relevance": 59,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-position-x"
@@ -22954,7 +25106,7 @@ const cssData = {
 			],
 			"values": [],
 			"syntax": "<repeat-style>#",
-			"relevance": 86,
+			"relevance": 85,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-repeat"
@@ -23095,7 +25247,7 @@ const cssData = {
 				"description": "Depends on the values of other properties."
 			}],
 			"syntax": "<'width'>",
-			"relevance": 55,
+			"relevance": 60,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/block-size"
@@ -23122,7 +25274,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<line-width> || <line-style> || <color>",
-			"relevance": 95,
+			"relevance": 94,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border"
@@ -23152,8 +25304,8 @@ const cssData = {
 				"CA69",
 				"O56"
 			],
-			"syntax": "<'border-top-width'> || <'border-top-style'> || <color>",
-			"relevance": 53,
+			"syntax": "<'border-top'>",
+			"relevance": 56,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block-end"
@@ -23183,8 +25335,8 @@ const cssData = {
 				"CA69",
 				"O56"
 			],
-			"syntax": "<'border-top-width'> || <'border-top-style'> || <color>",
-			"relevance": 53,
+			"syntax": "<'border-top'>",
+			"relevance": 56,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block-start"
@@ -23215,7 +25367,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'border-top-color'>",
-			"relevance": 50,
+			"relevance": 54,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block-end-color"
@@ -23241,7 +25393,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'border-top-color'>",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block-start-color"
@@ -23267,7 +25419,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'border-top-style'>",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block-end-style"
@@ -23293,7 +25445,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'border-top-style'>",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block-start-style"
@@ -23319,7 +25471,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'border-top-width'>",
-			"relevance": 51,
+			"relevance": 52,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block-end-width"
@@ -23345,7 +25497,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'border-top-width'>",
-			"relevance": 51,
+			"relevance": 52,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block-start-width"
@@ -23372,7 +25524,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<line-width> || <line-style> || <color>",
-			"relevance": 87,
+			"relevance": 86,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-bottom"
@@ -23404,7 +25556,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<'border-top-color'>",
-			"relevance": 70,
+			"relevance": 73,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-bottom-color"
@@ -23431,7 +25583,7 @@ const cssData = {
 				"O10.5"
 			],
 			"syntax": "<length-percentage [0,∞]>{1,2}",
-			"relevance": 75,
+			"relevance": 76,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-bottom-left-radius"
@@ -23458,7 +25610,7 @@ const cssData = {
 				"O10.5"
 			],
 			"syntax": "<length-percentage [0,∞]>{1,2}",
-			"relevance": 75,
+			"relevance": 76,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-bottom-right-radius"
@@ -23485,7 +25637,7 @@ const cssData = {
 				"O9.2"
 			],
 			"syntax": "<line-style>",
-			"relevance": 59,
+			"relevance": 61,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-bottom-style"
@@ -23512,7 +25664,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<line-width>",
-			"relevance": 67,
+			"relevance": 70,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-bottom-width"
@@ -23926,7 +26078,7 @@ const cssData = {
 				"description": "Causes the middle part of the border-image to be preserved."
 			}],
 			"syntax": "[ <number [0,∞]> | <percentage [0,∞]> ]{1,4} && fill?",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-image-slice"
@@ -23972,7 +26124,7 @@ const cssData = {
 				"description": "Use the border styles."
 			}],
 			"syntax": "none | <image>",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-image-source"
@@ -24019,7 +26171,7 @@ const cssData = {
 				"description": "The border image width is the intrinsic width or height (whichever is applicable) of the corresponding image slice. If the image does not have the required intrinsic dimension then the corresponding border-width is used instead."
 			}],
 			"syntax": "[ <length-percentage [0,∞]> | <number [0,∞]> | auto ]{1,4}",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-image-width"
@@ -24048,8 +26200,8 @@ const cssData = {
 				"CA69",
 				"O56"
 			],
-			"syntax": "<'border-top-width'> || <'border-top-style'> || <color>",
-			"relevance": 53,
+			"syntax": "<'border-top'>",
+			"relevance": 56,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-end"
@@ -24079,8 +26231,8 @@ const cssData = {
 				"CA69",
 				"O56"
 			],
-			"syntax": "<'border-top-width'> || <'border-top-style'> || <color>",
-			"relevance": 54,
+			"syntax": "<'border-top'>",
+			"relevance": 56,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-start"
@@ -24137,7 +26289,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'border-top-color'>",
-			"relevance": 51,
+			"relevance": 52,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-start-color"
@@ -24163,7 +26315,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'border-top-style'>",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-end-style"
@@ -24189,7 +26341,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'border-top-style'>",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-start-style"
@@ -24215,7 +26367,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'border-top-width'>",
-			"relevance": 52,
+			"relevance": 54,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-end-width"
@@ -24241,7 +26393,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'border-top-width'>",
-			"relevance": 52,
+			"relevance": 54,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-start-width"
@@ -24268,7 +26420,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<line-width> || <line-style> || <color>",
-			"relevance": 80,
+			"relevance": 81,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-left"
@@ -24300,7 +26452,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<color>",
-			"relevance": 67,
+			"relevance": 68,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-left-color"
@@ -24327,7 +26479,7 @@ const cssData = {
 				"O9.2"
 			],
 			"syntax": "<line-style>",
-			"relevance": 54,
+			"relevance": 55,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-left-style"
@@ -24354,7 +26506,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<line-width>",
-			"relevance": 64,
+			"relevance": 65,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-left-width"
@@ -24399,7 +26551,7 @@ const cssData = {
 			"browsers": [
 				"E12",
 				"FF1",
-				"FFA14",
+				"FFA4",
 				"S1",
 				"SM1",
 				"C1",
@@ -24440,7 +26592,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<color>",
-			"relevance": 65,
+			"relevance": 67,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-right-color"
@@ -24467,7 +26619,7 @@ const cssData = {
 				"O9.2"
 			],
 			"syntax": "<line-style>",
-			"relevance": 54,
+			"relevance": 55,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-right-style"
@@ -24494,7 +26646,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<line-width>",
-			"relevance": 63,
+			"relevance": 65,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-right-width"
@@ -24521,7 +26673,7 @@ const cssData = {
 				"O4"
 			],
 			"syntax": "<length>{1,2}",
-			"relevance": 65,
+			"relevance": 64,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-spacing"
@@ -24549,7 +26701,7 @@ const cssData = {
 			],
 			"values": [],
 			"syntax": "<line-style>{1,4}",
-			"relevance": 80,
+			"relevance": 81,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-style"
@@ -24576,7 +26728,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<line-width> || <line-style> || <color>",
-			"relevance": 86,
+			"relevance": 85,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-top"
@@ -24608,7 +26760,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<color>",
-			"relevance": 70,
+			"relevance": 73,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-top-color"
@@ -24689,7 +26841,7 @@ const cssData = {
 				"O9.2"
 			],
 			"syntax": "<line-style>",
-			"relevance": 56,
+			"relevance": 59,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-top-style"
@@ -24716,7 +26868,7 @@ const cssData = {
 				"O3.5"
 			],
 			"syntax": "<line-width>",
-			"relevance": 66,
+			"relevance": 68,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-top-width"
@@ -24744,7 +26896,7 @@ const cssData = {
 			],
 			"values": [],
 			"syntax": "<line-width>{1,4}",
-			"relevance": 82,
+			"relevance": 84,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-width"
@@ -24791,7 +26943,7 @@ const cssData = {
 				"description": "For non-replaced elements, the effect of this value depends on which of related properties have the value 'auto' as well"
 			}],
 			"syntax": "auto | <length-percentage> | <anchor()> | <anchor-size()>",
-			"relevance": 90,
+			"relevance": 91,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/bottom"
@@ -24850,7 +27002,7 @@ const cssData = {
 				"description": "The effect is as though the element were rendered with no breaks present, and then sliced by the breaks afterward."
 			}],
 			"syntax": "slice | clone",
-			"relevance": 51,
+			"relevance": 54,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-decoration-break"
@@ -24981,7 +27133,7 @@ const cssData = {
 				"description": "Behavior of width and height as specified by CSS2.1. The specified width and height (and respective min/max properties) apply to the width and height respectively of the content box of the element."
 			}],
 			"syntax": "content-box | border-box",
-			"relevance": 92,
+			"relevance": 93,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/box-sizing"
@@ -25408,7 +27560,7 @@ const cssData = {
 				}
 			],
 			"syntax": "auto | avoid | avoid-page | avoid-column | avoid-region",
-			"relevance": 51,
+			"relevance": 52,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/break-inside"
@@ -25517,7 +27669,7 @@ const cssData = {
 				"description": "The user agent selects an appropriate color for the caret. This is generally currentcolor, but the user agent may choose a different color to ensure good visibility and contrast with the surrounding content, taking into account the value of currentcolor, the background, shadows, and other factors."
 			}],
 			"syntax": "auto | <color>",
-			"relevance": 56,
+			"relevance": 60,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-color"
@@ -25625,7 +27777,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | left | right | both | inline-start | inline-end",
-			"relevance": 81,
+			"relevance": 79,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clear"
@@ -25671,7 +27823,7 @@ const cssData = {
 			}],
 			"status": "obsolete",
 			"syntax": "<shape> | auto",
-			"relevance": 25,
+			"relevance": 28,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip"
@@ -25701,7 +27853,7 @@ const cssData = {
 				"description": "References a <clipPath> element to create a clipping path."
 			}],
 			"syntax": "<clip-source> | [ <basic-shape> || <geometry-box> ] | none",
-			"relevance": 70,
+			"relevance": 74,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/clip-path"
@@ -26040,7 +28192,7 @@ const cssData = {
 				"description": "User agent specific and typically equivalent to 1em."
 			}],
 			"syntax": "normal | <length-percentage>",
-			"relevance": 67,
+			"relevance": 70,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-gap"
@@ -26067,7 +28219,7 @@ const cssData = {
 				"O11.1"
 			],
 			"syntax": "<'column-rule-width'> || <'column-rule-style'> || <'column-rule-color'>",
-			"relevance": 51,
+			"relevance": 50,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule"
@@ -26125,7 +28277,7 @@ const cssData = {
 				"IE10",
 				"O11.1"
 			],
-			"syntax": "<'border-style'>",
+			"syntax": "<line-style>",
 			"relevance": 50,
 			"references": [{
 				"name": "MDN Reference",
@@ -26152,7 +28304,7 @@ const cssData = {
 				"IE10",
 				"O11.1"
 			],
-			"syntax": "<'border-width'>",
+			"syntax": "<line-width>",
 			"relevance": 50,
 			"references": [{
 				"name": "MDN Reference",
@@ -26474,7 +28626,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | strict | content | [ [ size || inline-size ] || layout || style || paint ]",
-			"relevance": 59,
+			"relevance": 63,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain"
@@ -27419,7 +29571,7 @@ const cssData = {
 				"description": "Right-to-left direction."
 			}],
 			"syntax": "ltr | rtl",
-			"relevance": 72,
+			"relevance": 74,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/direction"
@@ -28014,7 +30166,7 @@ const cssData = {
 				{
 					"name": "table-caption",
 					"browsers": [
-						"E15",
+						"E12",
 						"FF1",
 						"FFA4",
 						"S4",
@@ -28025,8 +30177,8 @@ const cssData = {
 					],
 					"baseline": {
 						"status": "high",
-						"baseline_low_date": "2017-04-05",
-						"baseline_high_date": "2019-10-05"
+						"baseline_low_date": "2015-07-29",
+						"baseline_high_date": "2018-01-29"
 					}
 				},
 				{
@@ -28382,7 +30534,7 @@ const cssData = {
 				"description": "No paint is applied in this layer."
 			}],
 			"syntax": "<paint>",
-			"relevance": 81,
+			"relevance": 84,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/fill"
@@ -28412,7 +30564,7 @@ const cssData = {
 				"O15"
 			],
 			"syntax": "<'opacity'>",
-			"relevance": 56,
+			"relevance": 58,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/fill-opacity"
@@ -28475,7 +30627,7 @@ const cssData = {
 				"description": "Determines the 'insideness' of a point on the canvas by drawing a ray from that point to infinity in any direction and then examining the places where a segment of the shape crosses the ray."
 			}],
 			"syntax": "nonzero | evenodd",
-			"relevance": 51,
+			"relevance": 54,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/fill-rule"
@@ -28576,7 +30728,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | <filter-value-list>",
-			"relevance": 74,
+			"relevance": 79,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/filter"
@@ -28663,7 +30815,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | [ <'flex-grow'> <'flex-shrink'>? || <'flex-basis'> ]",
-			"relevance": 84,
+			"relevance": 86,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex"
@@ -28732,7 +30884,7 @@ const cssData = {
 				"description": "Indicates automatic sizing, based on the flex item's content."
 			}],
 			"syntax": "content | <'width'>",
-			"relevance": 71,
+			"relevance": 72,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-basis"
@@ -28845,7 +30997,7 @@ const cssData = {
 				}
 			],
 			"syntax": "row | row-reverse | column | column-reverse",
-			"relevance": 87,
+			"relevance": 88,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-direction"
@@ -29007,7 +31159,7 @@ const cssData = {
 				}
 			],
 			"syntax": "<'flex-direction'> || <'flex-wrap'>",
-			"relevance": 65,
+			"relevance": 67,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-flow"
@@ -29034,7 +31186,7 @@ const cssData = {
 				"O12.1"
 			],
 			"syntax": "<number>",
-			"relevance": 79,
+			"relevance": 80,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-grow"
@@ -29061,7 +31213,7 @@ const cssData = {
 				"O12.1"
 			],
 			"syntax": "<number>",
-			"relevance": 80,
+			"relevance": 82,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/flex-shrink"
@@ -29149,7 +31301,7 @@ const cssData = {
 					"description": "Same as 'wrap', except the cross-start and cross-end directions are swapped."
 				}
 			],
-			"syntax": "nowrap | wrap | wrap-reverse",
+			"syntax": "nowrap | [ wrap | wrap-reverse ] || balance",
 			"relevance": 85,
 			"references": [{
 				"name": "MDN Reference",
@@ -29190,8 +31342,9 @@ const cssData = {
 						"O104"
 					],
 					"baseline": {
-						"status": "low",
-						"baseline_low_date": "2023-10-13"
+						"status": "high",
+						"baseline_low_date": "2023-10-13",
+						"baseline_high_date": "2026-04-13"
 					},
 					"description": "A keyword indicating that the element must float on the end side of its containing block. That is the right side with ltr scripts, and the left side with rtl scripts."
 				},
@@ -29208,8 +31361,9 @@ const cssData = {
 						"O104"
 					],
 					"baseline": {
-						"status": "low",
-						"baseline_low_date": "2023-10-13"
+						"status": "high",
+						"baseline_low_date": "2023-10-13",
+						"baseline_high_date": "2026-04-13"
 					},
 					"description": "A keyword indicating that the element must float on the start side of its containing block. That is the left side with ltr scripts, and the right side with rtl scripts."
 				},
@@ -29275,7 +31429,7 @@ const cssData = {
 				}
 			],
 			"syntax": "left | right | none | inline-start | inline-end",
-			"relevance": 87,
+			"relevance": 85,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/float"
@@ -29551,7 +31705,7 @@ const cssData = {
 				{ "name": "xx-small" }
 			],
 			"syntax": "[ [ <'font-style'> || <font-variant-css2> || <'font-weight'> || <font-width-css3> ]? <'font-size'> [ / <'line-height'> ]? <'font-family'># ] | <system-family-name>",
-			"relevance": 82,
+			"relevance": 84,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font"
@@ -30210,7 +32364,7 @@ const cssData = {
 			],
 			"atRule": "@font-face",
 			"syntax": "normal | <feature-tag-value>#",
-			"relevance": 59,
+			"relevance": 65,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-feature-settings"
@@ -30295,7 +32449,7 @@ const cssData = {
 				}
 			],
 			"syntax": "auto | normal | none",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-kerning"
@@ -30315,7 +32469,8 @@ const cssData = {
 				"FF34",
 				"FFA34",
 				"C143",
-				"CA143"
+				"CA143",
+				"O127"
 			],
 			"values": [{
 				"name": "normal",
@@ -30324,7 +32479,8 @@ const cssData = {
 					"FF4",
 					"FFA4",
 					"C143",
-					"CA143"
+					"CA143",
+					"O127"
 				],
 				"baseline": { "status": "false" },
 				"description": "Implies that when rendering with OpenType fonts the language of the document is used to infer the OpenType language system, used to select language specific features when rendering."
@@ -30408,7 +32564,7 @@ const cssData = {
 				"description": "Do not preserve the font's x-height."
 			}],
 			"syntax": "none | [ ex-height | cap-height | ch-width | ic-width | ic-height ]? [ from-font | <number> ]",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-size-adjust"
@@ -30630,7 +32786,7 @@ const cssData = {
 			"atRule": "@font-face",
 			"status": "obsolete",
 			"syntax": "<font-stretch-absolute>{1,2}",
-			"relevance": 13,
+			"relevance": 16,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-stretch"
@@ -30719,7 +32875,7 @@ const cssData = {
 			],
 			"atRule": "@font-face",
 			"syntax": "normal | italic | oblique <angle>{0,2}",
-			"relevance": 89,
+			"relevance": 90,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-style"
@@ -30804,7 +32960,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | [ weight || style || small-caps || position]",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-synthesis"
@@ -30854,7 +33010,7 @@ const cssData = {
 				"description": "Specifies a font that is labeled as a small-caps font. If a genuine small-caps font is not available, user agents should simulate a small-caps font."
 			}],
 			"syntax": "normal | none | [ <common-lig-values> || <discretionary-lig-values> || <historical-lig-values> || <contextual-alt-values> || stylistic( <feature-value-name> ) || historical-forms || styleset( <feature-value-name># ) || character-variant( <feature-value-name># ) || swash( <feature-value-name> ) || ornaments( <feature-value-name> ) || annotation( <feature-value-name> ) || [ small-caps | all-small-caps | petite-caps | all-petite-caps | unicase | titling-caps ] || <numeric-figure-values> || <numeric-spacing-values> || <numeric-fraction-values> || ordinal || slashed-zero || <east-asian-variant-values> || <east-asian-width-values> || ruby ]",
-			"relevance": 64,
+			"relevance": 65,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant"
@@ -31549,7 +33705,7 @@ const cssData = {
 				}
 			],
 			"syntax": "normal | none | [ <common-lig-values> || <discretionary-lig-values> || <historical-lig-values> || <contextual-alt-values> ]",
-			"relevance": 52,
+			"relevance": 54,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-ligatures"
@@ -31748,7 +33904,7 @@ const cssData = {
 				}
 			],
 			"syntax": "normal | [ <numeric-figure-values> || <numeric-spacing-values> || <numeric-fraction-values> || ordinal || slashed-zero ]",
-			"relevance": 52,
+			"relevance": 55,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-numeric"
@@ -31787,8 +33943,9 @@ const cssData = {
 						"O103"
 					],
 					"baseline": {
-						"status": "low",
-						"baseline_low_date": "2023-09-15"
+						"status": "high",
+						"baseline_low_date": "2023-09-15",
+						"baseline_high_date": "2026-03-15"
 					},
 					"description": "None of the features are enabled."
 				},
@@ -31820,8 +33977,9 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-variant-position"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-09-15"
+				"status": "high",
+				"baseline_low_date": "2023-09-15",
+				"baseline_high_date": "2026-03-15"
 			},
 			"description": "Specifies the vertical position",
 			"restrictions": ["enum"]
@@ -31959,7 +34117,7 @@ const cssData = {
 			],
 			"atRule": "@font-face",
 			"syntax": "<font-weight-absolute>{1,2}",
-			"relevance": 93,
+			"relevance": 94,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-weight"
@@ -32029,7 +34187,7 @@ const cssData = {
 				"description": "Contributes a grid span to the grid item's placement such that the corresponding edge of the grid item's grid area is N lines from its opposite edge."
 			}],
 			"syntax": "<grid-line> [ / <grid-line> ]{0,3}",
-			"relevance": 61,
+			"relevance": 63,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-area"
@@ -32236,7 +34394,7 @@ const cssData = {
 				}
 			],
 			"syntax": "[ row | column ] || dense",
-			"relevance": 57,
+			"relevance": 59,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-auto-flow"
@@ -32326,7 +34484,7 @@ const cssData = {
 				}
 			],
 			"syntax": "<track-size>+",
-			"relevance": 55,
+			"relevance": 58,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-auto-rows"
@@ -32374,7 +34532,7 @@ const cssData = {
 				"description": "Contributes a grid span to the grid item's placement such that the corresponding edge of the grid item's grid area is N lines from its opposite edge."
 			}],
 			"syntax": "<grid-line> [ / <grid-line> ]?",
-			"relevance": 62,
+			"relevance": 65,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-column"
@@ -32492,7 +34650,7 @@ const cssData = {
 				"description": "Contributes a grid span to the grid item's placement such that the corresponding edge of the grid item's grid area is N lines from its opposite edge."
 			}],
 			"syntax": "<grid-line>",
-			"relevance": 53,
+			"relevance": 54,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-column-start"
@@ -32558,7 +34716,7 @@ const cssData = {
 				"description": "Contributes a grid span to the grid item's placement such that the corresponding edge of the grid item's grid area is N lines from its opposite edge."
 			}],
 			"syntax": "<grid-line> [ / <grid-line> ]?",
-			"relevance": 57,
+			"relevance": 60,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-row"
@@ -32751,7 +34909,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | [ <'grid-template-rows'> / <'grid-template-columns'> ] | [ <line-names>? <string> <track-size>? <line-names>? ]+ [ / <explicit-track-list> ]?",
-			"relevance": 51,
+			"relevance": 55,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template"
@@ -32802,7 +34960,7 @@ const cssData = {
 				"description": "The grid container doesn't define any named grid areas."
 			}],
 			"syntax": "none | <string>+",
-			"relevance": 58,
+			"relevance": 60,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-areas"
@@ -32918,8 +35076,9 @@ const cssData = {
 						"O103"
 					],
 					"baseline": {
-						"status": "low",
-						"baseline_low_date": "2023-09-15"
+						"status": "high",
+						"baseline_low_date": "2023-09-15",
+						"baseline_high_date": "2026-03-15"
 					},
 					"description": "Indicates that the grid will align to its parent grid in that axis."
 				},
@@ -32933,7 +35092,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | <track-list> | <auto-track-list> | subgrid <line-name-list>?",
-			"relevance": 72,
+			"relevance": 75,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-columns"
@@ -33054,8 +35213,9 @@ const cssData = {
 						"O103"
 					],
 					"baseline": {
-						"status": "low",
-						"baseline_low_date": "2023-09-15"
+						"status": "high",
+						"baseline_low_date": "2023-09-15",
+						"baseline_high_date": "2026-03-15"
 					},
 					"description": "Indicates that the grid will align to its parent grid in that axis."
 				},
@@ -33069,7 +35229,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | <track-list> | <auto-track-list> | subgrid <line-name-list>?",
-			"relevance": 63,
+			"relevance": 67,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template-rows"
@@ -33267,14 +35427,15 @@ const cssData = {
 				}
 			],
 			"syntax": "none | manual | auto",
-			"relevance": 55,
+			"relevance": 59,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphens"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-09-18"
+				"status": "high",
+				"baseline_low_date": "2023-09-18",
+				"baseline_high_date": "2026-03-18"
 			},
 			"description": "Controls whether hyphenation is allowed to create more break opportunities within a line of text.",
 			"restrictions": ["enum"]
@@ -33362,13 +35523,19 @@ const cssData = {
 				{
 					"name": "crisp-edges",
 					"browsers": [
+						"E148",
 						"FF65",
 						"FFA65",
 						"S7",
 						"SM7",
-						"O15"
+						"C148",
+						"CA148",
+						"O132"
 					],
-					"baseline": { "status": "false" },
+					"baseline": {
+						"status": "low",
+						"baseline_low_date": "2026-05-07"
+					},
 					"description": "The image must be scaled with an algorithm that preserves contrast and edges in the image, and which does not smooth colors or introduce blur to the image in the process."
 				},
 				{
@@ -33508,7 +35675,7 @@ const cssData = {
 				"description": "Depends on the values of other properties."
 			}],
 			"syntax": "<'width'>",
-			"relevance": 55,
+			"relevance": 60,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inline-size"
@@ -33571,7 +35738,7 @@ const cssData = {
 				"description": "In CSS will turn the element into a stacking context."
 			}],
 			"syntax": "auto | isolate",
-			"relevance": 57,
+			"relevance": 62,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/isolation"
@@ -33798,7 +35965,7 @@ const cssData = {
 				"description": "The spacing is the normal spacing for the current font. It is typically zero-length."
 			}],
 			"syntax": "normal | <length>",
-			"relevance": 83,
+			"relevance": 85,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/letter-spacing"
@@ -33949,7 +36116,7 @@ const cssData = {
 				}
 			],
 			"syntax": "auto | loose | normal | strict | anywhere",
-			"relevance": 52,
+			"relevance": 53,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/line-break"
@@ -34241,7 +36408,7 @@ const cssData = {
 				"description": "The ::marker pseudo-element is an inline element placed immediately before all ::before pseudo-elements in the principal block box, after which the element's content flows."
 			}],
 			"syntax": "inside | outside",
-			"relevance": 56,
+			"relevance": 55,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style-position"
@@ -34585,7 +36752,7 @@ const cssData = {
 				}
 			],
 			"syntax": "<counter-style> | <string> | none",
-			"relevance": 73,
+			"relevance": 74,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/list-style-type"
@@ -34675,7 +36842,7 @@ const cssData = {
 				}
 			}],
 			"syntax": "<'margin-top'>",
-			"relevance": 56,
+			"relevance": 61,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/margin-block-end"
@@ -34719,7 +36886,7 @@ const cssData = {
 				}
 			}],
 			"syntax": "<'margin-top'>",
-			"relevance": 58,
+			"relevance": 62,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/margin-block-start"
@@ -34809,7 +36976,7 @@ const cssData = {
 				}
 			}],
 			"syntax": "<'margin-top'>",
-			"relevance": 61,
+			"relevance": 67,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/margin-inline-end"
@@ -34853,7 +37020,7 @@ const cssData = {
 				}
 			}],
 			"syntax": "<'margin-top'>",
-			"relevance": 62,
+			"relevance": 67,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/margin-inline-start"
@@ -34991,7 +37158,7 @@ const cssData = {
 				}
 			}],
 			"syntax": "<length-percentage> | auto | <anchor-size()>",
-			"relevance": 94,
+			"relevance": 93,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/margin-top"
@@ -35216,7 +37383,7 @@ const cssData = {
 				"description": "Reference to a <mask element or to a CSS image."
 			}],
 			"syntax": "<mask-reference>#",
-			"relevance": 61,
+			"relevance": 66,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-image"
@@ -35287,7 +37454,7 @@ const cssData = {
 				}
 			],
 			"syntax": "<masking-mode>#",
-			"relevance": 51,
+			"relevance": 50,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-mode"
@@ -35316,7 +37483,7 @@ const cssData = {
 				"O106"
 			],
 			"syntax": "<coord-box>#",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-origin"
@@ -35341,7 +37508,7 @@ const cssData = {
 				"O106"
 			],
 			"syntax": "<position>#",
-			"relevance": 55,
+			"relevance": 59,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-position"
@@ -35370,7 +37537,7 @@ const cssData = {
 				"O106"
 			],
 			"syntax": "<repeat-style>#",
-			"relevance": 54,
+			"relevance": 58,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-repeat"
@@ -35409,7 +37576,7 @@ const cssData = {
 				}
 			],
 			"syntax": "<bg-size>#",
-			"relevance": 54,
+			"relevance": 58,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-size"
@@ -35475,7 +37642,7 @@ const cssData = {
 				"description": "Indicates that the luminance values of the mask should be used."
 			}],
 			"syntax": "luminance | alpha",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-type"
@@ -35520,7 +37687,7 @@ const cssData = {
 				"description": "No limit on the width of the box."
 			}],
 			"syntax": "<'max-width'>",
-			"relevance": 55,
+			"relevance": 57,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/max-block-size"
@@ -35625,7 +37792,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content(<length-percentage [0,∞]>) | <calc-size()> | <anchor-size()>",
-			"relevance": 86,
+			"relevance": 87,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/max-height"
@@ -35670,7 +37837,7 @@ const cssData = {
 				"description": "No limit on the height of the box."
 			}],
 			"syntax": "<'max-width'>",
-			"relevance": 55,
+			"relevance": 58,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/max-inline-size"
@@ -35802,7 +37969,7 @@ const cssData = {
 				"O44"
 			],
 			"syntax": "<'min-width'>",
-			"relevance": 55,
+			"relevance": 58,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/min-block-size"
@@ -35932,7 +38099,7 @@ const cssData = {
 				"O44"
 			],
 			"syntax": "<'min-width'>",
-			"relevance": 55,
+			"relevance": 59,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/min-inline-size"
@@ -36036,7 +38203,7 @@ const cssData = {
 				}
 			],
 			"syntax": "auto | <length-percentage [0,∞]> | min-content | max-content | fit-content | fit-content(<length-percentage [0,∞]>) | <calc-size()> | <anchor-size()>",
-			"relevance": 88,
+			"relevance": 89,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/min-width"
@@ -36368,7 +38535,7 @@ const cssData = {
 				}
 			],
 			"syntax": "<blend-mode> | plus-darker | plus-lighter",
-			"relevance": 55,
+			"relevance": 57,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mix-blend-mode"
@@ -39352,7 +41519,7 @@ const cssData = {
 				}
 			],
 			"syntax": "fill | contain | cover | none | scale-down",
-			"relevance": 76,
+			"relevance": 78,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-fit"
@@ -39378,7 +41545,7 @@ const cssData = {
 				"O19"
 			],
 			"syntax": "<position>",
-			"relevance": 59,
+			"relevance": 63,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/object-position"
@@ -39516,7 +41683,7 @@ const cssData = {
 				"O12.1"
 			],
 			"syntax": "<integer>",
-			"relevance": 70,
+			"relevance": 72,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/order"
@@ -39824,7 +41991,7 @@ const cssData = {
 				"description": "Performs a color inversion on the pixels on the screen."
 			}],
 			"syntax": "<'outline-width'> || <'outline-style'> || <'outline-color'>",
-			"relevance": 88,
+			"relevance": 89,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline"
@@ -39872,7 +42039,7 @@ const cssData = {
 				"description": "Performs a color inversion on the pixels on the screen."
 			}],
 			"syntax": "auto | <color>",
-			"relevance": 63,
+			"relevance": 66,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-color"
@@ -39898,7 +42065,7 @@ const cssData = {
 				"O9.5"
 			],
 			"syntax": "<length>",
-			"relevance": 71,
+			"relevance": 76,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-offset"
@@ -39945,7 +42112,7 @@ const cssData = {
 				"description": "Permits the user agent to render a custom outline style, typically the default platform style."
 			}],
 			"syntax": "auto | <outline-line-style>",
-			"relevance": 61,
+			"relevance": 63,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-style"
@@ -39972,7 +42139,7 @@ const cssData = {
 				"O7"
 			],
 			"syntax": "<line-width>",
-			"relevance": 64,
+			"relevance": 66,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline-width"
@@ -40184,7 +42351,7 @@ const cssData = {
 				}
 			],
 			"syntax": "normal | break-word | anywhere",
-			"relevance": 69,
+			"relevance": 74,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-wrap"
@@ -40293,7 +42460,7 @@ const cssData = {
 				}
 			],
 			"syntax": "visible | hidden | clip | scroll | auto",
-			"relevance": 82,
+			"relevance": 83,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-x"
@@ -40402,7 +42569,7 @@ const cssData = {
 				}
 			],
 			"syntax": "visible | hidden | clip | scroll | auto",
-			"relevance": 83,
+			"relevance": 85,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-y"
@@ -40497,7 +42664,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'padding-top'>",
-			"relevance": 55,
+			"relevance": 58,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/padding-block-end"
@@ -40523,7 +42690,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'padding-top'>",
-			"relevance": 55,
+			"relevance": 58,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/padding-block-start"
@@ -40549,7 +42716,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'padding-top'>",
-			"relevance": 59,
+			"relevance": 63,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/padding-inline-end"
@@ -40575,7 +42742,7 @@ const cssData = {
 				"O56"
 			],
 			"syntax": "<'padding-top'>",
-			"relevance": 61,
+			"relevance": 65,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/padding-inline-start"
@@ -41016,7 +43183,7 @@ const cssData = {
 				}
 			],
 			"syntax": "normal | [ fill || stroke || markers ]",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/paint-order"
@@ -41062,7 +43229,7 @@ const cssData = {
 				"description": "No perspective transform is applied."
 			}],
 			"syntax": "none | <length>",
-			"relevance": 55,
+			"relevance": 54,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/perspective"
@@ -41293,7 +43460,7 @@ const cssData = {
 				}
 			],
 			"syntax": "auto | none | visiblePainted | visibleFill | visibleStroke | visible | painted | fill | stroke | all | inherit",
-			"relevance": 84,
+			"relevance": 87,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/pointer-events"
@@ -41609,7 +43776,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | both | horizontal | vertical | block | inline",
-			"relevance": 66,
+			"relevance": 69,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/resize"
@@ -41652,7 +43819,7 @@ const cssData = {
 				"description": "For non-replaced elements, the effect of this value depends on which of related properties have the value 'auto' as well"
 			}],
 			"syntax": "auto | <length-percentage> | <anchor()> | <anchor-size()>",
-			"relevance": 91,
+			"relevance": 92,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/right"
@@ -42033,7 +44200,7 @@ const cssData = {
 				"description": "Scrolls in a smooth fashion using a user-agent-defined timing function and time period."
 			}],
 			"syntax": "auto | smooth",
-			"relevance": 60,
+			"relevance": 62,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-behavior"
@@ -42152,7 +44319,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | [ x | y | block | inline | both ] [ mandatory | proximity ]?",
-			"relevance": 58,
+			"relevance": 60,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-type"
@@ -42515,7 +44682,7 @@ const cssData = {
 				"description": "No paint is applied in this layer."
 			}],
 			"syntax": "<paint>",
-			"relevance": 69,
+			"relevance": 73,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke"
@@ -42564,7 +44731,7 @@ const cssData = {
 				"description": "Indicates that no dashing is used."
 			}],
 			"syntax": "none | <dasharray>",
-			"relevance": 63,
+			"relevance": 66,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-dasharray"
@@ -42595,7 +44762,7 @@ const cssData = {
 				"O15"
 			],
 			"syntax": "<length-percentage> | <number>",
-			"relevance": 64,
+			"relevance": 67,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-dashoffset"
@@ -42680,7 +44847,7 @@ const cssData = {
 				}
 			],
 			"syntax": "butt | round | square",
-			"relevance": 55,
+			"relevance": 60,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-linecap"
@@ -42765,7 +44932,7 @@ const cssData = {
 				}
 			],
 			"syntax": "miter | miter-clip | round | bevel | arcs",
-			"relevance": 52,
+			"relevance": 53,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-linejoin"
@@ -42843,7 +45010,7 @@ const cssData = {
 				"O15"
 			],
 			"syntax": "<length-percentage> | <number>",
-			"relevance": 71,
+			"relevance": 74,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/stroke-width"
@@ -43354,7 +45521,7 @@ const cssData = {
 				}
 			],
 			"syntax": "start | middle | end",
-			"relevance": 50,
+			"relevance": 51,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-anchor"
@@ -43549,7 +45716,7 @@ const cssData = {
 				}
 			],
 			"syntax": "<'text-decoration-line'> || <'text-decoration-style'> || <'text-decoration-color'> || <'text-decoration-thickness'>",
-			"relevance": 92,
+			"relevance": 91,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration"
@@ -43575,7 +45742,7 @@ const cssData = {
 				"O44"
 			],
 			"syntax": "<color>",
-			"relevance": 58,
+			"relevance": 59,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-color"
@@ -43679,7 +45846,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | [ underline || overline || line-through || blink ] | spelling-error | grammar-error",
-			"relevance": 61,
+			"relevance": 62,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-line"
@@ -43806,7 +45973,7 @@ const cssData = {
 				}
 			],
 			"syntax": "solid | double | dotted | dashed | wavy",
-			"relevance": 56,
+			"relevance": 57,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-style"
@@ -43834,7 +46001,7 @@ const cssData = {
 			],
 			"values": [],
 			"syntax": "<length-percentage> && hanging? && each-line?",
-			"relevance": 69,
+			"relevance": 67,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-indent"
@@ -43855,7 +46022,8 @@ const cssData = {
 				"FFA55",
 				"C145",
 				"CA145",
-				"IE11"
+				"IE11",
+				"O129"
 			],
 			"values": [
 				{
@@ -43865,7 +46033,8 @@ const cssData = {
 						"FF55",
 						"FFA55",
 						"C145",
-						"CA145"
+						"CA145",
+						"O129"
 					],
 					"baseline": { "status": "false" },
 					"description": "The UA determines the justification algorithm to follow, based on a balance between performance and adequate presentation quality."
@@ -43890,7 +46059,8 @@ const cssData = {
 						"FF55",
 						"FFA55",
 						"C145",
-						"CA145"
+						"CA145",
+						"O129"
 					],
 					"baseline": { "status": "false" },
 					"description": "Justification primarily changes spacing at word separators. This value is typically used for languages that separate words using spaces, like English or (sometimes) Korean."
@@ -44044,7 +46214,7 @@ const cssData = {
 				"description": "Render an ellipsis character (U+2026) to represent clipped inline content."
 			}],
 			"syntax": "[ clip | ellipsis | <string> ]{1,2}",
-			"relevance": 82,
+			"relevance": 83,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-overflow"
@@ -44147,7 +46317,7 @@ const cssData = {
 				}
 			],
 			"syntax": "auto | optimizeSpeed | optimizeLegibility | geometricPrecision",
-			"relevance": 66,
+			"relevance": 68,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-rendering"
@@ -44193,7 +46363,7 @@ const cssData = {
 				"description": "No shadow."
 			}],
 			"syntax": "none | <shadow-t>#",
-			"relevance": 72,
+			"relevance": 71,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-shadow"
@@ -44302,7 +46472,7 @@ const cssData = {
 				}
 			],
 			"syntax": "none | [ capitalize | uppercase | lowercase ] || full-width || full-size-kana | math-auto",
-			"relevance": 86,
+			"relevance": 87,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-transform"
@@ -44356,7 +46526,7 @@ const cssData = {
 				}
 			],
 			"syntax": "auto | from-font | [ under || [ left | right ] ]",
-			"relevance": 52,
+			"relevance": 55,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-underline-position"
@@ -44403,7 +46573,7 @@ const cssData = {
 				"description": "For non-replaced elements, the effect of this value depends on which of related properties have the value 'auto' as well"
 			}],
 			"syntax": "auto | <length-percentage> | <anchor()> | <anchor-size()>",
-			"relevance": 95,
+			"relevance": 94,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/top"
@@ -44577,7 +46747,7 @@ const cssData = {
 				}
 			],
 			"syntax": "auto | none | [ [ pan-x | pan-left | pan-right ] || [ pan-y | pan-up | pan-down ] || pinch-zoom ] | manipulation",
-			"relevance": 71,
+			"relevance": 73,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/touch-action"
@@ -44735,7 +46905,7 @@ const cssData = {
 				"O23"
 			],
 			"syntax": "[ <length-percentage> | left | center | right | top | bottom ] | [ [ <length-percentage> | left | center | right ] && [ <length-percentage> | top | center | bottom ] ] <length>?",
-			"relevance": 77,
+			"relevance": 79,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transform-origin"
@@ -44802,7 +46972,7 @@ const cssData = {
 				"description": "Flattening is not performed, so children maintain their position in 3D space."
 			}],
 			"syntax": "flat | preserve-3d",
-			"relevance": 56,
+			"relevance": 58,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transform-style"
@@ -44898,7 +47068,7 @@ const cssData = {
 				"O12.1"
 			],
 			"syntax": "<time>#",
-			"relevance": 64,
+			"relevance": 67,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-delay"
@@ -44925,7 +47095,7 @@ const cssData = {
 				"O12.1"
 			],
 			"syntax": "<time>#",
-			"relevance": 71,
+			"relevance": 73,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-duration"
@@ -44991,7 +47161,7 @@ const cssData = {
 				"description": "No property will transition."
 			}],
 			"syntax": "none | <single-transition-property>#",
-			"relevance": 71,
+			"relevance": 72,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-property"
@@ -45018,7 +47188,7 @@ const cssData = {
 				"O12.1"
 			],
 			"syntax": "<easing-function>#",
-			"relevance": 69,
+			"relevance": 71,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition-timing-function"
@@ -45164,7 +47334,7 @@ const cssData = {
 				}
 			],
 			"syntax": "normal | embed | isolate | bidi-override | isolate-override | plaintext",
-			"relevance": 56,
+			"relevance": 59,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/unicode-bidi"
@@ -45491,7 +47661,7 @@ const cssData = {
 			],
 			"atRule": "@font-face",
 			"syntax": "<unicode-range-token>#",
-			"relevance": 72,
+			"relevance": 73,
 			"description": "@font-face descriptor. Defines the set of Unicode codepoints that may be supported by the font face for which it is declared.",
 			"restrictions": ["unicode-range"]
 		},
@@ -45591,7 +47761,7 @@ const cssData = {
 				}
 			],
 			"syntax": "auto | text | none | all",
-			"relevance": 83,
+			"relevance": 84,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/user-select"
@@ -45883,7 +48053,7 @@ const cssData = {
 				}
 			],
 			"syntax": "visible | hidden | collapse",
-			"relevance": 87,
+			"relevance": 89,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/visibility"
@@ -47734,7 +49904,7 @@ const cssData = {
 				}
 			],
 			"syntax": "auto | <animateable-feature>#",
-			"relevance": 68,
+			"relevance": 72,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/will-change"
@@ -47823,7 +49993,7 @@ const cssData = {
 				}
 			],
 			"syntax": "normal | break-all | keep-all | break-word | auto-phrase",
-			"relevance": 78,
+			"relevance": 79,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/word-break"
@@ -47870,7 +50040,7 @@ const cssData = {
 				"description": "No additional spacing is applied. Computes to zero."
 			}],
 			"syntax": "normal | <length>",
-			"relevance": 55,
+			"relevance": 58,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/word-spacing"
@@ -48006,7 +50176,7 @@ const cssData = {
 				}
 			],
 			"syntax": "horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr",
-			"relevance": 53,
+			"relevance": 54,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/writing-mode"
@@ -48053,7 +50223,7 @@ const cssData = {
 				"description": "The stack level of the generated box in the current stacking context is 0. The box does not establish a new stacking context unless it is the root element."
 			}],
 			"syntax": "auto | <integer>",
-			"relevance": 92,
+			"relevance": 93,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/z-index"
@@ -48081,7 +50251,7 @@ const cssData = {
 			],
 			"values": [{ "name": "normal" }],
 			"syntax": "normal | reset | <number [0,∞]> || <percentage [0,∞]>",
-			"relevance": 63,
+			"relevance": 64,
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/zoom"
@@ -48290,9 +50460,37 @@ const cssData = {
 			"description": "The -moz-window-shadow CSS property specifies whether a window will have a shadow. It only works on Mac OS X."
 		},
 		{
+			"name": "-webkit-border-after",
+			"status": "nonstandard",
+			"syntax": "<'border-top'>",
+			"relevance": 0,
+			"description": "The -webkit-border-after CSS property is a shorthand for setting the width, style, and color of an element's logical block-end border."
+		},
+		{
+			"name": "-webkit-border-after-color",
+			"status": "nonstandard",
+			"syntax": "<'border-top-color'>",
+			"relevance": 0,
+			"description": "The -webkit-border-after-color CSS property sets the color of an element's logical block-end border, which maps to a physical border depending on the element's writing mode, directionality, and text orientation."
+		},
+		{
+			"name": "-webkit-border-after-style",
+			"status": "nonstandard",
+			"syntax": "<'border-top-style'>",
+			"relevance": 0,
+			"description": "The -webkit-border-after-style CSS property sets the style of an element's logical block-end border, which maps to a physical border depending on the element's writing mode, directionality, and text orientation."
+		},
+		{
+			"name": "-webkit-border-after-width",
+			"status": "nonstandard",
+			"syntax": "<'border-top-width'>",
+			"relevance": 0,
+			"description": "The -webkit-border-after-width CSS property sets the width of an element's logical block-end border, which maps to a physical border depending on the element's writing mode, directionality, and text orientation."
+		},
+		{
 			"name": "-webkit-border-before",
 			"status": "nonstandard",
-			"syntax": "<'border-width'> || <'border-style'> || <color>",
+			"syntax": "<'border-top'>",
 			"relevance": 0,
 			"browsers": [
 				"E79",
@@ -48312,23 +50510,79 @@ const cssData = {
 		{
 			"name": "-webkit-border-before-color",
 			"status": "nonstandard",
-			"syntax": "<color>",
+			"syntax": "<'border-top-color'>",
 			"relevance": 0,
 			"description": "The -webkit-border-before-color CSS property sets the color of the individual logical block start border in a single place in the style sheet."
 		},
 		{
 			"name": "-webkit-border-before-style",
 			"status": "nonstandard",
-			"syntax": "<'border-style'>",
+			"syntax": "<'border-top-style'>",
 			"relevance": 0,
 			"description": "The -webkit-border-before-style CSS property sets the style of the individual logical block start border in a single place in the style sheet."
 		},
 		{
 			"name": "-webkit-border-before-width",
 			"status": "nonstandard",
-			"syntax": "<'border-width'>",
+			"syntax": "<'border-top-width'>",
 			"relevance": 0,
 			"description": "The -webkit-border-before-width CSS property sets the width of the individual logical block start border in a single place in the style sheet."
+		},
+		{
+			"name": "-webkit-border-end",
+			"status": "nonstandard",
+			"syntax": "<'border-top'>",
+			"relevance": 0,
+			"description": "The -webkit-border-end CSS property is a shorthand for setting the width, style, and color of an element's logical inline-end border."
+		},
+		{
+			"name": "-webkit-border-end-color",
+			"status": "nonstandard",
+			"syntax": "<'border-top-color'>",
+			"relevance": 0,
+			"description": "The -webkit-border-end-color CSS property sets the color of an element's logical inline-end border, which maps to a physical border depending on the element's writing mode, directionality, and text orientation."
+		},
+		{
+			"name": "-webkit-border-end-style",
+			"status": "nonstandard",
+			"syntax": "<'border-top-style'>",
+			"relevance": 0,
+			"description": "The -webkit-border-end-style CSS property sets the style of an element's logical inline-end border, which maps to a physical border depending on the element's writing mode, directionality, and text orientation."
+		},
+		{
+			"name": "-webkit-border-end-width",
+			"status": "nonstandard",
+			"syntax": "<'border-top-width'>",
+			"relevance": 0,
+			"description": "The -webkit-border-end-width CSS property sets the width of an element's logical inline-end border, which maps to a physical border depending on the element's writing mode, directionality, and text orientation."
+		},
+		{
+			"name": "-webkit-border-start",
+			"status": "nonstandard",
+			"syntax": "<'border-top'>",
+			"relevance": 0,
+			"description": "The -webkit-border-start CSS property is a shorthand for setting the width, style, and color of an element's logical inline-start border."
+		},
+		{
+			"name": "-webkit-border-start-color",
+			"status": "nonstandard",
+			"syntax": "<'border-top-color'>",
+			"relevance": 0,
+			"description": "The -webkit-border-start-color CSS property sets the color of an element's logical inline-start border, which maps to a physical border depending on the element's writing mode, directionality, and text orientation."
+		},
+		{
+			"name": "-webkit-border-start-style",
+			"status": "nonstandard",
+			"syntax": "<'border-top-style'>",
+			"relevance": 0,
+			"description": "The -webkit-border-start-style CSS property sets the style of an element's logical inline-start border, which maps to a physical border depending on the element's writing mode, directionality, and text orientation."
+		},
+		{
+			"name": "-webkit-border-start-width",
+			"status": "nonstandard",
+			"syntax": "<'border-top-width'>",
+			"relevance": 0,
+			"description": "The -webkit-border-start-width CSS property sets the width of an element's logical inline-start border, which maps to a physical border depending on the element's writing mode, directionality, and text orientation."
 		},
 		{
 			"name": "-webkit-line-clamp",
@@ -48470,7 +50724,7 @@ const cssData = {
 		{
 			"name": "accent-color",
 			"syntax": "auto | <color>",
-			"relevance": 51,
+			"relevance": 52,
 			"browsers": [
 				"E93",
 				"FF92",
@@ -48500,13 +50754,18 @@ const cssData = {
 					"name": "baseline",
 					"browsers": [
 						"E79",
+						"FF149",
+						"FFA149",
 						"S5.1",
 						"SM5",
 						"C1",
 						"CA18",
 						"O15"
 					],
-					"baseline": { "status": "false" }
+					"baseline": {
+						"status": "low",
+						"baseline_low_date": "2026-03-24"
+					}
 				},
 				{
 					"name": "alphabetic",
@@ -48536,13 +50795,18 @@ const cssData = {
 					"name": "middle",
 					"browsers": [
 						"E79",
+						"FF149",
+						"FFA149",
 						"S5.1",
 						"SM5",
 						"C1",
 						"CA18",
 						"O15"
 					],
-					"baseline": { "status": "false" }
+					"baseline": {
+						"status": "low",
+						"baseline_low_date": "2026-03-24"
+					}
 				},
 				{
 					"name": "central",
@@ -48596,6 +50860,8 @@ const cssData = {
 			"relevance": 50,
 			"browsers": [
 				"E79",
+				"FF149",
+				"FFA149",
 				"S5.1",
 				"SM5",
 				"C1",
@@ -48606,13 +50872,16 @@ const cssData = {
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/alignment-baseline"
 			}],
-			"baseline": { "status": "false" },
+			"baseline": {
+				"status": "low",
+				"baseline_low_date": "2026-03-24"
+			},
 			"description": "The alignment-baseline CSS property specifies the specific baseline used to align the box's text and inline-level contents. Baseline alignment is the relationship among the baselines of multiple alignment subjects within an alignment context. When performing baseline alignment, the alignment-baseline property value specifies which baseline of the box is aligned to the corresponding baseline of its alignment context."
 		},
 		{
 			"name": "anchor-name",
 			"syntax": "none | <dashed-ident>#",
-			"relevance": 50,
+			"relevance": 54,
 			"browsers": [
 				"E125",
 				"FF147",
@@ -48688,6 +50957,7 @@ const cssData = {
 			"relevance": 51,
 			"browsers": [
 				"E115",
+				"FFpreview",
 				"S26",
 				"SM26",
 				"C115",
@@ -48707,6 +50977,7 @@ const cssData = {
 			"relevance": 50,
 			"browsers": [
 				"E115",
+				"FFpreview",
 				"S26",
 				"SM26",
 				"C115",
@@ -48726,6 +50997,7 @@ const cssData = {
 			"relevance": 50,
 			"browsers": [
 				"E115",
+				"FFpreview",
 				"S26",
 				"SM26",
 				"C115",
@@ -48742,7 +51014,7 @@ const cssData = {
 		{
 			"name": "animation-timeline",
 			"syntax": "<single-animation-timeline>#",
-			"relevance": 51,
+			"relevance": 53,
 			"browsers": [
 				"E115",
 				"S26",
@@ -48762,13 +51034,19 @@ const cssData = {
 			"name": "animation-trigger",
 			"syntax": "[ none | [ <dashed-ident> <animation-action>+ ]+ ]#",
 			"relevance": 50,
+			"browsers": [
+				"E146",
+				"C146",
+				"CA146",
+				"O130"
+			],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the event or condition that triggers the start of an animation."
 		},
 		{
 			"name": "appearance",
 			"syntax": "none | auto | <compat-auto> | <compat-special>",
-			"relevance": 73,
+			"relevance": 77,
 			"browsers": [
 				"E84",
 				"FF80",
@@ -48793,7 +51071,7 @@ const cssData = {
 		{
 			"name": "aspect-ratio",
 			"syntax": "auto || <ratio>",
-			"relevance": 67,
+			"relevance": 69,
 			"browsers": [
 				"E88",
 				"FF89",
@@ -48818,7 +51096,7 @@ const cssData = {
 		{
 			"name": "backdrop-filter",
 			"syntax": "none | <filter-value-list>",
-			"relevance": 66,
+			"relevance": 68,
 			"browsers": [
 				"E79",
 				"FF103",
@@ -48845,6 +51123,8 @@ const cssData = {
 			"relevance": 50,
 			"browsers": [
 				"E79",
+				"FF149",
+				"FFA149",
 				"S4",
 				"SM3.2",
 				"C1",
@@ -48855,7 +51135,10 @@ const cssData = {
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/baseline-shift"
 			}],
-			"baseline": { "status": "false" },
+			"baseline": {
+				"status": "low",
+				"baseline_low_date": "2026-03-24"
+			},
 			"description": "Allows repositioning of the dominant-baseline relative to the dominant-baseline of the parent text content element. The shifted object might be a sub- or superscript."
 		},
 		{
@@ -48913,12 +51196,12 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/baseline-source"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Determines the baseline used for text alignment and vertical positioning."
 		},
 		{
 			"name": "border-block",
-			"syntax": "<'border-block-start'>",
-			"relevance": 50,
+			"syntax": "<'border-top'>",
+			"relevance": 51,
 			"browsers": [
 				"E87",
 				"FF66",
@@ -49018,7 +51301,7 @@ const cssData = {
 		{
 			"name": "border-end-end-radius",
 			"syntax": "<'border-top-left-radius'>",
-			"relevance": 56,
+			"relevance": 60,
 			"browsers": [
 				"E89",
 				"FF66",
@@ -49043,7 +51326,7 @@ const cssData = {
 		{
 			"name": "border-end-start-radius",
 			"syntax": "<'border-top-left-radius'>",
-			"relevance": 56,
+			"relevance": 59,
 			"browsers": [
 				"E89",
 				"FF66",
@@ -49067,8 +51350,8 @@ const cssData = {
 		},
 		{
 			"name": "border-inline",
-			"syntax": "<'border-block-start'>",
-			"relevance": 50,
+			"syntax": "<'border-top'>",
+			"relevance": 51,
 			"browsers": [
 				"E87",
 				"FF66",
@@ -49166,9 +51449,22 @@ const cssData = {
 			"description": "The border-inline-width CSS property defines the width of the logical inline borders of an element, which maps to a physical border width depending on the element's writing mode, directionality, and text orientation. It corresponds to the border-top-width and border-bottom-width, or border-left-width, and border-right-width property depending on the values defined for writing-mode, direction, and text-orientation."
 		},
 		{
+			"name": "border-shape",
+			"syntax": "none | [ <basic-shape> <geometry-box>?]{1,2}",
+			"relevance": 50,
+			"browsers": [
+				"E147",
+				"C147",
+				"CA147",
+				"O131"
+			],
+			"baseline": { "status": "false" },
+			"description": "The border-shape CSS property defines the shape of an element's border using one or two <basic-shape> values."
+		},
+		{
 			"name": "border-start-end-radius",
 			"syntax": "<'border-top-left-radius'>",
-			"relevance": 56,
+			"relevance": 59,
 			"browsers": [
 				"E89",
 				"FF66",
@@ -49193,7 +51489,7 @@ const cssData = {
 		{
 			"name": "border-start-start-radius",
 			"syntax": "<'border-top-left-radius'>",
-			"relevance": 56,
+			"relevance": 59,
 			"browsers": [
 				"E89",
 				"FF66",
@@ -49385,7 +51681,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/caret-animation"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Controls whether the text input caret (text cursor) animates."
 		},
 		{
 			"name": "caret-shape",
@@ -49396,7 +51692,8 @@ const cssData = {
 					"browsers": [
 						"E144",
 						"C144",
-						"CA144"
+						"CA144",
+						"O128"
 					],
 					"baseline": { "status": "false" }
 				},
@@ -49405,7 +51702,8 @@ const cssData = {
 					"browsers": [
 						"E144",
 						"C144",
-						"CA144"
+						"CA144",
+						"O128"
 					],
 					"baseline": { "status": "false" }
 				},
@@ -49414,7 +51712,8 @@ const cssData = {
 					"browsers": [
 						"E144",
 						"C144",
-						"CA144"
+						"CA144",
+						"O128"
 					],
 					"baseline": { "status": "false" }
 				},
@@ -49423,7 +51722,8 @@ const cssData = {
 					"browsers": [
 						"E144",
 						"C144",
-						"CA144"
+						"CA144",
+						"O128"
 					],
 					"baseline": { "status": "false" }
 				}
@@ -49432,7 +51732,8 @@ const cssData = {
 			"browsers": [
 				"E144",
 				"C144",
-				"CA144"
+				"CA144",
+				"O128"
 			],
 			"references": [{
 				"name": "MDN Reference",
@@ -49444,7 +51745,7 @@ const cssData = {
 		{
 			"name": "color-scheme",
 			"syntax": "normal | [ light | dark | <custom-ident> ]+ && only?",
-			"relevance": 58,
+			"relevance": 62,
 			"browsers": [
 				"E81",
 				"FF96",
@@ -49473,10 +51774,15 @@ const cssData = {
 			"browsers": [
 				"E145",
 				"C145",
-				"CA145"
+				"CA145",
+				"O129"
 			],
+			"references": [{
+				"name": "MDN Reference",
+				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-height"
+			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the height constraint for CSS columns in multi-column layouts."
 		},
 		{
 			"name": "column-wrap",
@@ -49487,7 +51793,8 @@ const cssData = {
 					"browsers": [
 						"E145",
 						"C145",
-						"CA145"
+						"CA145",
+						"O129"
 					],
 					"baseline": { "status": "false" }
 				},
@@ -49496,7 +51803,8 @@ const cssData = {
 					"browsers": [
 						"E145",
 						"C145",
-						"CA145"
+						"CA145",
+						"O129"
 					],
 					"baseline": { "status": "false" }
 				},
@@ -49505,7 +51813,8 @@ const cssData = {
 					"browsers": [
 						"E145",
 						"C145",
-						"CA145"
+						"CA145",
+						"O129"
 					],
 					"baseline": { "status": "false" }
 				}
@@ -49514,10 +51823,15 @@ const cssData = {
 			"browsers": [
 				"E145",
 				"C145",
-				"CA145"
+				"CA145",
+				"O129"
 			],
+			"references": [{
+				"name": "MDN Reference",
+				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-wrap"
+			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Determines whether content wraps between columns in multi-column layouts."
 		},
 		{
 			"name": "contain-intrinsic-block-size",
@@ -49538,8 +51852,9 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain-intrinsic-block-size"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-09-18"
+				"status": "high",
+				"baseline_low_date": "2023-09-18",
+				"baseline_high_date": "2026-03-18"
 			},
 			"description": "Block size of an element when the element is subject to size containment."
 		},
@@ -49562,8 +51877,9 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain-intrinsic-height"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-09-18"
+				"status": "high",
+				"baseline_low_date": "2023-09-18",
+				"baseline_high_date": "2026-03-18"
 			},
 			"description": "Height of an element when the element is subject to size containment."
 		},
@@ -49586,8 +51902,9 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain-intrinsic-inline-size"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-09-18"
+				"status": "high",
+				"baseline_low_date": "2023-09-18",
+				"baseline_high_date": "2026-03-18"
 			},
 			"description": "Inline size of an element when the element is subject to size containment."
 		},
@@ -49610,8 +51927,9 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain-intrinsic-size"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-09-18"
+				"status": "high",
+				"baseline_low_date": "2023-09-18",
+				"baseline_high_date": "2026-03-18"
 			},
 			"description": "Size of an element when the element is subject to size containment."
 		},
@@ -49634,15 +51952,16 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/contain-intrinsic-width"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-09-18"
+				"status": "high",
+				"baseline_low_date": "2023-09-18",
+				"baseline_high_date": "2026-03-18"
 			},
 			"description": "Width of an element when the element is subject to size containment."
 		},
 		{
 			"name": "container",
 			"syntax": "<'container-name'> [ / <'container-type'> ]?",
-			"relevance": 54,
+			"relevance": 52,
 			"browsers": [
 				"E105",
 				"FF110",
@@ -49667,7 +51986,7 @@ const cssData = {
 		{
 			"name": "container-name",
 			"syntax": "none | <custom-ident>+",
-			"relevance": 51,
+			"relevance": 57,
 			"browsers": [
 				"E105",
 				"FF110",
@@ -49692,7 +52011,7 @@ const cssData = {
 		{
 			"name": "container-type",
 			"syntax": "normal | [ [ size | inline-size ] || scroll-state ]",
-			"relevance": 56,
+			"relevance": 62,
 			"browsers": [
 				"E105",
 				"FF110",
@@ -49770,7 +52089,7 @@ const cssData = {
 					}
 				}
 			],
-			"relevance": 54,
+			"relevance": 55,
 			"browsers": [
 				"E85",
 				"FF125",
@@ -49806,7 +52125,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-block-end-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of corners at the block-end direction within their border-radius area."
 		},
 		{
 			"name": "corner-block-start-shape",
@@ -49823,7 +52142,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-block-start-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of corners at the block-start direction within their border-radius area."
 		},
 		{
 			"name": "corner-bottom-shape",
@@ -49840,7 +52159,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-bottom-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of both corners on a box's bottom edge, within their border-radius area."
 		},
 		{
 			"name": "corner-bottom-left-shape",
@@ -49857,7 +52176,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-bottom-left-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of a box's bottom-left corner, within its border-radius area."
 		},
 		{
 			"name": "corner-bottom-right-shape",
@@ -49874,7 +52193,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-bottom-right-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of a box's bottom-right corner, within its border-radius area."
 		},
 		{
 			"name": "corner-end-end-shape",
@@ -49891,7 +52210,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-end-end-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of a box's block-end and inline-end corner, within its border-radius area."
 		},
 		{
 			"name": "corner-end-start-shape",
@@ -49908,7 +52227,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-end-start-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of a box's block-end and inline-start corner, within its border-radius area."
 		},
 		{
 			"name": "corner-inline-end-shape",
@@ -49925,7 +52244,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-inline-end-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of both corners on a box's inline-end edge, within their border-radius area."
 		},
 		{
 			"name": "corner-inline-start-shape",
@@ -49942,7 +52261,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-inline-start-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of both corners on a box's inline-start edge, within their border-radius area."
 		},
 		{
 			"name": "corner-left-shape",
@@ -49959,7 +52278,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-left-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of both corners on a box's left-hand edge, within their border-radius area."
 		},
 		{
 			"name": "corner-right-shape",
@@ -49976,7 +52295,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-right-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of both corners on a box's right-hand edge, within their border-radius area."
 		},
 		{
 			"name": "corner-shape",
@@ -49993,7 +52312,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Modifies the shape of rounded corners created by the border-radius property and its associated longhands."
 		},
 		{
 			"name": "corner-start-start-shape",
@@ -50010,7 +52329,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-start-start-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of a box's block-start and inline-start corner, within its border-radius area."
 		},
 		{
 			"name": "corner-start-end-shape",
@@ -50027,7 +52346,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-start-end-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of a box's block-start and inline-end corner, within its border-radius area."
 		},
 		{
 			"name": "corner-top-shape",
@@ -50044,7 +52363,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-top-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of both corners on a box's top edge, within their border-radius area."
 		},
 		{
 			"name": "corner-top-left-shape",
@@ -50061,7 +52380,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-top-left-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of a box's top-left corner, within its border-radius area."
 		},
 		{
 			"name": "corner-top-right-shape",
@@ -50078,7 +52397,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-top-right-shape"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the shape of a box's top-right corner, within its border-radius area."
 		},
 		{
 			"name": "counter-set",
@@ -50107,7 +52426,7 @@ const cssData = {
 		{
 			"name": "cx",
 			"syntax": "<length> | <percentage>",
-			"relevance": 52,
+			"relevance": 54,
 			"browsers": [
 				"E79",
 				"FF69",
@@ -50132,7 +52451,7 @@ const cssData = {
 		{
 			"name": "cy",
 			"syntax": "<length> | <percentage>",
-			"relevance": 52,
+			"relevance": 54,
 			"browsers": [
 				"E79",
 				"FF69",
@@ -50195,7 +52514,11 @@ const cssData = {
 						"baseline_high_date": "2022-07-15"
 					}
 				},
-				{ "name": "text-bottom" },
+				{
+					"name": "text-bottom",
+					"browsers": ["FF149", "FFA149"],
+					"baseline": { "status": "false" }
+				},
 				{
 					"name": "alphabetic",
 					"browsers": [
@@ -50304,7 +52627,11 @@ const cssData = {
 						"baseline_high_date": "2022-07-15"
 					}
 				},
-				{ "name": "text-top" }
+				{
+					"name": "text-top",
+					"browsers": ["FF149", "FFA149"],
+					"baseline": { "status": "false" }
+				}
 			],
 			"relevance": 50,
 			"browsers": [
@@ -50345,7 +52672,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/dynamic-range-limit"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the maximum luminance allowed for High Dynamic Range (HDR) content."
 		},
 		{
 			"name": "field-sizing",
@@ -50373,7 +52700,7 @@ const cssData = {
 				],
 				"baseline": { "status": "false" }
 			}],
-			"relevance": 50,
+			"relevance": 51,
 			"browsers": [
 				"E123",
 				"S26.2",
@@ -50388,6 +52715,12 @@ const cssData = {
 			}],
 			"baseline": { "status": "false" },
 			"description": "The field-sizing CSS property enables you to control the sizing behavior of elements that are given a default preferred size, such as form control elements. This property enables you to override the default sizing behavior, allowing form controls to adjust in size to fit their contents."
+		},
+		{
+			"name": "flex-line-count",
+			"syntax": "<integer [1,∞]>",
+			"relevance": 50,
+			"description": "The flex-line-count CSS property sets the minimum number of lines over which flex items are balanced when flex-wrap or flex-flow includes the balance keyword."
 		},
 		{
 			"name": "font-optical-sizing",
@@ -50427,7 +52760,7 @@ const cssData = {
 					"baseline_high_date": "2022-09-24"
 				}
 			}],
-			"relevance": 51,
+			"relevance": 55,
 			"browsers": [
 				"E17",
 				"FF62",
@@ -50762,7 +53095,7 @@ const cssData = {
 			"name": "font-variation-settings",
 			"atRule": "@font-face",
 			"syntax": "normal | [ <string> <number> ]#",
-			"relevance": 59,
+			"relevance": 63,
 			"browsers": [
 				"E17",
 				"FF62",
@@ -50790,8 +53123,12 @@ const cssData = {
 			"syntax": "normal | <percentage [0,∞]> | ultra-condensed | extra-condensed | condensed | semi-condensed | semi-expanded | expanded | extra-expanded | ultra-expanded",
 			"relevance": 50,
 			"browsers": ["S18.4"],
+			"references": [{
+				"name": "MDN Reference",
+				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-width"
+			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Controls the width variant of font selection, such as condensed or expanded."
 		},
 		{
 			"name": "forced-color-adjust",
@@ -50832,7 +53169,7 @@ const cssData = {
 					"baseline": { "status": "false" }
 				}
 			],
-			"relevance": 59,
+			"relevance": 61,
 			"browsers": [
 				"E79",
 				"FF113",
@@ -50850,9 +53187,22 @@ const cssData = {
 			"description": "Allows authors to opt certain elements out of forced colors mode. This then restores the control of those values to CSS"
 		},
 		{
+			"name": "frame-sizing",
+			"syntax": "auto | content-width | content-height | content-block-size | content-inline-size",
+			"values": [
+				{ "name": "auto" },
+				{ "name": "content-width" },
+				{ "name": "content-height" },
+				{ "name": "content-block-size" },
+				{ "name": "content-inline-size" }
+			],
+			"relevance": 50,
+			"description": "The frame-sizing CSS property allows an <iframe> element to match the horizontal or vertical layout size of its embedded document, provided that document opts in to sharing its size."
+		},
+		{
 			"name": "gap",
 			"syntax": "<'row-gap'> <'column-gap'>?",
-			"relevance": 80,
+			"relevance": 84,
 			"browsers": [
 				"E16",
 				"FF52",
@@ -50878,6 +53228,7 @@ const cssData = {
 			"name": "hanging-punctuation",
 			"syntax": "none | [ first || [ force-end | allow-end ] || last ]",
 			"relevance": 50,
+			"browsers": ["S26.5", "SM26.5"],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hanging-punctuation"
@@ -50904,8 +53255,9 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphenate-character"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-09-18"
+				"status": "high",
+				"baseline_low_date": "2023-09-18",
+				"baseline_high_date": "2026-03-18"
 			},
 			"description": "A hyphenate character used at the end of a line."
 		},
@@ -50962,7 +53314,7 @@ const cssData = {
 		{
 			"name": "inset",
 			"syntax": "<'top'>{1,4}",
-			"relevance": 69,
+			"relevance": 75,
 			"browsers": [
 				"E87",
 				"FF66",
@@ -50987,7 +53339,7 @@ const cssData = {
 		{
 			"name": "inset-block",
 			"syntax": "<'top'>{1,2}",
-			"relevance": 54,
+			"relevance": 57,
 			"browsers": [
 				"E87",
 				"FF63",
@@ -51012,7 +53364,7 @@ const cssData = {
 		{
 			"name": "inset-block-end",
 			"syntax": "<'top'>",
-			"relevance": 53,
+			"relevance": 56,
 			"browsers": [
 				"E87",
 				"FF63",
@@ -51037,7 +53389,7 @@ const cssData = {
 		{
 			"name": "inset-block-start",
 			"syntax": "<'top'>",
-			"relevance": 55,
+			"relevance": 60,
 			"browsers": [
 				"E87",
 				"FF63",
@@ -51062,7 +53414,7 @@ const cssData = {
 		{
 			"name": "inset-inline",
 			"syntax": "<'top'>{1,2}",
-			"relevance": 55,
+			"relevance": 59,
 			"browsers": [
 				"E87",
 				"FF63",
@@ -51087,7 +53439,7 @@ const cssData = {
 		{
 			"name": "inset-inline-end",
 			"syntax": "<'top'>",
-			"relevance": 57,
+			"relevance": 62,
 			"browsers": [
 				"E87",
 				"FF63",
@@ -51112,7 +53464,7 @@ const cssData = {
 		{
 			"name": "inset-inline-start",
 			"syntax": "<'top'>",
-			"relevance": 58,
+			"relevance": 63,
 			"browsers": [
 				"E87",
 				"FF63",
@@ -51157,7 +53509,7 @@ const cssData = {
 				],
 				"baseline": { "status": "false" }
 			}],
-			"relevance": 51,
+			"relevance": 55,
 			"browsers": [
 				"E129",
 				"C129",
@@ -51205,7 +53557,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interactivity"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies whether an element and its descendant nodes are set to be inert."
 		},
 		{
 			"name": "interest-delay",
@@ -51214,14 +53566,15 @@ const cssData = {
 			"browsers": [
 				"E142",
 				"C142",
-				"CA142"
+				"CA142",
+				"O126"
 			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interest-delay"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies a delay before an element becomes the target of user interest signals."
 		},
 		{
 			"name": "interest-delay-end",
@@ -51230,14 +53583,15 @@ const cssData = {
 			"browsers": [
 				"E142",
 				"C142",
-				"CA142"
+				"CA142",
+				"O126"
 			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interest-delay-end"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the end time of a delay period for user interest signals."
 		},
 		{
 			"name": "interest-delay-start",
@@ -51246,14 +53600,15 @@ const cssData = {
 			"browsers": [
 				"E142",
 				"C142",
-				"CA142"
+				"CA142",
+				"O126"
 			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/interest-delay-start"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the start time of a delay period for user interest signals."
 		},
 		{
 			"name": "justify-tracks",
@@ -51282,9 +53637,16 @@ const cssData = {
 			"description": "The line-height-step CSS property defines the step units for line box heights. When the step unit is positive, line box heights are rounded up to the closest multiple of the unit. Negative values are invalid."
 		},
 		{
+			"name": "link-parameters",
+			"status": "experimental",
+			"syntax": "none | <param()>#",
+			"relevance": 50,
+			"description": "The link-parameters CSS property passes values to external resources, such as SVG images, for use by the env() CSS function."
+		},
+		{
 			"name": "margin-block",
 			"syntax": "<'margin-top'>{1,2}",
-			"relevance": 57,
+			"relevance": 61,
 			"browsers": [
 				"E87",
 				"FF66",
@@ -51309,7 +53671,7 @@ const cssData = {
 		{
 			"name": "margin-inline",
 			"syntax": "<'margin-top'>{1,2}",
-			"relevance": 58,
+			"relevance": 63,
 			"browsers": [
 				"E87",
 				"FF66",
@@ -51356,7 +53718,7 @@ const cssData = {
 		{
 			"name": "mask",
 			"syntax": "<mask-layer>#",
-			"relevance": 60,
+			"relevance": 61,
 			"browsers": [
 				"E120",
 				"FF53",
@@ -51507,7 +53869,7 @@ const cssData = {
 		{
 			"name": "mask-composite",
 			"syntax": "<compositing-operator>#",
-			"relevance": 55,
+			"relevance": 57,
 			"browsers": [
 				"E120",
 				"FF53",
@@ -51543,6 +53905,8 @@ const cssData = {
 				"E109",
 				"FF117",
 				"FFA117",
+				"S26.4",
+				"SM26.4",
 				"C109",
 				"CA109",
 				"O95"
@@ -51551,7 +53915,10 @@ const cssData = {
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/math-depth"
 			}],
-			"baseline": { "status": "false" },
+			"baseline": {
+				"status": "low",
+				"baseline_low_date": "2026-03-24"
+			},
 			"description": "Describe a notion of \"depth\" for each element of a mathematical formula, with respect to the top-level container of that formula."
 		},
 		{
@@ -51627,8 +53994,9 @@ const cssData = {
 					"O95"
 				],
 				"baseline": {
-					"status": "low",
-					"baseline_low_date": "2023-08-29"
+					"status": "high",
+					"baseline_low_date": "2023-08-29",
+					"baseline_high_date": "2026-02-28"
 				}
 			}, {
 				"name": "compact",
@@ -51643,8 +54011,9 @@ const cssData = {
 					"O95"
 				],
 				"baseline": {
-					"status": "low",
-					"baseline_low_date": "2023-08-29"
+					"status": "high",
+					"baseline_low_date": "2023-08-29",
+					"baseline_high_date": "2026-02-28"
 				}
 			}],
 			"relevance": 50,
@@ -51663,8 +54032,9 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/math-style"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-08-29"
+				"status": "high",
+				"baseline_low_date": "2023-08-29",
+				"baseline_high_date": "2026-02-28"
 			},
 			"description": "The math-style property indicates whether MathML equations should render with normal or compact height."
 		},
@@ -51737,15 +54107,16 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/offset-anchor"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-08-21"
+				"status": "high",
+				"baseline_low_date": "2023-08-21",
+				"baseline_high_date": "2026-02-21"
 			},
 			"description": "Defines an anchor point of the box positioned along the path. The anchor point specifies the point of the box which is to be considered as the point that is moved along the path."
 		},
 		{
 			"name": "offset-distance",
 			"syntax": "<length-percentage>",
-			"relevance": 51,
+			"relevance": 53,
 			"browsers": [
 				"E79",
 				"FF72",
@@ -51867,7 +54238,7 @@ const cssData = {
 				],
 				"baseline": { "status": "false" }
 			}],
-			"relevance": 54,
+			"relevance": 57,
 			"browsers": [
 				"E79",
 				"FF66",
@@ -51974,7 +54345,7 @@ const cssData = {
 					}
 				}
 			],
-			"relevance": 50,
+			"relevance": 51,
 			"browsers": [
 				"E135",
 				"FF69",
@@ -52006,8 +54377,12 @@ const cssData = {
 		{
 			"name": "overflow-clip-margin",
 			"syntax": "<visual-box> || <length [0,∞]>",
-			"relevance": 50,
-			"browsers": ["O76"],
+			"relevance": 52,
+			"browsers": [
+				"FF102",
+				"FFA102",
+				"O76"
+			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overflow-clip-margin"
@@ -52166,26 +54541,20 @@ const cssData = {
 		{
 			"name": "overscroll-behavior",
 			"syntax": "[ contain | none | auto ]{1,2}",
-			"relevance": 58,
+			"relevance": 62,
 			"browsers": [
 				"E18",
-				"FF59",
-				"FFA59",
-				"S16",
-				"SM16",
-				"C63",
-				"CA63",
-				"O50"
+				"FF150",
+				"FFA150",
+				"C144",
+				"CA144",
+				"O128"
 			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior"
 			}],
-			"baseline": {
-				"status": "high",
-				"baseline_low_date": "2022-09-12",
-				"baseline_high_date": "2025-03-12"
-			},
+			"baseline": { "status": "false" },
 			"description": "The overscroll-behavior CSS property is shorthand for the overscroll-behavior-x and overscroll-behavior-y properties, which allow you to control the browser's scroll overflow behavior — what happens when the boundary of a scrolling area is reached."
 		},
 		{
@@ -52249,24 +54618,18 @@ const cssData = {
 			],
 			"relevance": 50,
 			"browsers": [
-				"E79",
-				"FF73",
-				"FFA79",
-				"S16",
-				"SM16",
-				"C77",
-				"CA77",
-				"O64"
+				"E144",
+				"FF150",
+				"FFA150",
+				"C144",
+				"CA144",
+				"O128"
 			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior-block"
 			}],
-			"baseline": {
-				"status": "high",
-				"baseline_low_date": "2022-09-12",
-				"baseline_high_date": "2025-03-12"
-			},
+			"baseline": { "status": "false" },
 			"description": "The overscroll-behavior-block CSS property sets the browser's behavior when the block direction boundary of a scrolling area is reached."
 		},
 		{
@@ -52330,24 +54693,18 @@ const cssData = {
 			],
 			"relevance": 50,
 			"browsers": [
-				"E79",
-				"FF73",
-				"FFA79",
-				"S16",
-				"SM16",
-				"C77",
-				"CA77",
-				"O64"
+				"E144",
+				"FF150",
+				"FFA150",
+				"C144",
+				"CA144",
+				"O128"
 			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior-inline"
 			}],
-			"baseline": {
-				"status": "high",
-				"baseline_low_date": "2022-09-12",
-				"baseline_high_date": "2025-03-12"
-			},
+			"baseline": { "status": "false" },
 			"description": "The overscroll-behavior-inline CSS property sets the browser's behavior when the inline direction boundary of a scrolling area is reached."
 		},
 		{
@@ -52409,26 +54766,20 @@ const cssData = {
 					}
 				}
 			],
-			"relevance": 54,
+			"relevance": 56,
 			"browsers": [
 				"E18",
-				"FF59",
-				"FFA59",
-				"S16",
-				"SM16",
-				"C63",
-				"CA63",
-				"O50"
+				"FF150",
+				"FFA150",
+				"C144",
+				"CA144",
+				"O128"
 			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior-x"
 			}],
-			"baseline": {
-				"status": "high",
-				"baseline_low_date": "2022-09-12",
-				"baseline_high_date": "2025-03-12"
-			},
+			"baseline": { "status": "false" },
 			"description": "The overscroll-behavior-x CSS property is allows you to control the browser's scroll overflow behavior — what happens when the boundary of a scrolling area is reached — in the x axis direction."
 		},
 		{
@@ -52490,32 +54841,26 @@ const cssData = {
 					}
 				}
 			],
-			"relevance": 55,
+			"relevance": 57,
 			"browsers": [
 				"E18",
-				"FF59",
-				"FFA59",
-				"S16",
-				"SM16",
-				"C63",
-				"CA63",
-				"O50"
+				"FF150",
+				"FFA150",
+				"C144",
+				"CA144",
+				"O128"
 			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior-y"
 			}],
-			"baseline": {
-				"status": "high",
-				"baseline_low_date": "2022-09-12",
-				"baseline_high_date": "2025-03-12"
-			},
+			"baseline": { "status": "false" },
 			"description": "The overscroll-behavior-y CSS property is allows you to control the browser's scroll overflow behavior — what happens when the boundary of a scrolling area is reached — in the y axis direction."
 		},
 		{
 			"name": "padding-block",
 			"syntax": "<'padding-top'>{1,2}",
-			"relevance": 59,
+			"relevance": 63,
 			"browsers": [
 				"E87",
 				"FF66",
@@ -52540,7 +54885,7 @@ const cssData = {
 		{
 			"name": "padding-inline",
 			"syntax": "<'padding-top'>{1,2}",
-			"relevance": 61,
+			"relevance": 65,
 			"browsers": [
 				"E87",
 				"FF66",
@@ -52588,9 +54933,15 @@ const cssData = {
 			"description": "The page CSS property is used to specify the named page, a specific type of page defined by the @page at-rule."
 		},
 		{
+			"name": "path-length",
+			"syntax": "none | <length> [0,∞]",
+			"relevance": 50,
+			"description": "The path-length CSS property specifies an author-defined total path length for SVG shapes. Path calculations, including text placement and stroke operations, are scaled relative to this length."
+		},
+		{
 			"name": "place-content",
 			"syntax": "<'align-content'> <'justify-content'>?",
-			"relevance": 57,
+			"relevance": 59,
 			"browsers": [
 				"E79",
 				"FF45",
@@ -52615,7 +54966,7 @@ const cssData = {
 		{
 			"name": "place-items",
 			"syntax": "<'align-items'> <'justify-items'>?",
-			"relevance": 58,
+			"relevance": 59,
 			"browsers": [
 				"E79",
 				"FF45",
@@ -52640,7 +54991,7 @@ const cssData = {
 		{
 			"name": "place-self",
 			"syntax": "<'align-self'> <'justify-self'>?",
-			"relevance": 51,
+			"relevance": 52,
 			"browsers": [
 				"E79",
 				"FF45",
@@ -52664,26 +55015,18 @@ const cssData = {
 		},
 		{
 			"name": "position-anchor",
-			"syntax": "auto | none | <anchor-name>",
-			"relevance": 50,
+			"syntax": "normal | auto | none | <anchor-name> | match-parent",
+			"relevance": 52,
 			"browsers": [
-				"E125",
-				"FF147",
-				"FFA147",
-				"S26",
-				"SM26",
-				"C125",
-				"CA125",
-				"O111"
+				"FF151",
+				"FFA151",
+				"O128"
 			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-anchor"
 			}],
-			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2026-01-13"
-			},
+			"baseline": { "status": "false" },
 			"description": "The position-anchor property defines the default anchor specifier for all anchor functions on the element, allowing multiple elements to use the same set of anchor functions (and position options lists!) while changing which anchor element each is referring to."
 		},
 		{
@@ -52764,6 +55107,8 @@ const cssData = {
 			"relevance": 50,
 			"browsers": [
 				"E125",
+				"FF148",
+				"FFA148",
 				"S26",
 				"SM26",
 				"C125",
@@ -52774,7 +55119,10 @@ const cssData = {
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-try-order"
 			}],
-			"baseline": { "status": "false" },
+			"baseline": {
+				"status": "low",
+				"baseline_low_date": "2026-02-24"
+			},
 			"description": "This property specifies the order in which the position options list will be tried."
 		},
 		{
@@ -52861,7 +55209,7 @@ const cssData = {
 		{
 			"name": "r",
 			"syntax": "<length> | <percentage>",
-			"relevance": 52,
+			"relevance": 55,
 			"browsers": [
 				"E79",
 				"FF69",
@@ -52970,7 +55318,7 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/reading-flow"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Enables modifying the reading order of child elements of a block, flex, or grid layout."
 		},
 		{
 			"name": "reading-order",
@@ -52987,12 +55335,12 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/reading-order"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Enables changing the order in which a child of a reading flow container is read relative to its element siblings."
 		},
 		{
 			"name": "rotate",
 			"syntax": "none | <angle> | [ x | y | z | <number>{3} ] && <angle>",
-			"relevance": 54,
+			"relevance": 59,
 			"browsers": [
 				"E104",
 				"FF72",
@@ -53017,7 +55365,7 @@ const cssData = {
 		{
 			"name": "row-gap",
 			"syntax": "normal | <length-percentage>",
-			"relevance": 63,
+			"relevance": 67,
 			"browsers": [
 				"E16",
 				"FF52",
@@ -53053,7 +55401,7 @@ const cssData = {
 		},
 		{
 			"name": "rx",
-			"syntax": "<length> | <percentage>",
+			"syntax": "<length-percentage> | auto",
 			"relevance": 50,
 			"browsers": [
 				"E79",
@@ -53077,7 +55425,7 @@ const cssData = {
 		},
 		{
 			"name": "ry",
-			"syntax": "<length> | <percentage>",
+			"syntax": "<length-percentage> | auto",
 			"relevance": 50,
 			"browsers": [
 				"E79",
@@ -53102,7 +55450,7 @@ const cssData = {
 		{
 			"name": "scale",
 			"syntax": "none | [ <number> | <percentage> ]{1,3}",
-			"relevance": 57,
+			"relevance": 59,
 			"browsers": [
 				"E104",
 				"FF72",
@@ -53123,6 +55471,13 @@ const cssData = {
 				"baseline_high_date": "2025-02-05"
 			},
 			"description": "The scale CSS property allows you to specify scale transforms individually and independently of the transform property. This maps better to typical user interface usage, and saves having to remember the exact order of transform functions to specify in the transform value."
+		},
+		{
+			"name": "scroll-axis-lock",
+			"syntax": "auto | none",
+			"values": [{ "name": "auto" }, { "name": "none" }],
+			"relevance": 50,
+			"description": ""
 		},
 		{
 			"name": "scroll-initial-target",
@@ -53154,8 +55509,12 @@ const cssData = {
 				"CA133",
 				"O118"
 			],
+			"references": [{
+				"name": "MDN Reference",
+				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-initial-target"
+			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the initial scroll target when navigation begins on a page."
 		},
 		{
 			"name": "scroll-margin",
@@ -53260,7 +55619,7 @@ const cssData = {
 		{
 			"name": "scroll-margin-bottom",
 			"syntax": "<length>",
-			"relevance": 50,
+			"relevance": 52,
 			"browsers": [
 				"E79",
 				"FF68",
@@ -53410,7 +55769,7 @@ const cssData = {
 		{
 			"name": "scroll-margin-top",
 			"syntax": "<length>",
-			"relevance": 52,
+			"relevance": 53,
 			"browsers": [
 				"E79",
 				"FF68",
@@ -53479,12 +55838,12 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-marker-group"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Controls whether a scroll container element has a ::scroll-marker-group pseudo-element generated."
 		},
 		{
 			"name": "scroll-padding",
 			"syntax": "[ auto | <length-percentage> ]{1,4}",
-			"relevance": 53,
+			"relevance": 54,
 			"browsers": [
 				"E79",
 				"FF68",
@@ -53534,7 +55893,7 @@ const cssData = {
 		{
 			"name": "scroll-padding-block-end",
 			"syntax": "auto | <length-percentage>",
-			"relevance": 50,
+			"relevance": 51,
 			"browsers": [
 				"E79",
 				"FF68",
@@ -53584,7 +55943,7 @@ const cssData = {
 		{
 			"name": "scroll-padding-bottom",
 			"syntax": "auto | <length-percentage>",
-			"relevance": 50,
+			"relevance": 51,
 			"browsers": [
 				"E79",
 				"FF68",
@@ -53609,7 +55968,7 @@ const cssData = {
 		{
 			"name": "scroll-padding-inline",
 			"syntax": "[ auto | <length-percentage> ]{1,2}",
-			"relevance": 50,
+			"relevance": 53,
 			"browsers": [
 				"E79",
 				"FF68",
@@ -53734,7 +56093,7 @@ const cssData = {
 		{
 			"name": "scroll-padding-top",
 			"syntax": "auto | <length-percentage>",
-			"relevance": 51,
+			"relevance": 53,
 			"browsers": [
 				"E79",
 				"FF68",
@@ -53759,7 +56118,7 @@ const cssData = {
 		{
 			"name": "scroll-snap-align",
 			"syntax": "[ none | start | end | center ]{1,2}",
-			"relevance": 56,
+			"relevance": 59,
 			"browsers": [
 				"E79",
 				"FF68",
@@ -53899,12 +56258,12 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-target-group"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies whether an element is a scroll marker group container."
 		},
 		{
 			"name": "scroll-timeline",
 			"syntax": "[ <'scroll-timeline-name'> <'scroll-timeline-axis'>? ]#",
-			"relevance": 50,
+			"relevance": 51,
 			"browsers": [
 				"E115",
 				"S26",
@@ -53961,7 +56320,7 @@ const cssData = {
 		{
 			"name": "scrollbar-color",
 			"syntax": "auto | <color>{2}",
-			"relevance": 57,
+			"relevance": 62,
 			"browsers": [
 				"E121",
 				"FF64",
@@ -53985,7 +56344,7 @@ const cssData = {
 		{
 			"name": "scrollbar-gutter",
 			"syntax": "auto | stable && both-edges?",
-			"relevance": 56,
+			"relevance": 60,
 			"browsers": [
 				"E94",
 				"FF97",
@@ -54062,7 +56421,7 @@ const cssData = {
 					}
 				}
 			],
-			"relevance": 70,
+			"relevance": 71,
 			"browsers": [
 				"E121",
 				"FF64",
@@ -54103,7 +56462,7 @@ const cssData = {
 			"relevance": 50,
 			"browsers": ["S11.1", "SM11.3"],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the color of the stroke (outline) for SVG elements or text."
 		},
 		{
 			"name": "text-autospace",
@@ -54127,7 +56486,7 @@ const cssData = {
 				"status": "low",
 				"baseline_low_date": "2025-11-11"
 			},
-			"description": ""
+			"description": "Specifies the space applied between Chinese/Japanese/Korean (CJK) and non-CJK characters."
 		},
 		{
 			"name": "text-box",
@@ -54264,7 +56623,7 @@ const cssData = {
 		},
 		{
 			"name": "text-decoration-inset",
-			"syntax": "<length>{1,2} | auto",
+			"syntax": "<length-percentage>{1,2} | auto",
 			"relevance": 50,
 			"browsers": ["FF146", "FFA146"],
 			"references": [{
@@ -54272,13 +56631,13 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-inset"
 			}],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Controls the inset distance of text decorations from the text baseline."
 		},
 		{
 			"name": "text-decoration-skip",
-			"status": "experimental",
+			"status": "obsolete",
 			"syntax": "none | [ objects || [ spaces | [ leading-spaces || trailing-spaces ] ] || edges || box-decoration ]",
-			"relevance": 50,
+			"relevance": 0,
 			"browsers": [
 				"S12.1",
 				"SM12.2",
@@ -54316,12 +56675,19 @@ const cssData = {
 				{
 					"name": "all",
 					"browsers": [
+						"E148",
 						"FF75",
 						"FFA79",
 						"S15.4",
-						"SM15.4"
+						"SM15.4",
+						"C148",
+						"CA148",
+						"O132"
 					],
-					"baseline": { "status": "false" }
+					"baseline": {
+						"status": "low",
+						"baseline_low_date": "2026-05-07"
+					}
 				},
 				{
 					"name": "none",
@@ -54342,7 +56708,7 @@ const cssData = {
 					}
 				}
 			],
-			"relevance": 53,
+			"relevance": 57,
 			"browsers": [
 				"E79",
 				"FF70",
@@ -54367,7 +56733,7 @@ const cssData = {
 		{
 			"name": "text-decoration-thickness",
 			"syntax": "auto | from-font | <length> | <percentage>",
-			"relevance": 56,
+			"relevance": 57,
 			"browsers": [
 				"E89",
 				"FF70",
@@ -54490,10 +56856,16 @@ const cssData = {
 			"description": "The text-emphasis-style CSS property defines the type of emphasis used. It can also be set, and reset, using the text-emphasis shorthand."
 		},
 		{
+			"name": "text-fit",
+			"syntax": "[ none | grow | shrink ] [consistent | per-line | per-line-all]? <percentage>?",
+			"relevance": 50,
+			"description": "The text-fit CSS property scales text and other inline content to fit the inline size of its containing box, optionally constrained by minimum or maximum scaling factors."
+		},
+		{
 			"name": "text-size-adjust",
 			"status": "experimental",
 			"syntax": "none | auto | <percentage>",
-			"relevance": 61,
+			"relevance": 60,
 			"browsers": [
 				"E79",
 				"C54",
@@ -54570,7 +56942,7 @@ const cssData = {
 		{
 			"name": "text-underline-offset",
 			"syntax": "auto | <length> | <percentage>",
-			"relevance": 58,
+			"relevance": 61,
 			"browsers": [
 				"E87",
 				"FF70",
@@ -54595,7 +56967,7 @@ const cssData = {
 		{
 			"name": "text-wrap",
 			"syntax": "<'text-wrap-mode'> || <'text-wrap-style'>",
-			"relevance": 60,
+			"relevance": 63,
 			"browsers": [
 				"E114",
 				"FF121",
@@ -54765,7 +57137,7 @@ const cssData = {
 		{
 			"name": "timeline-scope",
 			"syntax": "none | <dashed-ident>#",
-			"relevance": 51,
+			"relevance": 53,
 			"browsers": [
 				"E116",
 				"S26",
@@ -54783,60 +57155,120 @@ const cssData = {
 		},
 		{
 			"name": "timeline-trigger",
-			"syntax": "none | [ <'timeline-trigger-name'> <'timeline-trigger-source'> <'timeline-trigger-range'> [ '/' <'timeline-trigger-exit-range'> ]? ]#",
+			"syntax": "none | [ <'timeline-trigger-name'> <'timeline-trigger-source'> <'timeline-trigger-activation-range'> [ '/' <'timeline-trigger-active-range'> ]? ]#",
 			"relevance": 50,
+			"browsers": [
+				"E146",
+				"C146",
+				"CA146",
+				"O130"
+			],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the condition that triggers the start of a scroll-driven animation."
+		},
+		{
+			"name": "timeline-trigger-activation-range",
+			"syntax": "[ <'timeline-trigger-activation-range-start'> <'timeline-trigger-activation-range-end'>? ]#",
+			"relevance": 50,
+			"browsers": [
+				"E146",
+				"C146",
+				"CA146",
+				"O130"
+			],
+			"baseline": { "status": "false" },
+			"description": "The timeline-trigger-activation-range CSS property is a shorthand for setting the start and end of a scroll-triggered animation trigger's activation range."
+		},
+		{
+			"name": "timeline-trigger-activation-range-end",
+			"syntax": "[ normal | <length-percentage> | <timeline-range-name> <length-percentage>? ]#",
+			"relevance": 50,
+			"browsers": [
+				"E146",
+				"C146",
+				"CA146",
+				"O130"
+			],
+			"baseline": { "status": "false" },
+			"description": "The timeline-trigger-activation-range-end CSS property sets the end of a scroll-triggered animation trigger's activation range."
+		},
+		{
+			"name": "timeline-trigger-activation-range-start",
+			"syntax": "[ normal | <length-percentage> | <timeline-range-name> <length-percentage>? ]#",
+			"relevance": 50,
+			"browsers": [
+				"E146",
+				"C146",
+				"CA146",
+				"O130"
+			],
+			"baseline": { "status": "false" },
+			"description": "The timeline-trigger-activation-range-start CSS property sets the start of a scroll-triggered animation trigger's activation range."
+		},
+		{
+			"name": "timeline-trigger-active-range",
+			"syntax": "[ <'timeline-trigger-active-range-start'> <'timeline-trigger-active-range-end'>? ]#",
+			"relevance": 50,
+			"browsers": [
+				"E146",
+				"C146",
+				"CA146",
+				"O130"
+			],
+			"baseline": { "status": "false" },
+			"description": "The timeline-trigger-active-range CSS property is a shorthand for setting the start and end of a scroll-triggered animation trigger's active range."
+		},
+		{
+			"name": "timeline-trigger-active-range-end",
+			"syntax": "[ auto | normal | <length-percentage> | <timeline-range-name> <length-percentage>? ]#",
+			"relevance": 50,
+			"browsers": [
+				"E146",
+				"C146",
+				"CA146",
+				"O130"
+			],
+			"baseline": { "status": "false" },
+			"description": "The timeline-trigger-active-range-end CSS property sets the end of a scroll-triggered animation trigger's active range."
+		},
+		{
+			"name": "timeline-trigger-active-range-start",
+			"syntax": "[ auto | normal | <length-percentage> | <timeline-range-name> <length-percentage>? ]#",
+			"relevance": 50,
+			"browsers": [
+				"E146",
+				"C146",
+				"CA146",
+				"O130"
+			],
+			"baseline": { "status": "false" },
+			"description": "The timeline-trigger-active-range-start CSS property sets the start of a scroll-triggered animation trigger's active range."
 		},
 		{
 			"name": "timeline-trigger-name",
 			"syntax": "none | <dashed-ident>#",
 			"relevance": 50,
+			"browsers": [
+				"E146",
+				"C146",
+				"CA146",
+				"O130"
+			],
 			"baseline": { "status": "false" },
-			"description": ""
-		},
-		{
-			"name": "timeline-trigger-exit-range",
-			"syntax": "[ <'timeline-trigger-exit-range-start'> <'timeline-trigger-exit-range-end'>? ]#",
-			"relevance": 50,
-			"description": ""
-		},
-		{
-			"name": "timeline-trigger-exit-range-end",
-			"syntax": "[ auto | normal | <length-percentage> | <timeline-range-name> <length-percentage>? ]#",
-			"relevance": 50,
-			"description": ""
-		},
-		{
-			"name": "timeline-trigger-exit-range-start",
-			"syntax": "[ auto | normal | <length-percentage> | <timeline-range-name> <length-percentage>? ]#",
-			"relevance": 50,
-			"description": ""
-		},
-		{
-			"name": "timeline-trigger-range",
-			"syntax": "[ <'timeline-trigger-range-start'> <'timeline-trigger-range-end'>? ]#",
-			"relevance": 50,
-			"description": ""
-		},
-		{
-			"name": "timeline-trigger-range-end",
-			"syntax": "[ normal | <length-percentage> | <timeline-range-name> <length-percentage>? ]#",
-			"relevance": 50,
-			"description": ""
-		},
-		{
-			"name": "timeline-trigger-range-start",
-			"syntax": "[ normal | <length-percentage> | <timeline-range-name> <length-percentage>? ]#",
-			"relevance": 50,
-			"description": ""
+			"description": "Names a scroll-driven animation trigger for reference and reuse."
 		},
 		{
 			"name": "timeline-trigger-source",
 			"syntax": "<single-animation-timeline>#",
 			"relevance": 50,
+			"browsers": [
+				"E146",
+				"C146",
+				"CA146",
+				"O130"
+			],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Specifies the source element whose scroll position drives a scroll-driven animation."
 		},
 		{
 			"name": "transform-box",
@@ -54872,8 +57304,9 @@ const cssData = {
 						"O104"
 					],
 					"baseline": {
-						"status": "low",
-						"baseline_low_date": "2023-10-13"
+						"status": "high",
+						"baseline_low_date": "2023-10-13",
+						"baseline_high_date": "2026-04-13"
 					}
 				},
 				{
@@ -54930,7 +57363,7 @@ const cssData = {
 					}
 				}
 			],
-			"relevance": 51,
+			"relevance": 52,
 			"browsers": [
 				"E79",
 				"FF55",
@@ -54955,7 +57388,7 @@ const cssData = {
 		{
 			"name": "transition-behavior",
 			"syntax": "<transition-behavior-value>#",
-			"relevance": 50,
+			"relevance": 51,
 			"browsers": [
 				"E117",
 				"FF129",
@@ -54979,7 +57412,7 @@ const cssData = {
 		{
 			"name": "translate",
 			"syntax": "none | <length-percentage> [ <length-percentage> <length>? ]?",
-			"relevance": 54,
+			"relevance": 59,
 			"browsers": [
 				"E104",
 				"FF72",
@@ -55005,8 +57438,14 @@ const cssData = {
 			"name": "trigger-scope",
 			"syntax": "none | all | <dashed-ident>#",
 			"relevance": 50,
+			"browsers": [
+				"E146",
+				"C146",
+				"CA146",
+				"O130"
+			],
 			"baseline": { "status": "false" },
-			"description": ""
+			"description": "Defines the scope within which a trigger event is applicable."
 		},
 		{
 			"name": "vector-effect",
@@ -55077,7 +57516,7 @@ const cssData = {
 		{
 			"name": "view-timeline",
 			"syntax": "[ <'view-timeline-name'> [ <'view-timeline-axis'> || <'view-timeline-inset'> ]? ]#",
-			"relevance": 51,
+			"relevance": 53,
 			"browsers": [
 				"E115",
 				"S26",
@@ -55177,7 +57616,7 @@ const cssData = {
 		{
 			"name": "view-transition-name",
 			"syntax": "none | <custom-ident> | match-element",
-			"relevance": 56,
+			"relevance": 57,
 			"browsers": [
 				"E111",
 				"FF144",
@@ -55199,9 +57638,41 @@ const cssData = {
 			"description": "The view-transition-name CSS property provides the selected element with a distinct identifying name (a custom-ident) and causes it to participate in a separate view transition from the root view transition — or no view transition if the none value is specified."
 		},
 		{
+			"name": "view-transition-scope",
+			"syntax": "none | all",
+			"values": [{
+				"name": "none",
+				"browsers": [
+					"E147",
+					"C147",
+					"CA147",
+					"O131"
+				],
+				"baseline": { "status": "false" }
+			}, {
+				"name": "all",
+				"browsers": [
+					"E147",
+					"C147",
+					"CA147",
+					"O131"
+				],
+				"baseline": { "status": "false" }
+			}],
+			"relevance": 50,
+			"browsers": [
+				"E147",
+				"C147",
+				"CA147",
+				"O131"
+			],
+			"baseline": { "status": "false" },
+			"description": "The view-transition-scope CSS property limits discovery of elements with view-transition-name values to a specific element subtree when creating view transition snapshots."
+		},
+		{
 			"name": "white-space",
 			"syntax": "normal | pre | pre-wrap | pre-line | <'white-space-collapse'> || <'text-wrap-mode'>",
-			"relevance": 90,
+			"relevance": 91,
 			"browsers": [
 				"E12",
 				"FF1",
@@ -55324,6 +57795,13 @@ const cssData = {
 			"description": "The white-space-collapse CSS property controls how white space inside an element is collapsed."
 		},
 		{
+			"name": "window-drag",
+			"syntax": "none | move",
+			"values": [{ "name": "none" }, { "name": "move" }],
+			"relevance": 50,
+			"description": ""
+		},
+		{
 			"name": "x",
 			"syntax": "<length> | <percentage>",
 			"relevance": 50,
@@ -55398,7 +57876,7 @@ const cssData = {
 				{ "name": "fallback" },
 				{ "name": "optional" }
 			],
-			"relevance": 77,
+			"relevance": 75,
 			"description": "The font-display descriptor determines how a font face is displayed based on whether and when it is downloaded and ready to use."
 		},
 		{
@@ -55444,6 +57922,18 @@ const cssData = {
 			"description": "The marks CSS at-rule descriptor, used with the @page at-rule, adds crop and/or cross marks to the presentation of the document. Crop marks indicate where the page should be cut. Cross marks are used to align sheets."
 		},
 		{
+			"name": "page-margin-safety",
+			"atRule": "@page",
+			"syntax": "none | clamp | add",
+			"values": [
+				{ "name": "none" },
+				{ "name": "clamp" },
+				{ "name": "add" }
+			],
+			"relevance": 50,
+			"description": ""
+		},
+		{
 			"name": "page-orientation",
 			"atRule": "@page",
 			"syntax": "upright | rotate-left | rotate-right",
@@ -55460,21 +57950,21 @@ const cssData = {
 			"atRule": "@property",
 			"syntax": "true | false",
 			"values": [{ "name": "true" }, { "name": "false" }],
-			"relevance": 53,
+			"relevance": 60,
 			"description": "Specifies the inherit flag of the custom property registration represented by the @property rule, controlling whether or not the property inherits by default."
 		},
 		{
 			"name": "initial-value",
 			"atRule": "@property",
 			"syntax": "<declaration-value>?",
-			"relevance": 53,
+			"relevance": 59,
 			"description": "Specifies the initial value of the custom property registration represented by the @property rule, controlling the property’s initial value."
 		},
 		{
 			"name": "syntax",
 			"atRule": "@property",
 			"syntax": "<string>",
-			"relevance": 53,
+			"relevance": 60,
 			"description": "Specifies the syntax of the custom property registration represented by the @property rule, controlling how the property’s value is parsed at computed value time."
 		},
 		{
@@ -55482,15 +57972,15 @@ const cssData = {
 			"atRule": "@view-transition",
 			"syntax": "auto | none",
 			"values": [{ "name": "auto" }, { "name": "none" }],
-			"relevance": 55,
-			"description": ""
+			"relevance": 56,
+			"description": "Specifies navigation behavior for elements or page transitions."
 		},
 		{
 			"name": "types",
 			"atRule": "@view-transition",
 			"syntax": "none | <custom-ident>+",
 			"relevance": 50,
-			"description": ""
+			"description": "Defines the type of content or behavioral characteristics for form controls."
 		}
 	],
 	"atDirectives": [
@@ -55535,8 +58025,9 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@counter-style"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-09-18"
+				"status": "high",
+				"baseline_low_date": "2023-09-18",
+				"baseline_high_date": "2026-03-18"
 			},
 			"description": "Defines a custom counter style."
 		},
@@ -56310,8 +58801,9 @@ const cssData = {
 						"O99"
 					],
 					"baseline": {
-						"status": "low",
-						"baseline_low_date": "2023-09-18"
+						"status": "high",
+						"baseline_low_date": "2023-09-18",
+						"baseline_high_date": "2026-03-18"
 					}
 				},
 				{
@@ -56338,8 +58830,9 @@ const cssData = {
 						"O99"
 					],
 					"baseline": {
-						"status": "low",
-						"baseline_low_date": "2023-09-18"
+						"status": "high",
+						"baseline_low_date": "2023-09-18",
+						"baseline_high_date": "2026-03-18"
 					}
 				},
 				{
@@ -56635,8 +59128,9 @@ const cssData = {
 						"O99"
 					],
 					"baseline": {
-						"status": "low",
-						"baseline_low_date": "2023-09-18"
+						"status": "high",
+						"baseline_low_date": "2023-09-18",
+						"baseline_high_date": "2026-03-18"
 					}
 				},
 				{
@@ -58277,7 +60771,12 @@ const cssData = {
 		{
 			"name": ":buffering",
 			"description": "The :buffering CSS pseudo-class selector represents an element that is playable, such as audio or video, when the playable element is buffering a media resource.",
-			"browsers": ["S15.4", "SM15.4"],
+			"browsers": [
+				"FF150",
+				"FFA150",
+				"S15.4",
+				"SM15.4"
+			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:buffering"
@@ -58466,7 +60965,12 @@ const cssData = {
 		{
 			"name": ":muted",
 			"description": "The :muted CSS pseudo-class selector represents an element that is capable of making sound, such as audio or video, but is muted (forced silent).",
-			"browsers": ["S15.4", "SM15.4"],
+			"browsers": [
+				"FF150",
+				"FFA150",
+				"S15.4",
+				"SM15.4"
+			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:muted"
@@ -58480,6 +60984,8 @@ const cssData = {
 				"E133",
 				"FF136",
 				"FFA136",
+				"S26.5",
+				"SM26.5",
 				"C133",
 				"CA133",
 				"O118"
@@ -58488,12 +60994,20 @@ const cssData = {
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:open"
 			}],
-			"baseline": { "status": "false" }
+			"baseline": {
+				"status": "low",
+				"baseline_low_date": "2026-05-11"
+			}
 		},
 		{
 			"name": ":paused",
 			"description": "The :paused CSS pseudo-class selector is a resource state pseudo-class that will match an audio, video, or similar resource that is capable of being “played” or “paused”, when that element is “paused”.",
-			"browsers": ["S15.4", "SM15.4"],
+			"browsers": [
+				"FF150",
+				"FFA150",
+				"S15.4",
+				"SM15.4"
+			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:paused"
@@ -58544,7 +61058,12 @@ const cssData = {
 		{
 			"name": ":playing",
 			"description": "The :playing CSS pseudo-class selector is a resource state pseudo-class that will match an audio, video, or similar resource that is capable of being “played” or “paused”, when that element is “playing”. ",
-			"browsers": ["S15.4", "SM15.4"],
+			"browsers": [
+				"FF150",
+				"FFA150",
+				"S15.4",
+				"SM15.4"
+			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:playing"
@@ -58576,7 +61095,12 @@ const cssData = {
 		{
 			"name": ":seeking",
 			"description": "The :seeking CSS pseudo-class selector represents an element that is playable, such as audio or video, when the playable element is seeking a playback position in the media resource.",
-			"browsers": ["S15.4", "SM15.4"],
+			"browsers": [
+				"FF150",
+				"FFA150",
+				"S15.4",
+				"SM15.4"
+			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:seeking"
@@ -58586,7 +61110,12 @@ const cssData = {
 		{
 			"name": ":stalled",
 			"description": "The :stalled CSS pseudo-class selector represents an element that is playable, such as audio or video, when playback is stalled.",
-			"browsers": ["S15.4", "SM15.4"],
+			"browsers": [
+				"FF150",
+				"FFA150",
+				"S15.4",
+				"SM15.4"
+			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:stalled"
@@ -58654,8 +61183,9 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:user-invalid"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-11-02"
+				"status": "high",
+				"baseline_low_date": "2023-11-02",
+				"baseline_high_date": "2026-05-02"
 			}
 		},
 		{
@@ -58676,14 +61206,20 @@ const cssData = {
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:user-valid"
 			}],
 			"baseline": {
-				"status": "low",
-				"baseline_low_date": "2023-11-02"
+				"status": "high",
+				"baseline_low_date": "2023-11-02",
+				"baseline_high_date": "2026-05-02"
 			}
 		},
 		{
 			"name": ":volume-locked",
 			"description": "The :volume-locked CSS pseudo-class selector represents an element that is capable of making sound, such as audio or video, but the audio volume of the media element is currently \"locked\" by the user.",
-			"browsers": ["S15.4", "SM15.4"],
+			"browsers": [
+				"FF150",
+				"FFA150",
+				"S15.4",
+				"SM15.4"
+			],
 			"references": [{
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:volume-locked"
@@ -58723,6 +61259,10 @@ const cssData = {
 				"CA83",
 				"O69"
 			],
+			"references": [{
+				"name": "MDN Reference",
+				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:xr-overlay"
+			}],
 			"baseline": { "status": "false" }
 		}
 	],
@@ -59571,6 +62111,8 @@ const cssData = {
 			"description": "The ::highlight() CSS pseudo-element applies styles to a custom highlight.",
 			"browsers": [
 				"E105",
+				"FF149",
+				"FFA149",
 				"S17.2",
 				"SM17.2",
 				"C105",
@@ -59581,7 +62123,10 @@ const cssData = {
 				"name": "MDN Reference",
 				"url": "https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::highlight"
 			}],
-			"baseline": { "status": "false" }
+			"baseline": {
+				"status": "low",
+				"baseline_low_date": "2026-03-24"
+			}
 		},
 		{
 			"name": "::marker",
@@ -59628,6 +62173,7 @@ const cssData = {
 			"description": "The ::picker-icon CSS pseudo-element targets the picker icon inside form controls that have an icon associated with them. In the case of a customizable select element, it selects the arrow icon shown on the <select> element that points down when it is closed.",
 			"browsers": [
 				"E133",
+				"Spreview",
 				"C133",
 				"CA133",
 				"O118"
@@ -59643,6 +62189,7 @@ const cssData = {
 			"description": "The ::picker() CSS pseudo-element targets the picker part of an element, for example the drop-down picker of a customizable select element.",
 			"browsers": [
 				"E135",
+				"Spreview",
 				"C135",
 				"CA135",
 				"O120"
@@ -60018,8 +62565,8 @@ function getSelectionRanges$1(document, positions, stylesheet) {
 	function getSelectionRange(position) {
 		const applicableRanges = getApplicableRanges(position);
 		let current = void 0;
-		for (let index = applicableRanges.length - 1; index >= 0; index--) current = SelectionRange$3.create(Range$7.create(document.positionAt(applicableRanges[index][0]), document.positionAt(applicableRanges[index][1])), current);
-		if (!current) current = SelectionRange$3.create(Range$7.create(position, position));
+		for (let index = applicableRanges.length - 1; index >= 0; index--) current = SelectionRange$4.create(Range$8.create(document.positionAt(applicableRanges[index][0]), document.positionAt(applicableRanges[index][1])), current);
+		if (!current) current = SelectionRange$4.create(Range$8.create(position, position));
 		return current;
 	}
 	return positions.map(getSelectionRange);
@@ -60081,8 +62628,2066 @@ function getCSSLanguageService(options = defaultLanguageServiceOptions$1) {
 	const cssDataManager = new CSSDataManager(options);
 	return createFacade(new Parser(), new CSSCompletion(null, options, cssDataManager), new CSSHover(options && options.clientCapabilities, cssDataManager), new CSSNavigation(options && options.fileSystemProvider, true), new CSSCodeActions(cssDataManager), new CSSValidation(cssDataManager), cssDataManager);
 }
+// servers/html/node_modules/vscode-html-languageservice/node_modules/vscode-languageserver-types/lib/esm/main.js
+var DocumentUri;
+(function(DocumentUri) {
+	function is(value) {
+		return typeof value === "string";
+	}
+	DocumentUri.is = is;
+})(DocumentUri || (DocumentUri = {}));
+var URI;
+(function(URI) {
+	function is(value) {
+		return typeof value === "string";
+	}
+	URI.is = is;
+})(URI || (URI = {}));
+var integer;
+(function(integer) {
+	integer.MIN_VALUE = -2147483648;
+	integer.MAX_VALUE = 2147483647;
+	function is(value) {
+		return typeof value === "number" && integer.MIN_VALUE <= value && value <= integer.MAX_VALUE;
+	}
+	integer.is = is;
+})(integer || (integer = {}));
+var uinteger;
+(function(uinteger) {
+	uinteger.MIN_VALUE = 0;
+	uinteger.MAX_VALUE = 2147483647;
+	function is(value) {
+		return typeof value === "number" && uinteger.MIN_VALUE <= value && value <= uinteger.MAX_VALUE;
+	}
+	uinteger.is = is;
+})(uinteger || (uinteger = {}));
+/**
+* The Position namespace provides helper functions to work with
+* {@link Position} literals.
+*/
+var Position$7;
+(function(Position) {
+	/**
+	* Creates a new Position literal from the given line and character.
+	* @param line The position's line.
+	* @param character The position's character.
+	*/
+	function create(line, character) {
+		if (line === Number.MAX_VALUE) line = uinteger.MAX_VALUE;
+		if (character === Number.MAX_VALUE) character = uinteger.MAX_VALUE;
+		return {
+			line,
+			character
+		};
+	}
+	Position.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Position} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.uinteger(candidate.line) && Is.uinteger(candidate.character);
+	}
+	Position.is = is;
+})(Position$7 || (Position$7 = {}));
+/**
+* The Range namespace provides helper functions to work with
+* {@link Range} literals.
+*/
+var Range$7;
+(function(Range) {
+	function create(one, two, three, four) {
+		if (Is.uinteger(one) && Is.uinteger(two) && Is.uinteger(three) && Is.uinteger(four)) return {
+			start: Position$7.create(one, two),
+			end: Position$7.create(three, four)
+		};
+		else if (Position$7.is(one) && Position$7.is(two)) return {
+			start: one,
+			end: two
+		};
+		else throw new Error(`Range#create called with invalid arguments[${one}, ${two}, ${three}, ${four}]`);
+	}
+	Range.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Range} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Position$7.is(candidate.start) && Position$7.is(candidate.end);
+	}
+	Range.is = is;
+})(Range$7 || (Range$7 = {}));
+/**
+* The Location namespace provides helper functions to work with
+* {@link Location} literals.
+*/
+var Location$1;
+(function(Location) {
+	/**
+	* Creates a Location literal.
+	* @param uri The location's uri.
+	* @param range The location's range.
+	*/
+	function create(uri, range) {
+		return {
+			uri,
+			range
+		};
+	}
+	Location.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Location} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Range$7.is(candidate.range) && (Is.string(candidate.uri) || Is.undefined(candidate.uri));
+	}
+	Location.is = is;
+})(Location$1 || (Location$1 = {}));
+/**
+* The LocationLink namespace provides helper functions to work with
+* {@link LocationLink} literals.
+*/
+var LocationLink;
+(function(LocationLink) {
+	/**
+	* Creates a LocationLink literal.
+	* @param targetUri The definition's uri.
+	* @param targetRange The full range of the definition.
+	* @param targetSelectionRange The span of the symbol definition at the target.
+	* @param originSelectionRange The span of the symbol being defined in the originating source file.
+	*/
+	function create(targetUri, targetRange, targetSelectionRange, originSelectionRange) {
+		return {
+			targetUri,
+			targetRange,
+			targetSelectionRange,
+			originSelectionRange
+		};
+	}
+	LocationLink.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link LocationLink} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Range$7.is(candidate.targetRange) && Is.string(candidate.targetUri) && Range$7.is(candidate.targetSelectionRange) && (Range$7.is(candidate.originSelectionRange) || Is.undefined(candidate.originSelectionRange));
+	}
+	LocationLink.is = is;
+})(LocationLink || (LocationLink = {}));
+/**
+* The Color namespace provides helper functions to work with
+* {@link Color} literals.
+*/
+var Color$1;
+(function(Color) {
+	/**
+	* Creates a new Color literal.
+	*/
+	function create(red, green, blue, alpha) {
+		return {
+			red,
+			green,
+			blue,
+			alpha
+		};
+	}
+	Color.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Color} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.numberRange(candidate.red, 0, 1) && Is.numberRange(candidate.green, 0, 1) && Is.numberRange(candidate.blue, 0, 1) && Is.numberRange(candidate.alpha, 0, 1);
+	}
+	Color.is = is;
+})(Color$1 || (Color$1 = {}));
+/**
+* The ColorInformation namespace provides helper functions to work with
+* {@link ColorInformation} literals.
+*/
+var ColorInformation$1;
+(function(ColorInformation) {
+	/**
+	* Creates a new ColorInformation literal.
+	*/
+	function create(range, color) {
+		return {
+			range,
+			color
+		};
+	}
+	ColorInformation.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link ColorInformation} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Range$7.is(candidate.range) && Color$1.is(candidate.color);
+	}
+	ColorInformation.is = is;
+})(ColorInformation$1 || (ColorInformation$1 = {}));
+/**
+* The Color namespace provides helper functions to work with
+* {@link ColorPresentation} literals.
+*/
+var ColorPresentation$1;
+(function(ColorPresentation) {
+	/**
+	* Creates a new ColorInformation literal.
+	*/
+	function create(label, textEdit, additionalTextEdits) {
+		return {
+			label,
+			textEdit,
+			additionalTextEdits
+		};
+	}
+	ColorPresentation.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link ColorInformation} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.string(candidate.label) && (Is.undefined(candidate.textEdit) || TextEdit$4.is(candidate.textEdit)) && (Is.undefined(candidate.additionalTextEdits) || Is.typedArray(candidate.additionalTextEdits, TextEdit$4.is));
+	}
+	ColorPresentation.is = is;
+})(ColorPresentation$1 || (ColorPresentation$1 = {}));
+/**
+* A set of predefined range kinds.
+*/
+var FoldingRangeKind$2;
+(function(FoldingRangeKind) {
+	/**
+	* Folding range for a comment
+	*/
+	FoldingRangeKind.Comment = "comment";
+	/**
+	* Folding range for an import or include
+	*/
+	FoldingRangeKind.Imports = "imports";
+	/**
+	* Folding range for a region (e.g. `#region`)
+	*/
+	FoldingRangeKind.Region = "region";
+})(FoldingRangeKind$2 || (FoldingRangeKind$2 = {}));
+/**
+* The folding range namespace provides helper functions to work with
+* {@link FoldingRange} literals.
+*/
+var FoldingRange$1;
+(function(FoldingRange) {
+	/**
+	* Creates a new FoldingRange literal.
+	*/
+	function create(startLine, endLine, startCharacter, endCharacter, kind, collapsedText) {
+		const result = {
+			startLine,
+			endLine
+		};
+		if (Is.defined(startCharacter)) result.startCharacter = startCharacter;
+		if (Is.defined(endCharacter)) result.endCharacter = endCharacter;
+		if (Is.defined(kind)) result.kind = kind;
+		if (Is.defined(collapsedText)) result.collapsedText = collapsedText;
+		return result;
+	}
+	FoldingRange.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link FoldingRange} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.uinteger(candidate.startLine) && Is.uinteger(candidate.endLine) && (Is.undefined(candidate.startCharacter) || Is.uinteger(candidate.startCharacter)) && (Is.undefined(candidate.endCharacter) || Is.uinteger(candidate.endCharacter)) && (Is.undefined(candidate.kind) || Is.string(candidate.kind));
+	}
+	FoldingRange.is = is;
+})(FoldingRange$1 || (FoldingRange$1 = {}));
+/**
+* The DiagnosticRelatedInformation namespace provides helper functions to work with
+* {@link DiagnosticRelatedInformation} literals.
+*/
+var DiagnosticRelatedInformation;
+(function(DiagnosticRelatedInformation) {
+	/**
+	* Creates a new DiagnosticRelatedInformation literal.
+	*/
+	function create(location, message) {
+		return {
+			location,
+			message
+		};
+	}
+	DiagnosticRelatedInformation.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link DiagnosticRelatedInformation} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Location$1.is(candidate.location) && Is.string(candidate.message);
+	}
+	DiagnosticRelatedInformation.is = is;
+})(DiagnosticRelatedInformation || (DiagnosticRelatedInformation = {}));
+/**
+* The diagnostic's severity.
+*/
+var DiagnosticSeverity$2;
+(function(DiagnosticSeverity) {
+	/**
+	* Reports an error.
+	*/
+	DiagnosticSeverity.Error = 1;
+	/**
+	* Reports a warning.
+	*/
+	DiagnosticSeverity.Warning = 2;
+	/**
+	* Reports an information.
+	*/
+	DiagnosticSeverity.Information = 3;
+	/**
+	* Reports a hint.
+	*/
+	DiagnosticSeverity.Hint = 4;
+})(DiagnosticSeverity$2 || (DiagnosticSeverity$2 = {}));
+/**
+* The diagnostic tags.
+*
+* @since 3.15.0
+*/
+var DiagnosticTag;
+(function(DiagnosticTag) {
+	/**
+	* Unused or unnecessary code.
+	*
+	* Clients are allowed to render diagnostics with this tag faded out instead of having
+	* an error squiggle.
+	*/
+	DiagnosticTag.Unnecessary = 1;
+	/**
+	* Deprecated or obsolete code.
+	*
+	* Clients are allowed to rendered diagnostics with this tag strike through.
+	*/
+	DiagnosticTag.Deprecated = 2;
+})(DiagnosticTag || (DiagnosticTag = {}));
+/**
+* The CodeDescription namespace provides functions to deal with descriptions for diagnostic codes.
+*
+* @since 3.16.0
+*/
+var CodeDescription;
+(function(CodeDescription) {
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.string(candidate.href);
+	}
+	CodeDescription.is = is;
+})(CodeDescription || (CodeDescription = {}));
+/**
+* The Diagnostic namespace provides helper functions to work with
+* {@link Diagnostic} literals.
+*/
+var Diagnostic$1;
+(function(Diagnostic) {
+	/**
+	* Creates a new Diagnostic literal.
+	*/
+	function create(range, message, severity, code, source, relatedInformation) {
+		const result = {
+			range,
+			message
+		};
+		if (Is.defined(severity)) result.severity = severity;
+		if (Is.defined(code)) result.code = code;
+		if (Is.defined(source)) result.source = source;
+		if (Is.defined(relatedInformation)) result.relatedInformation = relatedInformation;
+		return result;
+	}
+	Diagnostic.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Diagnostic} interface.
+	*/
+	function is(value) {
+		var _a;
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Range$7.is(candidate.range) && (Is.string(candidate.message) || MarkupContent.is(candidate.message)) && (Is.number(candidate.severity) || Is.undefined(candidate.severity)) && (Is.integer(candidate.code) || Is.string(candidate.code) || Is.undefined(candidate.code)) && (Is.undefined(candidate.codeDescription) || Is.string((_a = candidate.codeDescription) === null || _a === void 0 ? void 0 : _a.href)) && (Is.string(candidate.source) || Is.undefined(candidate.source)) && (Is.undefined(candidate.relatedInformation) || Is.typedArray(candidate.relatedInformation, DiagnosticRelatedInformation.is));
+	}
+	Diagnostic.is = is;
+	/**
+	* Checks whether the given diagnostic's message conforms to the 3.17.0
+	* version of the protocol where the message is a string.
+	*
+	* @param value the diagnostic
+	* @returns true if the diagnostic's message is a string, false otherwise.
+	*/
+	function is3_17(value) {
+		return Is.string(value.message);
+	}
+	Diagnostic.is3_17 = is3_17;
+	/**
+	* Gets the message string of a diagnostic. If the message is already a
+	* string, it is returned as is. If the message is a MarkupContent,
+	* the value of the MarkupContent is returned. Otherwise an error is thrown.
+	*
+	* @param diagnostic the diagnostic to get the message string from.
+	* @returns the message string of the given diagnostic.
+	*/
+	function getMessageString(diagnostic) {
+		if (Is.string(diagnostic.message)) return diagnostic.message;
+		else if (MarkupContent.is(diagnostic.message)) return diagnostic.message.value;
+		else throw new Error(`Unknown message type ${typeof diagnostic.message}`);
+	}
+	Diagnostic.getMessageString = getMessageString;
+})(Diagnostic$1 || (Diagnostic$1 = {}));
+/**
+* The Command namespace provides helper functions to work with
+* {@link Command} literals.
+*/
+var Command;
+(function(Command) {
+	/**
+	* Creates a new Command literal.
+	*/
+	function create(title, command, ...args) {
+		const result = {
+			title,
+			command
+		};
+		if (Is.defined(args) && args.length > 0) result.arguments = args;
+		return result;
+	}
+	Command.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link Command} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.string(candidate.title) && (candidate.tooltip === void 0 || Is.string(candidate.tooltip)) && Is.string(candidate.command);
+	}
+	Command.is = is;
+})(Command || (Command = {}));
+/**
+* The TextEdit namespace provides helper function to create replace,
+* insert and delete edits more easily.
+*/
+var TextEdit$4;
+(function(TextEdit) {
+	/**
+	* Creates a replace text edit.
+	* @param range The range of text to be replaced.
+	* @param newText The new text.
+	*/
+	function replace(range, newText) {
+		return {
+			range,
+			newText
+		};
+	}
+	TextEdit.replace = replace;
+	/**
+	* Creates an insert text edit.
+	* @param position The position to insert the text at.
+	* @param newText The text to be inserted.
+	*/
+	function insert(position, newText) {
+		return {
+			range: {
+				start: position,
+				end: position
+			},
+			newText
+		};
+	}
+	TextEdit.insert = insert;
+	/**
+	* Creates a delete text edit.
+	* @param range The range of text to be deleted.
+	*/
+	function del(range) {
+		return {
+			range,
+			newText: ""
+		};
+	}
+	TextEdit.del = del;
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.string(candidate.newText) && Range$7.is(candidate.range);
+	}
+	TextEdit.is = is;
+})(TextEdit$4 || (TextEdit$4 = {}));
+var ChangeAnnotation;
+(function(ChangeAnnotation) {
+	function create(label, needsConfirmation, description) {
+		const result = { label };
+		if (needsConfirmation !== void 0) result.needsConfirmation = needsConfirmation;
+		if (description !== void 0) result.description = description;
+		return result;
+	}
+	ChangeAnnotation.create = create;
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.string(candidate.label) && (Is.boolean(candidate.needsConfirmation) || candidate.needsConfirmation === void 0) && (Is.string(candidate.description) || candidate.description === void 0);
+	}
+	ChangeAnnotation.is = is;
+})(ChangeAnnotation || (ChangeAnnotation = {}));
+var ChangeAnnotationIdentifier;
+(function(ChangeAnnotationIdentifier) {
+	function is(value) {
+		const candidate = value;
+		return Is.string(candidate);
+	}
+	ChangeAnnotationIdentifier.is = is;
+})(ChangeAnnotationIdentifier || (ChangeAnnotationIdentifier = {}));
+var AnnotatedTextEdit;
+(function(AnnotatedTextEdit) {
+	/**
+	* Creates an annotated replace text edit.
+	*
+	* @param range The range of text to be replaced.
+	* @param newText The new text.
+	* @param annotation The annotation.
+	*/
+	function replace(range, newText, annotation) {
+		return {
+			range,
+			newText,
+			annotationId: annotation
+		};
+	}
+	AnnotatedTextEdit.replace = replace;
+	/**
+	* Creates an annotated insert text edit.
+	*
+	* @param position The position to insert the text at.
+	* @param newText The text to be inserted.
+	* @param annotation The annotation.
+	*/
+	function insert(position, newText, annotation) {
+		return {
+			range: {
+				start: position,
+				end: position
+			},
+			newText,
+			annotationId: annotation
+		};
+	}
+	AnnotatedTextEdit.insert = insert;
+	/**
+	* Creates an annotated delete text edit.
+	*
+	* @param range The range of text to be deleted.
+	* @param annotation The annotation.
+	*/
+	function del(range, annotation) {
+		return {
+			range,
+			newText: "",
+			annotationId: annotation
+		};
+	}
+	AnnotatedTextEdit.del = del;
+	function is(value) {
+		const candidate = value;
+		return TextEdit$4.is(candidate) && (ChangeAnnotation.is(candidate.annotationId) || ChangeAnnotationIdentifier.is(candidate.annotationId));
+	}
+	AnnotatedTextEdit.is = is;
+})(AnnotatedTextEdit || (AnnotatedTextEdit = {}));
+/**
+* The TextDocumentEdit namespace provides helper function to create
+* an edit that manipulates a text document.
+*/
+var TextDocumentEdit;
+(function(TextDocumentEdit) {
+	/**
+	* Creates a new `TextDocumentEdit`
+	*/
+	function create(textDocument, edits) {
+		return {
+			textDocument,
+			edits
+		};
+	}
+	TextDocumentEdit.create = create;
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && OptionalVersionedTextDocumentIdentifier.is(candidate.textDocument) && Array.isArray(candidate.edits);
+	}
+	TextDocumentEdit.is = is;
+})(TextDocumentEdit || (TextDocumentEdit = {}));
+var CreateFile;
+(function(CreateFile) {
+	function create(uri, options, annotation) {
+		const result = {
+			kind: "create",
+			uri
+		};
+		if (options !== void 0 && (options.overwrite !== void 0 || options.ignoreIfExists !== void 0)) result.options = options;
+		if (annotation !== void 0) result.annotationId = annotation;
+		return result;
+	}
+	CreateFile.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate && candidate.kind === "create" && Is.string(candidate.uri) && (candidate.options === void 0 || (candidate.options.overwrite === void 0 || Is.boolean(candidate.options.overwrite)) && (candidate.options.ignoreIfExists === void 0 || Is.boolean(candidate.options.ignoreIfExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier.is(candidate.annotationId));
+	}
+	CreateFile.is = is;
+})(CreateFile || (CreateFile = {}));
+var RenameFile;
+(function(RenameFile) {
+	function create(oldUri, newUri, options, annotation) {
+		const result = {
+			kind: "rename",
+			oldUri,
+			newUri
+		};
+		if (options !== void 0 && (options.overwrite !== void 0 || options.ignoreIfExists !== void 0)) result.options = options;
+		if (annotation !== void 0) result.annotationId = annotation;
+		return result;
+	}
+	RenameFile.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate && candidate.kind === "rename" && Is.string(candidate.oldUri) && Is.string(candidate.newUri) && (candidate.options === void 0 || (candidate.options.overwrite === void 0 || Is.boolean(candidate.options.overwrite)) && (candidate.options.ignoreIfExists === void 0 || Is.boolean(candidate.options.ignoreIfExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier.is(candidate.annotationId));
+	}
+	RenameFile.is = is;
+})(RenameFile || (RenameFile = {}));
+var DeleteFile;
+(function(DeleteFile) {
+	function create(uri, options, annotation) {
+		const result = {
+			kind: "delete",
+			uri
+		};
+		if (options !== void 0 && (options.recursive !== void 0 || options.ignoreIfNotExists !== void 0)) result.options = options;
+		if (annotation !== void 0) result.annotationId = annotation;
+		return result;
+	}
+	DeleteFile.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate && candidate.kind === "delete" && Is.string(candidate.uri) && (candidate.options === void 0 || (candidate.options.recursive === void 0 || Is.boolean(candidate.options.recursive)) && (candidate.options.ignoreIfNotExists === void 0 || Is.boolean(candidate.options.ignoreIfNotExists))) && (candidate.annotationId === void 0 || ChangeAnnotationIdentifier.is(candidate.annotationId));
+	}
+	DeleteFile.is = is;
+})(DeleteFile || (DeleteFile = {}));
+var WorkspaceEdit$1;
+(function(WorkspaceEdit) {
+	function is(value) {
+		const candidate = value;
+		return candidate && (candidate.changes !== void 0 || candidate.documentChanges !== void 0) && (candidate.documentChanges === void 0 || candidate.documentChanges.every((change) => {
+			if (Is.string(change.kind)) return CreateFile.is(change) || RenameFile.is(change) || DeleteFile.is(change);
+			else return TextDocumentEdit.is(change);
+		}));
+	}
+	WorkspaceEdit.is = is;
+})(WorkspaceEdit$1 || (WorkspaceEdit$1 = {}));
+var SnippetTextEdit;
+(function(SnippetTextEdit) {
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Range$7.is(candidate.range) && StringValue.isSnippet(candidate.snippet) && (candidate.annotationId === void 0 || ChangeAnnotation.is(candidate.annotationId) || ChangeAnnotationIdentifier.is(candidate.annotationId));
+	}
+	SnippetTextEdit.is = is;
+})(SnippetTextEdit || (SnippetTextEdit = {}));
+/**
+* The TextDocumentIdentifier namespace provides helper functions to work with
+* {@link TextDocumentIdentifier} literals.
+*/
+var TextDocumentIdentifier$1;
+(function(TextDocumentIdentifier) {
+	/**
+	* Creates a new TextDocumentIdentifier literal.
+	* @param uri The document's uri.
+	*/
+	function create(uri) {
+		return { uri };
+	}
+	TextDocumentIdentifier.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link TextDocumentIdentifier} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.string(candidate.uri);
+	}
+	TextDocumentIdentifier.is = is;
+})(TextDocumentIdentifier$1 || (TextDocumentIdentifier$1 = {}));
+/**
+* The VersionedTextDocumentIdentifier namespace provides helper functions to work with
+* {@link VersionedTextDocumentIdentifier} literals.
+*/
+var VersionedTextDocumentIdentifier;
+(function(VersionedTextDocumentIdentifier) {
+	/**
+	* Creates a new VersionedTextDocumentIdentifier literal.
+	* @param uri The document's uri.
+	* @param version The document's version.
+	*/
+	function create(uri, version) {
+		return {
+			uri,
+			version
+		};
+	}
+	VersionedTextDocumentIdentifier.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link VersionedTextDocumentIdentifier} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.string(candidate.uri) && Is.integer(candidate.version);
+	}
+	VersionedTextDocumentIdentifier.is = is;
+})(VersionedTextDocumentIdentifier || (VersionedTextDocumentIdentifier = {}));
+/**
+* The OptionalVersionedTextDocumentIdentifier namespace provides helper functions to work with
+* {@link OptionalVersionedTextDocumentIdentifier} literals.
+*/
+var OptionalVersionedTextDocumentIdentifier;
+(function(OptionalVersionedTextDocumentIdentifier) {
+	/**
+	* Creates a new OptionalVersionedTextDocumentIdentifier literal.
+	* @param uri The document's uri.
+	* @param version The document's version.
+	*/
+	function create(uri, version) {
+		return {
+			uri,
+			version
+		};
+	}
+	OptionalVersionedTextDocumentIdentifier.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link OptionalVersionedTextDocumentIdentifier} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.string(candidate.uri) && (candidate.version === null || Is.integer(candidate.version));
+	}
+	OptionalVersionedTextDocumentIdentifier.is = is;
+})(OptionalVersionedTextDocumentIdentifier || (OptionalVersionedTextDocumentIdentifier = {}));
+/**
+* Predefined Language kinds
+* @since 3.18.0
+*/
+var LanguageKind;
+(function(LanguageKind) {
+	LanguageKind.ABAP = "abap";
+	LanguageKind.WindowsBat = "bat";
+	LanguageKind.BibTeX = "bibtex";
+	LanguageKind.Clojure = "clojure";
+	LanguageKind.Coffeescript = "coffeescript";
+	LanguageKind.C = "c";
+	LanguageKind.CPP = "cpp";
+	LanguageKind.CSharp = "csharp";
+	LanguageKind.CSS = "css";
+	/**
+	* @since 3.18.0
+	*/
+	LanguageKind.D = "d";
+	/**
+	* @since 3.18.0
+	*/
+	LanguageKind.Delphi = "pascal";
+	LanguageKind.Diff = "diff";
+	LanguageKind.Dart = "dart";
+	LanguageKind.Dockerfile = "dockerfile";
+	LanguageKind.Elixir = "elixir";
+	LanguageKind.Erlang = "erlang";
+	LanguageKind.FSharp = "fsharp";
+	LanguageKind.GitCommit = "git-commit";
+	LanguageKind.GitRebase = "git-rebase";
+	LanguageKind.Go = "go";
+	LanguageKind.Groovy = "groovy";
+	LanguageKind.Handlebars = "handlebars";
+	LanguageKind.Haskell = "haskell";
+	LanguageKind.HTML = "html";
+	LanguageKind.Ini = "ini";
+	LanguageKind.Java = "java";
+	LanguageKind.JavaScript = "javascript";
+	LanguageKind.JavaScriptReact = "javascriptreact";
+	LanguageKind.JSON = "json";
+	LanguageKind.LaTeX = "latex";
+	LanguageKind.Less = "less";
+	LanguageKind.Lua = "lua";
+	LanguageKind.Makefile = "makefile";
+	LanguageKind.Markdown = "markdown";
+	LanguageKind.ObjectiveC = "objective-c";
+	LanguageKind.ObjectiveCPP = "objective-cpp";
+	/**
+	* @since 3.18.0
+	*/
+	LanguageKind.Pascal = "pascal";
+	LanguageKind.Perl = "perl";
+	LanguageKind.Perl6 = "perl6";
+	LanguageKind.PHP = "php";
+	LanguageKind.Plaintext = "plaintext";
+	LanguageKind.Powershell = "powershell";
+	LanguageKind.Pug = "jade";
+	LanguageKind.Python = "python";
+	LanguageKind.R = "r";
+	LanguageKind.Razor = "razor";
+	LanguageKind.Ruby = "ruby";
+	LanguageKind.Rust = "rust";
+	LanguageKind.SCSS = "scss";
+	LanguageKind.SASS = "sass";
+	LanguageKind.Scala = "scala";
+	LanguageKind.ShaderLab = "shaderlab";
+	LanguageKind.ShellScript = "shellscript";
+	LanguageKind.SQL = "sql";
+	LanguageKind.Swift = "swift";
+	LanguageKind.TypeScript = "typescript";
+	LanguageKind.TypeScriptReact = "typescriptreact";
+	LanguageKind.TeX = "tex";
+	LanguageKind.VisualBasic = "vb";
+	LanguageKind.XML = "xml";
+	LanguageKind.XSL = "xsl";
+	LanguageKind.YAML = "yaml";
+})(LanguageKind || (LanguageKind = {}));
+/**
+* The TextDocumentItem namespace provides helper functions to work with
+* {@link TextDocumentItem} literals.
+*/
+var TextDocumentItem;
+(function(TextDocumentItem) {
+	/**
+	* Creates a new TextDocumentItem literal.
+	* @param uri The document's uri.
+	* @param languageId The document's language identifier.
+	* @param version The document's version number.
+	* @param text The document's text.
+	*/
+	function create(uri, languageId, version, text) {
+		return {
+			uri,
+			languageId,
+			version,
+			text
+		};
+	}
+	TextDocumentItem.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link TextDocumentItem} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.string(candidate.uri) && Is.string(candidate.languageId) && Is.integer(candidate.version) && Is.string(candidate.text);
+	}
+	TextDocumentItem.is = is;
+})(TextDocumentItem || (TextDocumentItem = {}));
+/**
+* Describes the content type that a client supports in various
+* result literals like `Hover`, `ParameterInfo` or `CompletionItem`.
+*
+* Please note that `MarkupKinds` must not start with a `$`. This kinds
+* are reserved for internal usage.
+*/
+var MarkupKind$1;
+(function(MarkupKind) {
+	/**
+	* Plain text is supported as a content format
+	*/
+	MarkupKind.PlainText = "plaintext";
+	/**
+	* Markdown is supported as a content format
+	*/
+	MarkupKind.Markdown = "markdown";
+	/**
+	* Checks whether the given value is a value of the {@link MarkupKind} type.
+	*/
+	function is(value) {
+		const candidate = value;
+		return candidate === MarkupKind.PlainText || candidate === MarkupKind.Markdown;
+	}
+	MarkupKind.is = is;
+})(MarkupKind$1 || (MarkupKind$1 = {}));
+var MarkupContent;
+(function(MarkupContent) {
+	/**
+	* Checks whether the given value conforms to the {@link MarkupContent} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(value) && MarkupKind$1.is(candidate.kind) && Is.string(candidate.value);
+	}
+	MarkupContent.is = is;
+})(MarkupContent || (MarkupContent = {}));
+/**
+* The kind of a completion entry.
+*/
+var CompletionItemKind$2;
+(function(CompletionItemKind) {
+	CompletionItemKind.Text = 1;
+	CompletionItemKind.Method = 2;
+	CompletionItemKind.Function = 3;
+	CompletionItemKind.Constructor = 4;
+	CompletionItemKind.Field = 5;
+	CompletionItemKind.Variable = 6;
+	CompletionItemKind.Class = 7;
+	CompletionItemKind.Interface = 8;
+	CompletionItemKind.Module = 9;
+	CompletionItemKind.Property = 10;
+	CompletionItemKind.Unit = 11;
+	CompletionItemKind.Value = 12;
+	CompletionItemKind.Enum = 13;
+	CompletionItemKind.Keyword = 14;
+	CompletionItemKind.Snippet = 15;
+	CompletionItemKind.Color = 16;
+	CompletionItemKind.File = 17;
+	CompletionItemKind.Reference = 18;
+	CompletionItemKind.Folder = 19;
+	CompletionItemKind.EnumMember = 20;
+	CompletionItemKind.Constant = 21;
+	CompletionItemKind.Struct = 22;
+	CompletionItemKind.Event = 23;
+	CompletionItemKind.Operator = 24;
+	CompletionItemKind.TypeParameter = 25;
+})(CompletionItemKind$2 || (CompletionItemKind$2 = {}));
+/**
+* Defines whether the insert text in a completion item should be interpreted as
+* plain text or a snippet.
+*/
+var InsertTextFormat;
+(function(InsertTextFormat) {
+	/**
+	* The primary text to be inserted is treated as a plain string.
+	*/
+	InsertTextFormat.PlainText = 1;
+	/**
+	* The primary text to be inserted is treated as a snippet.
+	*
+	* A snippet can define tab stops and placeholders with `$1`, `$2`
+	* and `${3:foo}`. `$0` defines the final tab stop, it defaults to
+	* the end of the snippet. Placeholders with equal identifiers are linked,
+	* that is typing in one will update others too.
+	*
+	* See also: https://microsoft.github.io/language-server-protocol/specifications/specification-current/#snippet_syntax
+	*/
+	InsertTextFormat.Snippet = 2;
+})(InsertTextFormat || (InsertTextFormat = {}));
+/**
+* Completion item tags are extra annotations that tweak the rendering of a completion
+* item.
+*
+* @since 3.15.0
+*/
+var CompletionItemTag;
+(function(CompletionItemTag) {
+	/**
+	* Render a completion as obsolete, usually using a strike-out.
+	*/
+	CompletionItemTag.Deprecated = 1;
+})(CompletionItemTag || (CompletionItemTag = {}));
+/**
+* The InsertReplaceEdit namespace provides functions to deal with insert / replace edits.
+*
+* @since 3.16.0
+*/
+var InsertReplaceEdit;
+(function(InsertReplaceEdit) {
+	/**
+	* Creates a new insert / replace edit
+	*/
+	function create(newText, insert, replace) {
+		return {
+			newText,
+			insert,
+			replace
+		};
+	}
+	InsertReplaceEdit.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link InsertReplaceEdit} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return candidate && Is.string(candidate.newText) && Range$7.is(candidate.insert) && Range$7.is(candidate.replace);
+	}
+	InsertReplaceEdit.is = is;
+})(InsertReplaceEdit || (InsertReplaceEdit = {}));
+/**
+* How whitespace and indentation is handled during completion
+* item insertion.
+*
+* @since 3.16.0
+*/
+var InsertTextMode;
+(function(InsertTextMode) {
+	/**
+	* The insertion or replace strings is taken as it is. If the
+	* value is multi line the lines below the cursor will be
+	* inserted using the indentation defined in the string value.
+	* The client will not apply any kind of adjustments to the
+	* string.
+	*/
+	InsertTextMode.asIs = 1;
+	/**
+	* The editor adjusts leading whitespace of new lines so that
+	* they match the indentation up to the cursor of the line for
+	* which the item is accepted.
+	*
+	* Consider a line like this: <2tabs><cursor><3tabs>foo. Accepting a
+	* multi line completion item is indented using 2 tabs and all
+	* following lines inserted will be indented using 2 tabs as well.
+	*/
+	InsertTextMode.adjustIndentation = 2;
+})(InsertTextMode || (InsertTextMode = {}));
+/**
+* Defines how values from a set of defaults and an individual item will be
+* merged.
+*
+* @since 3.18.0
+*/
+var ApplyKind;
+(function(ApplyKind) {
+	/**
+	* The value from the individual item (if provided and not `null`) will be
+	* used instead of the default.
+	*/
+	ApplyKind.Replace = 1;
+	/**
+	* The value from the item will be merged with the default.
+	*
+	* The specific rules for mergeing values are defined against each field
+	* that supports merging.
+	*/
+	ApplyKind.Merge = 2;
+})(ApplyKind || (ApplyKind = {}));
+var CompletionItemLabelDetails;
+(function(CompletionItemLabelDetails) {
+	function is(value) {
+		const candidate = value;
+		return candidate && (Is.string(candidate.detail) || candidate.detail === void 0) && (Is.string(candidate.description) || candidate.description === void 0);
+	}
+	CompletionItemLabelDetails.is = is;
+})(CompletionItemLabelDetails || (CompletionItemLabelDetails = {}));
+/**
+* The CompletionItem namespace provides functions to deal with
+* completion items.
+*/
+var CompletionItem$1;
+(function(CompletionItem) {
+	/**
+	* Create a completion item and seed it with a label.
+	* @param label The completion item's label
+	*/
+	function create(label) {
+		return { label };
+	}
+	CompletionItem.create = create;
+})(CompletionItem$1 || (CompletionItem$1 = {}));
+/**
+* The CompletionList namespace provides functions to deal with
+* completion lists.
+*/
+var CompletionList$2;
+(function(CompletionList) {
+	/**
+	* Creates a new completion list.
+	*
+	* @param items The completion items.
+	* @param isIncomplete The list is not complete.
+	*/
+	function create(items, isIncomplete) {
+		return {
+			items: items ? items : [],
+			isIncomplete: !!isIncomplete
+		};
+	}
+	CompletionList.create = create;
+})(CompletionList$2 || (CompletionList$2 = {}));
+var MarkedString;
+(function(MarkedString) {
+	/**
+	* Creates a marked string from plain text.
+	*
+	* @param plainText The plain text.
+	*/
+	function fromPlainText(plainText) {
+		return plainText.replace(/[\\`*_{}[\]()#+\-.!]/g, "\\$&");
+	}
+	MarkedString.fromPlainText = fromPlainText;
+	/**
+	* Checks whether the given value conforms to the {@link MarkedString} type.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.string(candidate) || Is.objectLiteral(candidate) && Is.string(candidate.language) && Is.string(candidate.value);
+	}
+	MarkedString.is = is;
+})(MarkedString || (MarkedString = {}));
+var Hover$1;
+(function(Hover) {
+	/**
+	* Checks whether the given value conforms to the {@link Hover} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return !!candidate && Is.objectLiteral(candidate) && (MarkupContent.is(candidate.contents) || MarkedString.is(candidate.contents) || Is.typedArray(candidate.contents, MarkedString.is)) && (value.range === void 0 || Range$7.is(value.range));
+	}
+	Hover.is = is;
+})(Hover$1 || (Hover$1 = {}));
+/**
+* The ParameterInformation namespace provides helper functions to work with
+* {@link ParameterInformation} literals.
+*/
+var ParameterInformation$1;
+(function(ParameterInformation) {
+	/**
+	* Creates a new parameter information literal.
+	*
+	* @param label A label string.
+	* @param documentation A doc string.
+	*/
+	function create(label, documentation) {
+		return documentation ? {
+			label,
+			documentation
+		} : { label };
+	}
+	ParameterInformation.create = create;
+})(ParameterInformation$1 || (ParameterInformation$1 = {}));
+/**
+* The SignatureInformation namespace provides helper functions to work with
+* {@link SignatureInformation} literals.
+*/
+var SignatureInformation$1;
+(function(SignatureInformation) {
+	function create(label, documentation, ...parameters) {
+		const result = { label };
+		if (Is.defined(documentation)) result.documentation = documentation;
+		if (Is.defined(parameters)) result.parameters = parameters;
+		else result.parameters = [];
+		return result;
+	}
+	SignatureInformation.create = create;
+})(SignatureInformation$1 || (SignatureInformation$1 = {}));
+/**
+* A document highlight kind.
+*/
+var DocumentHighlightKind$2;
+(function(DocumentHighlightKind) {
+	/**
+	* A textual occurrence.
+	*/
+	DocumentHighlightKind.Text = 1;
+	/**
+	* Read-access of a symbol, like reading a variable.
+	*/
+	DocumentHighlightKind.Read = 2;
+	/**
+	* Write-access of a symbol, like writing to a variable.
+	*/
+	DocumentHighlightKind.Write = 3;
+})(DocumentHighlightKind$2 || (DocumentHighlightKind$2 = {}));
+/**
+* DocumentHighlight namespace to provide helper functions to work with
+* {@link DocumentHighlight} literals.
+*/
+var DocumentHighlight$1;
+(function(DocumentHighlight) {
+	/**
+	* Create a DocumentHighlight object.
+	* @param range The range the highlight applies to.
+	* @param kind The highlight kind
+	*/
+	function create(range, kind) {
+		const result = { range };
+		if (Is.number(kind)) result.kind = kind;
+		return result;
+	}
+	DocumentHighlight.create = create;
+})(DocumentHighlight$1 || (DocumentHighlight$1 = {}));
+/**
+* A symbol kind.
+*/
+var SymbolKind$2;
+(function(SymbolKind) {
+	SymbolKind.File = 1;
+	SymbolKind.Module = 2;
+	SymbolKind.Namespace = 3;
+	SymbolKind.Package = 4;
+	SymbolKind.Class = 5;
+	SymbolKind.Method = 6;
+	SymbolKind.Property = 7;
+	SymbolKind.Field = 8;
+	SymbolKind.Constructor = 9;
+	SymbolKind.Enum = 10;
+	SymbolKind.Interface = 11;
+	SymbolKind.Function = 12;
+	SymbolKind.Variable = 13;
+	SymbolKind.Constant = 14;
+	SymbolKind.String = 15;
+	SymbolKind.Number = 16;
+	SymbolKind.Boolean = 17;
+	SymbolKind.Array = 18;
+	SymbolKind.Object = 19;
+	SymbolKind.Key = 20;
+	SymbolKind.Null = 21;
+	SymbolKind.EnumMember = 22;
+	SymbolKind.Struct = 23;
+	SymbolKind.Event = 24;
+	SymbolKind.Operator = 25;
+	SymbolKind.TypeParameter = 26;
+})(SymbolKind$2 || (SymbolKind$2 = {}));
+/**
+* Symbol tags are extra annotations that tweak the rendering of a symbol.
+*
+* @since 3.16
+*/
+var SymbolTag;
+(function(SymbolTag) {
+	/**
+	* Render a symbol as obsolete, usually using a strike-out.
+	*/
+	SymbolTag.Deprecated = 1;
+})(SymbolTag || (SymbolTag = {}));
+var SymbolInformation$1;
+(function(SymbolInformation) {
+	/**
+	* Creates a new symbol information literal.
+	*
+	* @param name The name of the symbol.
+	* @param kind The kind of the symbol.
+	* @param range The range of the location of the symbol.
+	* @param uri The resource of the location of symbol.
+	* @param containerName The name of the symbol containing the symbol.
+	*/
+	function create(name, kind, range, uri, containerName) {
+		const result = {
+			name,
+			kind,
+			location: {
+				uri,
+				range
+			}
+		};
+		if (containerName) result.containerName = containerName;
+		return result;
+	}
+	SymbolInformation.create = create;
+})(SymbolInformation$1 || (SymbolInformation$1 = {}));
+var WorkspaceSymbol;
+(function(WorkspaceSymbol) {
+	/**
+	* Create a new workspace symbol.
+	*
+	* @param name The name of the symbol.
+	* @param kind The kind of the symbol.
+	* @param uri The resource of the location of the symbol.
+	* @param range An options range of the location.
+	* @returns A WorkspaceSymbol.
+	*/
+	function create(name, kind, uri, range) {
+		return range !== void 0 ? {
+			name,
+			kind,
+			location: {
+				uri,
+				range
+			}
+		} : {
+			name,
+			kind,
+			location: { uri }
+		};
+	}
+	WorkspaceSymbol.create = create;
+})(WorkspaceSymbol || (WorkspaceSymbol = {}));
+var DocumentSymbol;
+(function(DocumentSymbol) {
+	/**
+	* Creates a new symbol information literal.
+	*
+	* @param name The name of the symbol.
+	* @param detail The detail of the symbol.
+	* @param kind The kind of the symbol.
+	* @param range The range of the symbol.
+	* @param selectionRange The selectionRange of the symbol.
+	* @param children Children of the symbol.
+	*/
+	function create(name, detail, kind, range, selectionRange, children) {
+		const result = {
+			name,
+			detail,
+			kind,
+			range,
+			selectionRange
+		};
+		if (children !== void 0) result.children = children;
+		return result;
+	}
+	DocumentSymbol.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link DocumentSymbol} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return candidate && Is.string(candidate.name) && Is.number(candidate.kind) && Range$7.is(candidate.range) && Range$7.is(candidate.selectionRange) && (candidate.detail === void 0 || Is.string(candidate.detail)) && (candidate.deprecated === void 0 || Is.boolean(candidate.deprecated)) && (candidate.children === void 0 || Array.isArray(candidate.children)) && (candidate.tags === void 0 || Array.isArray(candidate.tags));
+	}
+	DocumentSymbol.is = is;
+})(DocumentSymbol || (DocumentSymbol = {}));
+/**
+* A set of predefined code action kinds
+*/
+var CodeActionKind;
+(function(CodeActionKind) {
+	/**
+	* Empty kind.
+	*/
+	CodeActionKind.Empty = "";
+	/**
+	* Base kind for quickfix actions: 'quickfix'
+	*/
+	CodeActionKind.QuickFix = "quickfix";
+	/**
+	* Base kind for refactoring actions: 'refactor'
+	*/
+	CodeActionKind.Refactor = "refactor";
+	/**
+	* Base kind for refactoring extraction actions: 'refactor.extract'
+	*
+	* Example extract actions:
+	*
+	* - Extract method
+	* - Extract function
+	* - Extract variable
+	* - Extract interface from class
+	* - ...
+	*/
+	CodeActionKind.RefactorExtract = "refactor.extract";
+	/**
+	* Base kind for refactoring inline actions: 'refactor.inline'
+	*
+	* Example inline actions:
+	*
+	* - Inline function
+	* - Inline variable
+	* - Inline constant
+	* - ...
+	*/
+	CodeActionKind.RefactorInline = "refactor.inline";
+	/**
+	* Base kind for refactoring move actions: `refactor.move`
+	*
+	* Example move actions:
+	*
+	* - Move a function to a new file
+	* - Move a property between classes
+	* - Move method to base class
+	* - ...
+	*
+	* @since 3.18.0
+	*/
+	CodeActionKind.RefactorMove = "refactor.move";
+	/**
+	* Base kind for refactoring rewrite actions: 'refactor.rewrite'
+	*
+	* Example rewrite actions:
+	*
+	* - Convert JavaScript function to class
+	* - Add or remove parameter
+	* - Encapsulate field
+	* - Make method static
+	* - Move method to base class
+	* - ...
+	*/
+	CodeActionKind.RefactorRewrite = "refactor.rewrite";
+	/**
+	* Base kind for source actions: `source`
+	*
+	* Source code actions apply to the entire file.
+	*/
+	CodeActionKind.Source = "source";
+	/**
+	* Base kind for an organize imports source action: `source.organizeImports`
+	*/
+	CodeActionKind.SourceOrganizeImports = "source.organizeImports";
+	/**
+	* Base kind for auto-fix source actions: `source.fixAll`.
+	*
+	* Fix all actions automatically fix errors that have a clear fix that do not require user input.
+	* They should not suppress errors or perform unsafe fixes such as generating new types or classes.
+	*
+	* @since 3.15.0
+	*/
+	CodeActionKind.SourceFixAll = "source.fixAll";
+	/**
+	* Base kind for all code actions applying to the entire notebook's scope. CodeActionKinds using
+	* this should always begin with `notebook.`
+	*
+	* @since 3.18.0
+	*/
+	CodeActionKind.Notebook = "notebook";
+})(CodeActionKind || (CodeActionKind = {}));
+/**
+* The reason why code actions were requested.
+*
+* @since 3.17.0
+*/
+var CodeActionTriggerKind;
+(function(CodeActionTriggerKind) {
+	/**
+	* Code actions were explicitly requested by the user or by an extension.
+	*/
+	CodeActionTriggerKind.Invoked = 1;
+	/**
+	* Code actions were requested automatically.
+	*
+	* This typically happens when current selection in a file changes, but can
+	* also be triggered when file content changes.
+	*/
+	CodeActionTriggerKind.Automatic = 2;
+})(CodeActionTriggerKind || (CodeActionTriggerKind = {}));
+/**
+* The CodeActionContext namespace provides helper functions to work with
+* {@link CodeActionContext} literals.
+*/
+var CodeActionContext;
+(function(CodeActionContext) {
+	/**
+	* Creates a new CodeActionContext literal.
+	*/
+	function create(diagnostics, only, triggerKind) {
+		const result = { diagnostics };
+		if (only !== void 0 && only !== null) result.only = only;
+		if (triggerKind !== void 0 && triggerKind !== null) result.triggerKind = triggerKind;
+		return result;
+	}
+	CodeActionContext.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link CodeActionContext} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.typedArray(candidate.diagnostics, Diagnostic$1.is) && (candidate.only === void 0 || Is.typedArray(candidate.only, Is.string)) && (candidate.triggerKind === void 0 || candidate.triggerKind === CodeActionTriggerKind.Invoked || candidate.triggerKind === CodeActionTriggerKind.Automatic);
+	}
+	CodeActionContext.is = is;
+})(CodeActionContext || (CodeActionContext = {}));
+/**
+* Code action tags are extra annotations that tweak the behavior of a code action.
+*
+* @since 3.18.0
+*/
+var CodeActionTag;
+(function(CodeActionTag) {
+	/**
+	* Marks the code action as LLM-generated.
+	*/
+	CodeActionTag.LLMGenerated = 1;
+	/**
+	* Checks whether the given literal conforms to the {@link CodeActionTag} interface.
+	*/
+	function is(value) {
+		return Is.defined(value) && value === CodeActionTag.LLMGenerated;
+	}
+	CodeActionTag.is = is;
+})(CodeActionTag || (CodeActionTag = {}));
+var CodeAction;
+(function(CodeAction) {
+	function create(title, kindOrCommandOrEdit, kind) {
+		const result = { title };
+		let checkKind = true;
+		if (typeof kindOrCommandOrEdit === "string") {
+			checkKind = false;
+			result.kind = kindOrCommandOrEdit;
+		} else if (Command.is(kindOrCommandOrEdit)) result.command = kindOrCommandOrEdit;
+		else result.edit = kindOrCommandOrEdit;
+		if (checkKind && kind !== void 0) result.kind = kind;
+		return result;
+	}
+	CodeAction.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate && Is.string(candidate.title) && (candidate.diagnostics === void 0 || Is.typedArray(candidate.diagnostics, Diagnostic$1.is)) && (candidate.kind === void 0 || Is.string(candidate.kind)) && (candidate.edit !== void 0 || candidate.command !== void 0) && (candidate.command === void 0 || Command.is(candidate.command)) && (candidate.isPreferred === void 0 || Is.boolean(candidate.isPreferred)) && (candidate.edit === void 0 || WorkspaceEdit$1.is(candidate.edit)) && (candidate.tags === void 0 || Is.typedArray(candidate.tags, CodeActionTag.is));
+	}
+	CodeAction.is = is;
+})(CodeAction || (CodeAction = {}));
+/**
+* The CodeLens namespace provides helper functions to work with
+* {@link CodeLens} literals.
+*/
+var CodeLens;
+(function(CodeLens) {
+	/**
+	* Creates a new CodeLens literal.
+	*/
+	function create(range, data) {
+		const result = { range };
+		if (Is.defined(data)) result.data = data;
+		return result;
+	}
+	CodeLens.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link CodeLens} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Range$7.is(candidate.range) && (Is.undefined(candidate.command) || Command.is(candidate.command));
+	}
+	CodeLens.is = is;
+})(CodeLens || (CodeLens = {}));
+/**
+* The FormattingOptions namespace provides helper functions to work with
+* {@link FormattingOptions} literals.
+*/
+var FormattingOptions$1;
+(function(FormattingOptions) {
+	/**
+	* Creates a new FormattingOptions literal.
+	*/
+	function create(tabSize, insertSpaces) {
+		return {
+			tabSize,
+			insertSpaces
+		};
+	}
+	FormattingOptions.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link FormattingOptions} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.uinteger(candidate.tabSize) && Is.boolean(candidate.insertSpaces);
+	}
+	FormattingOptions.is = is;
+})(FormattingOptions$1 || (FormattingOptions$1 = {}));
+/**
+* The DocumentLink namespace provides helper functions to work with
+* {@link DocumentLink} literals.
+*/
+var DocumentLink$1;
+(function(DocumentLink) {
+	/**
+	* Creates a new DocumentLink literal.
+	*/
+	function create(range, target, data) {
+		return {
+			range,
+			target,
+			data
+		};
+	}
+	DocumentLink.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link DocumentLink} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Range$7.is(candidate.range) && (Is.undefined(candidate.target) || Is.string(candidate.target));
+	}
+	DocumentLink.is = is;
+})(DocumentLink$1 || (DocumentLink$1 = {}));
+/**
+* The SelectionRange namespace provides helper function to work with
+* SelectionRange literals.
+*/
+var SelectionRange$3;
+(function(SelectionRange) {
+	/**
+	* Creates a new SelectionRange
+	* @param range the range.
+	* @param parent an optional parent.
+	*/
+	function create(range, parent) {
+		return {
+			range,
+			parent
+		};
+	}
+	SelectionRange.create = create;
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Range$7.is(candidate.range) && (candidate.parent === void 0 || SelectionRange.is(candidate.parent));
+	}
+	SelectionRange.is = is;
+})(SelectionRange$3 || (SelectionRange$3 = {}));
+/**
+* A set of predefined token types. This set is not fixed
+* an clients can specify additional token types via the
+* corresponding client capabilities.
+*
+* @since 3.16.0
+*/
+var SemanticTokenTypes;
+(function(SemanticTokenTypes) {
+	SemanticTokenTypes["namespace"] = "namespace";
+	/**
+	* Represents a generic type. Acts as a fallback for types which can't be mapped to
+	* a specific type like class or enum.
+	*/
+	SemanticTokenTypes["type"] = "type";
+	SemanticTokenTypes["class"] = "class";
+	SemanticTokenTypes["enum"] = "enum";
+	SemanticTokenTypes["interface"] = "interface";
+	SemanticTokenTypes["struct"] = "struct";
+	SemanticTokenTypes["typeParameter"] = "typeParameter";
+	SemanticTokenTypes["parameter"] = "parameter";
+	SemanticTokenTypes["variable"] = "variable";
+	SemanticTokenTypes["property"] = "property";
+	SemanticTokenTypes["enumMember"] = "enumMember";
+	SemanticTokenTypes["event"] = "event";
+	SemanticTokenTypes["function"] = "function";
+	SemanticTokenTypes["method"] = "method";
+	SemanticTokenTypes["macro"] = "macro";
+	SemanticTokenTypes["keyword"] = "keyword";
+	SemanticTokenTypes["modifier"] = "modifier";
+	SemanticTokenTypes["comment"] = "comment";
+	SemanticTokenTypes["string"] = "string";
+	SemanticTokenTypes["number"] = "number";
+	SemanticTokenTypes["regexp"] = "regexp";
+	SemanticTokenTypes["operator"] = "operator";
+	/**
+	* @since 3.17.0
+	*/
+	SemanticTokenTypes["decorator"] = "decorator";
+	/**
+	* @since 3.18.0
+	*/
+	SemanticTokenTypes["label"] = "label";
+})(SemanticTokenTypes || (SemanticTokenTypes = {}));
+/**
+* A set of predefined token modifiers. This set is not fixed
+* an clients can specify additional token types via the
+* corresponding client capabilities.
+*
+* @since 3.16.0
+*/
+var SemanticTokenModifiers;
+(function(SemanticTokenModifiers) {
+	SemanticTokenModifiers["declaration"] = "declaration";
+	SemanticTokenModifiers["definition"] = "definition";
+	SemanticTokenModifiers["readonly"] = "readonly";
+	SemanticTokenModifiers["static"] = "static";
+	SemanticTokenModifiers["deprecated"] = "deprecated";
+	SemanticTokenModifiers["abstract"] = "abstract";
+	SemanticTokenModifiers["async"] = "async";
+	SemanticTokenModifiers["modification"] = "modification";
+	SemanticTokenModifiers["documentation"] = "documentation";
+	SemanticTokenModifiers["defaultLibrary"] = "defaultLibrary";
+})(SemanticTokenModifiers || (SemanticTokenModifiers = {}));
+/**
+* @since 3.16.0
+*/
+var SemanticTokens;
+(function(SemanticTokens) {
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && (candidate.resultId === void 0 || typeof candidate.resultId === "string") && Array.isArray(candidate.data) && (candidate.data.length === 0 || typeof candidate.data[0] === "number");
+	}
+	SemanticTokens.is = is;
+})(SemanticTokens || (SemanticTokens = {}));
+/**
+* The InlineValueText namespace provides functions to deal with InlineValueTexts.
+*
+* @since 3.17.0
+*/
+var InlineValueText;
+(function(InlineValueText) {
+	/**
+	* Creates a new InlineValueText literal.
+	*/
+	function create(range, text) {
+		return {
+			range,
+			text
+		};
+	}
+	InlineValueText.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate !== void 0 && candidate !== null && Range$7.is(candidate.range) && Is.string(candidate.text);
+	}
+	InlineValueText.is = is;
+})(InlineValueText || (InlineValueText = {}));
+/**
+* The InlineValueVariableLookup namespace provides functions to
+* deal with InlineValueVariableLookups.
+*
+* @since 3.17.0
+*/
+var InlineValueVariableLookup;
+(function(InlineValueVariableLookup) {
+	/**
+	* Creates a new InlineValueText literal.
+	*/
+	function create(range, variableName, caseSensitiveLookup) {
+		return {
+			range,
+			variableName,
+			caseSensitiveLookup
+		};
+	}
+	InlineValueVariableLookup.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate !== void 0 && candidate !== null && Range$7.is(candidate.range) && Is.boolean(candidate.caseSensitiveLookup) && (Is.string(candidate.variableName) || candidate.variableName === void 0);
+	}
+	InlineValueVariableLookup.is = is;
+})(InlineValueVariableLookup || (InlineValueVariableLookup = {}));
+/**
+* The InlineValueEvaluatableExpression namespace provides functions to deal with InlineValueEvaluatableExpression.
+*
+* @since 3.17.0
+*/
+var InlineValueEvaluatableExpression;
+(function(InlineValueEvaluatableExpression) {
+	/**
+	* Creates a new InlineValueEvaluatableExpression literal.
+	*/
+	function create(range, expression) {
+		return {
+			range,
+			expression
+		};
+	}
+	InlineValueEvaluatableExpression.create = create;
+	function is(value) {
+		const candidate = value;
+		return candidate !== void 0 && candidate !== null && Range$7.is(candidate.range) && (Is.string(candidate.expression) || candidate.expression === void 0);
+	}
+	InlineValueEvaluatableExpression.is = is;
+})(InlineValueEvaluatableExpression || (InlineValueEvaluatableExpression = {}));
+/**
+* The InlineValueContext namespace provides helper functions to work with
+* {@link InlineValueContext} literals.
+*
+* @since 3.17.0
+*/
+var InlineValueContext;
+(function(InlineValueContext) {
+	/**
+	* Creates a new InlineValueContext literal.
+	*/
+	function create(frameId, stoppedLocation) {
+		return {
+			frameId,
+			stoppedLocation
+		};
+	}
+	InlineValueContext.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link InlineValueContext} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Range$7.is(value.stoppedLocation);
+	}
+	InlineValueContext.is = is;
+})(InlineValueContext || (InlineValueContext = {}));
+/**
+* Inlay hint kinds.
+*
+* @since 3.17.0
+*/
+var InlayHintKind;
+(function(InlayHintKind) {
+	/**
+	* An inlay hint that for a type annotation.
+	*/
+	InlayHintKind.Type = 1;
+	/**
+	* An inlay hint that is for a parameter.
+	*/
+	InlayHintKind.Parameter = 2;
+	function is(value) {
+		return value === 1 || value === 2;
+	}
+	InlayHintKind.is = is;
+})(InlayHintKind || (InlayHintKind = {}));
+var InlayHintLabelPart;
+(function(InlayHintLabelPart) {
+	function create(value) {
+		return { value };
+	}
+	InlayHintLabelPart.create = create;
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && (candidate.tooltip === void 0 || Is.string(candidate.tooltip) || MarkupContent.is(candidate.tooltip)) && (candidate.location === void 0 || Location$1.is(candidate.location)) && (candidate.command === void 0 || Command.is(candidate.command));
+	}
+	InlayHintLabelPart.is = is;
+})(InlayHintLabelPart || (InlayHintLabelPart = {}));
+var InlayHint;
+(function(InlayHint) {
+	function create(position, label, kind) {
+		const result = {
+			position,
+			label
+		};
+		if (kind !== void 0) result.kind = kind;
+		return result;
+	}
+	InlayHint.create = create;
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Position$7.is(candidate.position) && (Is.string(candidate.label) || Is.typedArray(candidate.label, InlayHintLabelPart.is)) && (candidate.kind === void 0 || InlayHintKind.is(candidate.kind)) && candidate.textEdits === void 0 || Is.typedArray(candidate.textEdits, TextEdit$4.is) && (candidate.tooltip === void 0 || Is.string(candidate.tooltip) || MarkupContent.is(candidate.tooltip)) && (candidate.paddingLeft === void 0 || Is.boolean(candidate.paddingLeft)) && (candidate.paddingRight === void 0 || Is.boolean(candidate.paddingRight));
+	}
+	InlayHint.is = is;
+})(InlayHint || (InlayHint = {}));
+var StringValue;
+(function(StringValue) {
+	function createSnippet(value) {
+		return {
+			kind: "snippet",
+			value
+		};
+	}
+	StringValue.createSnippet = createSnippet;
+	function isSnippet(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && candidate.kind === "snippet" && Is.string(candidate.value);
+	}
+	StringValue.isSnippet = isSnippet;
+})(StringValue || (StringValue = {}));
+var InlineCompletionItem;
+(function(InlineCompletionItem) {
+	function create(insertText, filterText, range, command) {
+		return {
+			insertText,
+			filterText,
+			range,
+			command
+		};
+	}
+	InlineCompletionItem.create = create;
+})(InlineCompletionItem || (InlineCompletionItem = {}));
+var InlineCompletionList;
+(function(InlineCompletionList) {
+	function create(items) {
+		return { items };
+	}
+	InlineCompletionList.create = create;
+})(InlineCompletionList || (InlineCompletionList = {}));
+/**
+* Describes how an {@link InlineCompletionItemProvider inline completion provider} was triggered.
+*
+* @since 3.18.0
+*/
+var InlineCompletionTriggerKind;
+(function(InlineCompletionTriggerKind) {
+	/**
+	* Completion was triggered explicitly by a user gesture.
+	*/
+	InlineCompletionTriggerKind.Invoked = 1;
+	/**
+	* Completion was triggered automatically while editing.
+	*/
+	InlineCompletionTriggerKind.Automatic = 2;
+})(InlineCompletionTriggerKind || (InlineCompletionTriggerKind = {}));
+var SelectedCompletionInfo;
+(function(SelectedCompletionInfo) {
+	function create(range, text) {
+		return {
+			range,
+			text
+		};
+	}
+	SelectedCompletionInfo.create = create;
+})(SelectedCompletionInfo || (SelectedCompletionInfo = {}));
+var InlineCompletionContext;
+(function(InlineCompletionContext) {
+	function create(triggerKind, selectedCompletionInfo) {
+		return {
+			triggerKind,
+			selectedCompletionInfo
+		};
+	}
+	InlineCompletionContext.create = create;
+})(InlineCompletionContext || (InlineCompletionContext = {}));
+var WorkspaceFolder$1;
+(function(WorkspaceFolder) {
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && URI.is(candidate.uri) && Is.string(candidate.name);
+	}
+	WorkspaceFolder.is = is;
+})(WorkspaceFolder$1 || (WorkspaceFolder$1 = {}));
+/**
+* @deprecated Use the text document from the new vscode-languageserver-textdocument package.
+*/
+var TextDocument;
+(function(TextDocument) {
+	/**
+	* Creates a new ITextDocument literal from the given uri and content.
+	* @param uri The document's uri.
+	* @param languageId The document's language Id.
+	* @param version The document's version.
+	* @param content The document's content.
+	*/
+	function create(uri, languageId, version, content) {
+		return new FullTextDocument(uri, languageId, version, content);
+	}
+	TextDocument.create = create;
+	/**
+	* Checks whether the given literal conforms to the {@link ITextDocument} interface.
+	*/
+	function is(value) {
+		const candidate = value;
+		return Is.objectLiteral(candidate) && Is.string(candidate.uri) && (Is.undefined(candidate.languageId) || Is.string(candidate.languageId)) && Is.uinteger(candidate.lineCount) && Is.func(candidate.getText) && Is.func(candidate.positionAt) && Is.func(candidate.offsetAt) ? true : false;
+	}
+	TextDocument.is = is;
+	function applyEdits(document, edits) {
+		let text = document.getText();
+		const sortedEdits = mergeSort(edits, (a, b) => {
+			const diff = a.range.start.line - b.range.start.line;
+			if (diff === 0) return a.range.start.character - b.range.start.character;
+			return diff;
+		});
+		let lastModifiedOffset = text.length;
+		for (let i = sortedEdits.length - 1; i >= 0; i--) {
+			const e = sortedEdits[i];
+			const startOffset = document.offsetAt(e.range.start);
+			const endOffset = document.offsetAt(e.range.end);
+			if (endOffset <= lastModifiedOffset) text = text.substring(0, startOffset) + e.newText + text.substring(endOffset, text.length);
+			else throw new Error("Overlapping edit");
+			lastModifiedOffset = startOffset;
+		}
+		return text;
+	}
+	TextDocument.applyEdits = applyEdits;
+	function mergeSort(data, compare) {
+		if (data.length <= 1) return data;
+		const p = data.length / 2 | 0;
+		const left = data.slice(0, p);
+		const right = data.slice(p);
+		mergeSort(left, compare);
+		mergeSort(right, compare);
+		let leftIdx = 0;
+		let rightIdx = 0;
+		let i = 0;
+		while (leftIdx < left.length && rightIdx < right.length) if (compare(left[leftIdx], right[rightIdx]) <= 0) data[i++] = left[leftIdx++];
+		else data[i++] = right[rightIdx++];
+		while (leftIdx < left.length) data[i++] = left[leftIdx++];
+		while (rightIdx < right.length) data[i++] = right[rightIdx++];
+		return data;
+	}
+})(TextDocument || (TextDocument = {}));
+/**
+* @deprecated Use the text document from the new vscode-languageserver-textdocument package.
+*/
+var FullTextDocument = class {
+	constructor(uri, languageId, version, content) {
+		this._uri = uri;
+		this._languageId = languageId;
+		this._version = version;
+		this._content = content;
+		this._lineOffsets = void 0;
+	}
+	get uri() {
+		return this._uri;
+	}
+	get languageId() {
+		return this._languageId;
+	}
+	get version() {
+		return this._version;
+	}
+	getText(range) {
+		if (range) {
+			const start = this.offsetAt(range.start);
+			const end = this.offsetAt(range.end);
+			return this._content.substring(start, end);
+		}
+		return this._content;
+	}
+	update(event, version) {
+		this._content = event.text;
+		this._version = version;
+		this._lineOffsets = void 0;
+	}
+	getLineOffsets() {
+		if (this._lineOffsets === void 0) {
+			const lineOffsets = [];
+			const text = this._content;
+			let isLineStart = true;
+			for (let i = 0; i < text.length; i++) {
+				if (isLineStart) {
+					lineOffsets.push(i);
+					isLineStart = false;
+				}
+				const ch = text.charAt(i);
+				isLineStart = ch === "\r" || ch === "\n";
+				if (ch === "\r" && i + 1 < text.length && text.charAt(i + 1) === "\n") i++;
+			}
+			if (isLineStart && text.length > 0) lineOffsets.push(text.length);
+			this._lineOffsets = lineOffsets;
+		}
+		return this._lineOffsets;
+	}
+	positionAt(offset) {
+		offset = Math.max(Math.min(offset, this._content.length), 0);
+		const lineOffsets = this.getLineOffsets();
+		let low = 0, high = lineOffsets.length;
+		if (high === 0) return Position$7.create(0, offset);
+		while (low < high) {
+			const mid = Math.floor((low + high) / 2);
+			if (lineOffsets[mid] > offset) high = mid;
+			else low = mid + 1;
+		}
+		const line = low - 1;
+		return Position$7.create(line, offset - lineOffsets[line]);
+	}
+	offsetAt(position) {
+		const lineOffsets = this.getLineOffsets();
+		if (position.line >= lineOffsets.length) return this._content.length;
+		else if (position.line < 0) return 0;
+		const lineOffset = lineOffsets[position.line];
+		const nextLineOffset = position.line + 1 < lineOffsets.length ? lineOffsets[position.line + 1] : this._content.length;
+		return Math.max(Math.min(lineOffset + position.character, nextLineOffset), lineOffset);
+	}
+	get lineCount() {
+		return this.getLineOffsets().length;
+	}
+};
+var Is;
+(function(Is) {
+	const toString = Object.prototype.toString;
+	function defined(value) {
+		return typeof value !== "undefined";
+	}
+	Is.defined = defined;
+	function undefined(value) {
+		return typeof value === "undefined";
+	}
+	Is.undefined = undefined;
+	function boolean(value) {
+		return value === true || value === false;
+	}
+	Is.boolean = boolean;
+	function string(value) {
+		return toString.call(value) === "[object String]";
+	}
+	Is.string = string;
+	function number(value) {
+		return toString.call(value) === "[object Number]";
+	}
+	Is.number = number;
+	function numberRange(value, min, max) {
+		return toString.call(value) === "[object Number]" && min <= value && value <= max;
+	}
+	Is.numberRange = numberRange;
+	function integer(value) {
+		return toString.call(value) === "[object Number]" && -2147483648 <= value && value <= 2147483647;
+	}
+	Is.integer = integer;
+	function uinteger(value) {
+		return toString.call(value) === "[object Number]" && 0 <= value && value <= 2147483647;
+	}
+	Is.uinteger = uinteger;
+	function func(value) {
+		return toString.call(value) === "[object Function]";
+	}
+	Is.func = func;
+	function objectLiteral(value) {
+		return value !== null && typeof value === "object";
+	}
+	Is.objectLiteral = objectLiteral;
+	function typedArray(value, check) {
+		return Array.isArray(value) && value.every(check);
+	}
+	Is.typedArray = typedArray;
+})(Is || (Is = {}));
 // servers/html/node_modules/vscode-html-languageservice/lib/esm/htmlLanguageTypes.js
-init_main();
 var TokenType$1;
 (function(TokenType) {
 	TokenType[TokenType["StartCommentTag"] = 0] = "StartCommentTag";
@@ -64492,8 +69097,8 @@ var legacy_beautify_css;
 				start_block_pattern = typeof start_block_pattern === "string" ? start_block_pattern : start_block_pattern.source;
 				end_block_pattern = typeof end_block_pattern === "string" ? end_block_pattern : end_block_pattern.source;
 				this.__directives_block_pattern = new RegExp(start_block_pattern + /\s*beautify(\s+\w+[:]\w+)+\s*/.source + end_block_pattern, "g");
-				this.__directive_pattern = / (\w+)[:](\w+)/g;
-				this.__directives_end_ignore_pattern = new RegExp(start_block_pattern + /\sbeautify\signore:end\s/.source + end_block_pattern, "g");
+				this.__directive_pattern = /\s+(\w+)[:](\w+)/g;
+				this.__directives_end_ignore_pattern = new RegExp(start_block_pattern + /\s*beautify\s+ignore:end\s*/.source + end_block_pattern, "g");
 			}
 			Directives.prototype.get_directives = function(text) {
 				if (!text.match(this.__directives_block_pattern)) return null;
@@ -65623,8 +70228,8 @@ var legacy_beautify_html;
 				start_block_pattern = typeof start_block_pattern === "string" ? start_block_pattern : start_block_pattern.source;
 				end_block_pattern = typeof end_block_pattern === "string" ? end_block_pattern : end_block_pattern.source;
 				this.__directives_block_pattern = new RegExp(start_block_pattern + /\s*beautify(\s+\w+[:]\w+)+\s*/.source + end_block_pattern, "g");
-				this.__directive_pattern = / (\w+)[:](\w+)/g;
-				this.__directives_end_ignore_pattern = new RegExp(start_block_pattern + /\sbeautify\signore:end\s/.source + end_block_pattern, "g");
+				this.__directive_pattern = /\s+(\w+)[:](\w+)/g;
+				this.__directives_end_ignore_pattern = new RegExp(start_block_pattern + /\s*beautify\s+ignore:end\s*/.source + end_block_pattern, "g");
 			}
 			Directives.prototype.get_directives = function(text) {
 				if (!text.match(this.__directives_block_pattern)) return null;
@@ -71638,6 +76243,20 @@ const htmlData = {
 					"description": {
 						"kind": "markdown",
 						"value": "A Boolean attribute:\xA0if specified, the audio will automatically begin playback as soon as it can do so, without waiting for the entire audio file to finish downloading.\n\n**Note**: Sites that automatically play audio (or videos with an audio track) can be an unpleasant experience for users, so should be avoided when possible. If you must offer autoplay functionality, you should make it opt-in (requiring a user to specifically enable it). However, this can be useful when creating media elements whose source will be set at a later time, under user control."
+					},
+					"browsers": [
+						"C3",
+						"CA18",
+						"E12",
+						"FF3.5",
+						"FFA4",
+						"S3.1",
+						"SM10"
+					],
+					"status": {
+						"baseline": "high",
+						"baseline_low_date": "2016-09-13",
+						"baseline_high_date": "2019-03-13"
 					}
 				},
 				{ "name": "mediagroup" },
@@ -74066,6 +78685,7 @@ const htmlData = {
 					},
 					"browsers": [
 						"C1",
+						"CA142",
 						"E12",
 						"FF1",
 						"FFA4",
@@ -75668,8 +80288,9 @@ const htmlData = {
 				"SM17"
 			],
 			"status": {
-				"baseline": "low",
-				"baseline_low_date": "2023-10-13"
+				"baseline": "high",
+				"baseline_low_date": "2023-10-13",
+				"baseline_high_date": "2026-04-13"
 			}
 		},
 		{
@@ -78280,7 +82901,7 @@ function getEmbeddedDocument(document, contents, languageId, ignoreAttributeValu
 	}
 	result = substituteWithWhitespace(result, currentPos, oldContent.length, oldContent, lastSuffix, "");
 	if (isModule) result += "\nexport {};";
-	return TextDocument.create(uri, languageId, document.version, result);
+	return TextDocument$1.create(uri, languageId, document.version, result);
 }
 function getPrefix(c) {
 	if (c.attributeValue) switch (c.languageId) {
@@ -78657,7 +83278,7 @@ function getLanguageServiceHost(scriptKind) {
 		moduleResolution: typescript.ModuleResolutionKind.Classic,
 		experimentalDecorators: false
 	};
-	let currentTextDocument = TextDocument.create("init", "javascript", 1, "");
+	let currentTextDocument = TextDocument$1.create("init", "javascript", 1, "");
 	const jsLanguageService = Promise.resolve().then(() => (init_javascriptLibs(), javascriptLibs_exports)).then((libs) => {
 		return {
 			service: typescript.createLanguageService({
@@ -78920,7 +83541,7 @@ function getJavaScriptMode(documentRegions, languageId, workspace) {
 					if (!content) return;
 					return {
 						uri: libUri,
-						range: convertRange(TextDocument.create(libUri, languageId, 1, content), d.textSpan)
+						range: convertRange(TextDocument$1.create(libUri, languageId, 1, content), d.textSpan)
 					};
 				}
 			}))).filter((d) => !!d);
@@ -79288,12 +83909,12 @@ async function format(languageModes, document, formatRange, formattingOptions, s
 	if (i === allRanges.length) return result;
 	formatRange = import_api.Range.create(startPos, formatRange.end);
 	const htmlEdits = await languageModes.getMode("html").format(document, formatRange, formattingOptions, settings);
-	let htmlFormattedContent = TextDocument.applyEdits(document, htmlEdits);
+	let htmlFormattedContent = TextDocument$1.applyEdits(document, htmlEdits);
 	if (formattingOptions.insertFinalNewline && endOffset === content.length && !htmlFormattedContent.endsWith("\n")) {
 		htmlFormattedContent = htmlFormattedContent + "\n";
 		htmlEdits.push(import_api.TextEdit.insert(endPos, "\n"));
 	}
-	const newDocument = TextDocument.create(document.uri + ".tmp", document.languageId, document.version, htmlFormattedContent);
+	const newDocument = TextDocument$1.create(document.uri + ".tmp", document.languageId, document.version, htmlFormattedContent);
 	try {
 		const afterFormatRangeLength = document.getText().length - document.offsetAt(formatRange.end);
 		const newFormatRange = import_api.Range.create(formatRange.start, newDocument.positionAt(htmlFormattedContent.length - afterFormatRangeLength));
@@ -79310,7 +83931,7 @@ async function format(languageModes, document, formatRange, formattingOptions, s
 			pushAll(result, htmlEdits);
 			return result;
 		}
-		const resultContent = TextDocument.applyEdits(newDocument, embeddedEdits);
+		const resultContent = TextDocument$1.applyEdits(newDocument, embeddedEdits);
 		const resultReplaceText = resultContent.substring(document.offsetAt(formatRange.start), resultContent.length - afterFormatRangeLength);
 		result.push(import_api.TextEdit.replace(formatRange, resultReplaceText));
 		return result;
@@ -79694,7 +84315,7 @@ let SemanticTokenLegendRequest;
 	_SemanticTokenLegendRequest.type = new import_api.RequestType0("html/semanticTokenLegend");
 })(SemanticTokenLegendRequest || (SemanticTokenLegendRequest = {}));
 function startServer(connection, runtime) {
-	const documents = new import_api.TextDocuments(TextDocument);
+	const documents = new import_api.TextDocuments(TextDocument$1);
 	documents.listen(connection);
 	let workspaceFolders = [];
 	let languageModes;
@@ -79967,7 +84588,7 @@ function startServer(connection, runtime) {
 			};
 			const edits = await format(languageModes, document, range ?? getFullRange(document), options, settings, enabledModes);
 			if (edits.length > formatterMaxNumberOfEdits) {
-				const newText = TextDocument.applyEdits(document, edits);
+				const newText = TextDocument$1.applyEdits(document, edits);
 				return [import_api.TextEdit.replace(getFullRange(document), newText)];
 			}
 			return edits;

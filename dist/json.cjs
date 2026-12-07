@@ -2160,11 +2160,11 @@ var require_connection$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this
 				} catch (error) {
 					logger.error(`Processing message queue failed: ${error.toString()}`);
 				} finally {
-					if (result instanceof Promise) result.then(() => {
+					if (result instanceof Promise) result.then(() => {}).catch((error) => {
+						logger.error(`Processing message queue failed: ${error.toString()}`);
+					}).finally(() => {
 						inFlight--;
 						triggerMessageQueue();
-					}).catch((error) => {
-						logger.error(`Processing message queue failed: ${error.toString()}`);
 					});
 					else inFlight--;
 					triggerMessageQueue();
@@ -2387,7 +2387,8 @@ var require_connection$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this
 					else if (message.result) data = `Result: ${stringifyTrace(message.result)}`;
 					else if (message.error === void 0) data = "No result returned.";
 				}
-				tracer.log(`Sending response '${method} - (${message.id})'. Processing request took ${Date.now() - startTime}ms`, data);
+				const error = message.error ? ` Request failed: ${message.error.message} (${message.error.code}).` : "";
+				tracer.log(`Sending response '${method} - (${message.id})'. Processing request took ${Date.now() - startTime}ms.${error}`, data);
 			} else logLSPMessage("send-response", message);
 		}
 		function traceReceivedRequest(message) {
@@ -2654,7 +2655,6 @@ var require_connection$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this
 						responsePromises.delete(id);
 						responsePromise.reject(new messages_1.ResponseError(messages_1.ErrorCodes.MessageWriteError, error.message ? error.message : "Unknown reason"));
 						logger.error(`Sending request failed.`);
-						throw error;
 					}
 				});
 			},
@@ -3418,7 +3418,7 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Is.string(candidate.label) && (Is.undefined(candidate.textEdit) || TextEdit$1.is(candidate)) && (Is.undefined(candidate.additionalTextEdits) || Is.typedArray(candidate.additionalTextEdits, TextEdit$1.is));
+			return Is.objectLiteral(candidate) && Is.string(candidate.label) && (Is.undefined(candidate.textEdit) || TextEdit$1.is(candidate.textEdit)) && (Is.undefined(candidate.additionalTextEdits) || Is.typedArray(candidate.additionalTextEdits, TextEdit$1.is));
 		}
 		ColorPresentation.is = is;
 	})(ColorPresentation || (ColorPresentation = {}));
@@ -3457,7 +3457,7 @@ var init_main = __esmMin((() => {
 		*/
 		function is(value) {
 			const candidate = value;
-			return Is.objectLiteral(candidate) && Is.uinteger(candidate.startLine) && Is.uinteger(candidate.startLine) && (Is.undefined(candidate.startCharacter) || Is.uinteger(candidate.startCharacter)) && (Is.undefined(candidate.endCharacter) || Is.uinteger(candidate.endCharacter)) && (Is.undefined(candidate.kind) || Is.string(candidate.kind));
+			return Is.objectLiteral(candidate) && Is.uinteger(candidate.startLine) && Is.uinteger(candidate.endLine) && (Is.undefined(candidate.startCharacter) || Is.uinteger(candidate.startCharacter)) && (Is.undefined(candidate.endCharacter) || Is.uinteger(candidate.endCharacter)) && (Is.undefined(candidate.kind) || Is.string(candidate.kind));
 		}
 		FoldingRange.is = is;
 	})(FoldingRange || (FoldingRange = {}));
@@ -7769,130 +7769,23 @@ var require_api$1 = /* @__PURE__ */ __commonJSMin(((exports, module, this$8) => 
 		LSPErrorCodes.lspReservedErrorRangeEnd = -32800;
 	})(LSPErrorCodes || (exports.LSPErrorCodes = LSPErrorCodes = {}));
 }));
-// servers/json/node_modules/vscode-languageserver/lib/common/utils/uuid.js
-var require_uuid = /* @__PURE__ */ __commonJSMin(((exports) => {
-	Object.defineProperty(exports, "__esModule", { value: true });
-	exports.empty = void 0;
-	exports.v4 = v4;
-	exports.isUUID = isUUID;
-	exports.parse = parse;
-	exports.generateUuid = generateUuid;
-	var ValueUUID = class {
-		_value;
-		constructor(_value) {
-			this._value = _value;
-		}
-		asHex() {
-			return this._value;
-		}
-		equals(other) {
-			return this.asHex() === other.asHex();
-		}
-	};
-	var V4UUID = class V4UUID extends ValueUUID {
-		static _chars = [
-			"0",
-			"1",
-			"2",
-			"3",
-			"4",
-			"5",
-			"6",
-			"6",
-			"7",
-			"8",
-			"9",
-			"a",
-			"b",
-			"c",
-			"d",
-			"e",
-			"f"
-		];
-		static _timeHighBits = [
-			"8",
-			"9",
-			"a",
-			"b"
-		];
-		static _oneOf(array) {
-			return array[Math.floor(array.length * Math.random())];
-		}
-		static _randomHex() {
-			return V4UUID._oneOf(V4UUID._chars);
-		}
-		constructor() {
-			super([
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				"-",
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				"-",
-				"4",
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				"-",
-				V4UUID._oneOf(V4UUID._timeHighBits),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				"-",
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex(),
-				V4UUID._randomHex()
-			].join(""));
-		}
-	};
-	/**
-	* An empty UUID that contains only zeros.
-	*/
-	exports.empty = new ValueUUID("00000000-0000-0000-0000-000000000000");
-	function v4() {
-		return new V4UUID();
-	}
-	const _UUIDPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-	function isUUID(value) {
-		return _UUIDPattern.test(value);
-	}
-	/**
-	* Parses a UUID that is of the format xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.
-	* @param value A uuid string.
-	*/
-	function parse(value) {
-		if (!isUUID(value)) throw new Error("invalid uuid");
-		return new ValueUUID(value);
-	}
-	function generateUuid() {
-		return v4().asHex();
-	}
-}));
 // servers/json/node_modules/vscode-languageserver/lib/common/progress.js
 var require_progress = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
-	exports.ProgressFeature = void 0;
+	exports.ProgressFeature = exports.WorkDoneProgressReporter = void 0;
 	exports.attachWorkDone = attachWorkDone;
 	exports.attachPartialResult = attachPartialResult;
 	const vscode_languageserver_protocol_1 = require_api$1();
-	const uuid_1 = require_uuid();
+	var WorkDoneProgressReporter;
+	(function(WorkDoneProgressReporter) {
+		/**
+		* Tests whether the given work done progress reporter discards progress.
+		*/
+		function isNullInstance(reporter) {
+			return reporter instanceof NullProgressReporter;
+		}
+		WorkDoneProgressReporter.isNullInstance = isNullInstance;
+	})(WorkDoneProgressReporter || (exports.WorkDoneProgressReporter = WorkDoneProgressReporter = {}));
 	var WorkDoneProgressReporterImpl = class WorkDoneProgressReporterImpl {
 		_connection;
 		_token;
@@ -7993,7 +7886,7 @@ var require_progress = /* @__PURE__ */ __commonJSMin(((exports) => {
 			}
 			createWorkDoneProgress() {
 				if (this._progressSupported) {
-					const token = (0, uuid_1.generateUuid)();
+					const token = (0, vscode_languageserver_protocol_1.RAL)().crypto.randomUUID();
 					return this.connection.sendRequest(vscode_languageserver_protocol_1.WorkDoneProgressCreateRequest.type, { token }).then(() => {
 						return new WorkDoneProgressServerReporterImpl(this.connection, token);
 					});
@@ -8354,6 +8247,7 @@ var require_semanticTokens = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		previousResult(id) {
 			if (this.id === id) this._prevData = this.getFinalDataDelta();
+			else this._prevData = void 0;
 			this.initialize();
 		}
 		build() {
@@ -8953,6 +8847,11 @@ var require_notebook = /* @__PURE__ */ __commonJSMin(((exports) => {
 						text.push(cellTextDocument.document.uri);
 					}
 				}
+				const removed = [];
+				for (const close of closed) {
+					removed.push(this.getNotebookCell(close));
+					this.notebookCellMap.delete(close);
+				}
 				this.updateCellMap(notebookDocument);
 				const changeEvent = { notebookDocument };
 				if (metadataChanged) changeEvent.metadata = {
@@ -8961,8 +8860,6 @@ var require_notebook = /* @__PURE__ */ __commonJSMin(((exports) => {
 				};
 				const added = [];
 				for (const open of opened) added.push(this.getNotebookCell(open));
-				const removed = [];
-				for (const close of closed) removed.push(this.getNotebookCell(close));
 				const textContent = [];
 				for (const change of text) textContent.push(this.getNotebookCell(change));
 				if (added.length > 0 || removed.length > 0 || data.length > 0 || textContent.length > 0) changeEvent.cells = {
@@ -9115,7 +9012,6 @@ var require_server = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) =>
 	exports.createConnection = createConnection;
 	const vscode_languageserver_protocol_1 = require_api$1();
 	const Is = __importStar(require_is$2());
-	const UUID = __importStar(require_uuid());
 	const progress_1 = require_progress();
 	const configuration_1 = require_configuration();
 	const workspaceFolder_1 = require_workspaceFolder();
@@ -9266,7 +9162,7 @@ var require_server = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) =>
 		add(type, registerOptions) {
 			const method = Is.string(type) ? type : type.method;
 			if (this._registered.has(method)) throw new Error(`${method} is already added to this registration`);
-			const id = UUID.generateUuid();
+			const id = (0, vscode_languageserver_protocol_1.RAL)().crypto.randomUUID();
 			this._registrations.push({
 				id,
 				method,
@@ -9342,7 +9238,7 @@ var require_server = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) =>
 		}
 		registerSingle1(unregistration, type, registerOptions) {
 			const method = Is.string(type) ? type : type.method;
-			const id = UUID.generateUuid();
+			const id = (0, vscode_languageserver_protocol_1.RAL)().crypto.randomUUID();
 			const params = { registrations: [{
 				id,
 				method,
@@ -9362,7 +9258,7 @@ var require_server = /* @__PURE__ */ __commonJSMin(((exports, module, this$6) =>
 		}
 		registerSingle2(type, registerOptions) {
 			const method = Is.string(type) ? type : type.method;
-			const id = UUID.generateUuid();
+			const id = (0, vscode_languageserver_protocol_1.RAL)().crypto.randomUUID();
 			const params = { registrations: [{
 				id,
 				method,
@@ -9934,7 +9830,6 @@ var require_files = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => 
 	* @param tracer the tracer to use
 	*/
 	function resolveGlobalNodePath(tracer) {
-		let npmCommand = "npm";
 		const env = Object.create(null);
 		Object.keys(process.env).forEach((key) => env[key] = process.env[key]);
 		env["NO_UPDATE_NOTIFIER"] = "true";
@@ -9942,18 +9837,15 @@ var require_files = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => 
 			encoding: "utf8",
 			env
 		};
-		if (isWindows()) {
-			npmCommand = "npm.cmd";
-			options.shell = true;
-		}
+		if (isWindows()) options.shell = true;
 		const handler = () => {};
 		try {
 			process.on("SIGPIPE", handler);
-			const stdout = (0, child_process_1.spawnSync)(npmCommand, [
+			const stdout = (isWindows() ? (0, child_process_1.spawnSync)("npm.cmd config get prefix", options) : (0, child_process_1.spawnSync)("npm", [
 				"config",
 				"get",
 				"prefix"
-			], options).stdout;
+			], options)).stdout;
 			if (!stdout) {
 				if (tracer) tracer(`'npm config get prefix' didn't return a value.`);
 				return;
@@ -9972,16 +9864,12 @@ var require_files = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => 
 		}
 	}
 	function resolveGlobalYarnPath(tracer) {
-		let yarnCommand = "yarn";
 		const options = { encoding: "utf8" };
-		if (isWindows()) {
-			yarnCommand = "yarn.cmd";
-			options.shell = true;
-		}
+		if (isWindows()) options.shell = true;
 		const handler = () => {};
 		try {
 			process.on("SIGPIPE", handler);
-			const results = (0, child_process_1.spawnSync)(yarnCommand, [
+			const results = isWindows() ? (0, child_process_1.spawnSync)("yarn.cmd global dir --json", options) : (0, child_process_1.spawnSync)("yarn", [
 				"global",
 				"dir",
 				"--json"
@@ -10038,6 +9926,7 @@ var require_files = /* @__PURE__ */ __commonJSMin(((exports, module, this$5) => 
 var require_ril = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	const util_1 = require("util");
+	const crypto_1 = require("crypto");
 	const api_1 = require_api$2();
 	var MessageBuffer = class MessageBuffer extends api_1.AbstractMessageBuffer {
 		static emptyBuffer = Buffer.allocUnsafe(0);
@@ -10056,7 +9945,7 @@ var require_ril = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		asNative(buffer, length) {
 			if (length === void 0) return buffer instanceof Buffer ? buffer : Buffer.from(buffer);
-			else return buffer instanceof Buffer ? buffer.slice(0, length) : Buffer.from(buffer, 0, length);
+			else return buffer instanceof Buffer ? buffer.slice(0, length) : Buffer.from(buffer.subarray(0, length));
 		}
 		allocNative(length) {
 			return Buffer.allocUnsafe(length);
@@ -10116,6 +10005,7 @@ var require_ril = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	};
 	const _ril = Object.freeze({
+		crypto: Object.freeze({ randomUUID: () => (0, crypto_1.randomUUID)() }),
 		messageBuffer: Object.freeze({ create: (encoding) => new MessageBuffer(encoding) }),
 		applicationJson: Object.freeze({
 			encoder: Object.freeze({
@@ -10261,7 +10151,7 @@ var require_main$4 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) =>
 			this.errorCount = 0;
 			const eventEmitter = this.process;
 			eventEmitter.on("error", (error) => this.fireError(error));
-			eventEmitter.on("close", () => this.fireClose);
+			eventEmitter.on("close", () => this.fireClose());
 		}
 		write(msg) {
 			try {
@@ -10289,7 +10179,7 @@ var require_main$4 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) =>
 		constructor(port) {
 			super();
 			this.onData = new api_1.Emitter();
-			port.on("close", () => this.fireClose);
+			port.on("close", () => this.fireClose());
 			port.on("error", (error) => this.fireError(error));
 			port.on("message", (message) => {
 				this.onData.fire(message);
@@ -10382,9 +10272,14 @@ var require_main$4 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) =>
 			server.on("error", reject);
 			server.listen(pipeName, () => {
 				server.removeListener("error", reject);
-				resolve({ onConnected: () => {
-					return connected;
-				} });
+				resolve({
+					onConnected: () => {
+						return connected;
+					},
+					close: () => {
+						server.close();
+					}
+				});
 			});
 		});
 	}
@@ -10405,9 +10300,21 @@ var require_main$4 = /* @__PURE__ */ __commonJSMin(((exports, module, this$4) =>
 			server.on("error", reject);
 			server.listen(port, "127.0.0.1", () => {
 				server.removeListener("error", reject);
-				resolve({ onConnected: () => {
-					return connected;
-				} });
+				const address = server.address();
+				if (address === null || typeof address === "string") {
+					reject(/* @__PURE__ */ new Error(`Unexpected server address: ${address}`));
+					return;
+				}
+				const boundPort = address.port;
+				resolve({
+					port: () => boundPort,
+					onConnected: () => {
+						return connected;
+					},
+					close: () => {
+						server.close();
+					}
+				});
 			});
 		});
 	}
@@ -10479,12 +10386,19 @@ var require_api = /* @__PURE__ */ __commonJSMin(((exports, module, this$2) => {
 		for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 	};
 	Object.defineProperty(exports, "__esModule", { value: true });
-	exports.ProposedFeatures = exports.NotebookDocuments = exports.TextDocuments = exports.SemanticTokensBuilder = void 0;
+	exports.ProposedFeatures = exports.NotebookDocuments = exports.TextDocuments = exports.SemanticTokensBuilder = exports.WorkDoneProgressReporter = void 0;
 	const semanticTokens_1 = require_semanticTokens();
 	Object.defineProperty(exports, "SemanticTokensBuilder", {
 		enumerable: true,
 		get: function() {
 			return semanticTokens_1.SemanticTokensBuilder;
+		}
+	});
+	const progress_1 = require_progress();
+	Object.defineProperty(exports, "WorkDoneProgressReporter", {
+		enumerable: true,
+		get: function() {
+			return progress_1.WorkDoneProgressReporter;
 		}
 	});
 	__exportStar(require_api$1(), exports);
@@ -10747,6 +10661,9 @@ var import_main = (/* @__PURE__ */ __commonJSMin(((exports, module, this$1) => {
 		};
 		console.warn = function warn(...args) {
 			logger.warn(serialize(args));
+		};
+		console.info = function info(...args) {
+			logger.info(serialize(args));
 		};
 	}
 })))();
@@ -11513,6 +11430,103 @@ function parse$2(text, errors = [], options = ParseOptionsConfigs.DEFAULT) {
 	return currentParent[0];
 }
 /**
+* Parses the given text and returns a tree representation the JSON content. On invalid input, the parser tries to be as fault tolerant as possible, but still return a result.
+*/
+function parseTree$1(text, errors = [], options = ParseOptionsConfigs.DEFAULT) {
+	let currentParent = {
+		type: "array",
+		offset: -1,
+		length: -1,
+		children: [],
+		parent: void 0
+	};
+	function ensurePropertyComplete(endOffset) {
+		if (currentParent.type === "property") {
+			currentParent.length = endOffset - currentParent.offset;
+			currentParent = currentParent.parent;
+		}
+	}
+	function onValue(valueNode) {
+		currentParent.children.push(valueNode);
+		return valueNode;
+	}
+	visit(text, {
+		onObjectBegin: (offset) => {
+			currentParent = onValue({
+				type: "object",
+				offset,
+				length: -1,
+				parent: currentParent,
+				children: []
+			});
+		},
+		onObjectProperty: (name, offset, length) => {
+			currentParent = onValue({
+				type: "property",
+				offset,
+				length: -1,
+				parent: currentParent,
+				children: []
+			});
+			currentParent.children.push({
+				type: "string",
+				value: name,
+				offset,
+				length,
+				parent: currentParent
+			});
+		},
+		onObjectEnd: (offset, length) => {
+			ensurePropertyComplete(offset + length);
+			currentParent.length = offset + length - currentParent.offset;
+			currentParent = currentParent.parent;
+			ensurePropertyComplete(offset + length);
+		},
+		onArrayBegin: (offset) => {
+			currentParent = onValue({
+				type: "array",
+				offset,
+				length: -1,
+				parent: currentParent,
+				children: []
+			});
+		},
+		onArrayEnd: (offset, length) => {
+			currentParent.length = offset + length - currentParent.offset;
+			currentParent = currentParent.parent;
+			ensurePropertyComplete(offset + length);
+		},
+		onLiteralValue: (value, offset, length) => {
+			onValue({
+				type: getNodeType(value),
+				offset,
+				length,
+				parent: currentParent,
+				value
+			});
+			ensurePropertyComplete(offset + length);
+		},
+		onSeparator: (sep, offset) => {
+			if (currentParent.type === "property") {
+				if (sep === ":") currentParent.colonOffset = offset;
+				else if (sep === ",") ensurePropertyComplete(offset);
+			}
+		},
+		onError: (error, offset, length, startLine, startCharacter) => {
+			errors.push({
+				error,
+				offset,
+				length,
+				startLine,
+				startCharacter
+			});
+		}
+	}, options);
+	const result = currentParent.children[0];
+	if (result) delete result.parent;
+	return result;
+}
+/**
 * Gets the JSON path of the given JSON DOM node
 */
 function getNodePath$2(node) {
@@ -11760,6 +11774,18 @@ function visit(text, visitor, options = ParseOptionsConfigs.DEFAULT) {
 	if (_scanner.getToken() !== 17) handleError(9, [], []);
 	return true;
 }
+function getNodeType(value) {
+	switch (typeof value) {
+		case "boolean": return "boolean";
+		case "number": return "number";
+		case "string": return "string";
+		case "object":
+			if (!value) return "null";
+			else if (Array.isArray(value)) return "array";
+			return "object";
+		default: return "null";
+	}
+}
 // servers/json/node_modules/jsonc-parser/lib/esm/main.js
 /**
 * Creates a JSON scanner on the given text.
@@ -11801,6 +11827,10 @@ var SyntaxKind;
 * Therefore, always check the errors list to find out if the input was valid.
 */
 const parse$1 = parse$2;
+/**
+* Parses the given text and returns a tree representation the JSON content. On invalid input, the parser tries to be as fault tolerant as possible, but still return a result.
+*/
+const parseTree = parseTree$1;
 /**
 * Finds the innermost node at the given offset. If includeRightBound is set, also finds nodes that end at the given offset.
 */
@@ -11897,6 +11927,14 @@ function endsWith(haystack, needle) {
 	else if (diff === 0) return haystack === needle;
 	else return false;
 }
+function decodeUriFragment(fragment) {
+	try {
+		return decodeURIComponent(fragment);
+	} catch (error) {
+		if (error instanceof URIError) return fragment;
+		throw error;
+	}
+}
 function extendedRegExp(pattern) {
 	let flags = "";
 	if (startsWith(pattern, "(?i)")) {
@@ -11955,6 +11993,13 @@ var FullTextDocument = class FullTextDocument {
 			const startOffset = this.offsetAt(range.start);
 			const endOffset = this.offsetAt(range.end);
 			this._content = this._content.substring(0, startOffset) + change.text + this._content.substring(endOffset, this._content.length);
+			const insertedEndOffset = startOffset + change.text.length;
+			const crlfAtStart = this._content.charCodeAt(startOffset - 1) === 13 && this._content.charCodeAt(startOffset) === 10;
+			const crlfAtEnd = this._content.charCodeAt(insertedEndOffset - 1) === 13 && this._content.charCodeAt(insertedEndOffset) === 10;
+			if (crlfAtStart || crlfAtEnd) {
+				this._lineOffsets = void 0;
+				continue;
+			}
 			const startLine = Math.max(range.start.line, 0);
 			const endLine = Math.max(range.end.line, 0);
 			let lineOffsets = this._lineOffsets;
@@ -12611,7 +12656,9 @@ const vocabularyKeywords = {
 		"allOf",
 		"anyOf",
 		"oneOf",
-		"not"
+		"not",
+		"unevaluatedItems",
+		"unevaluatedProperties"
 	],
 	"https://json-schema.org/draft/2019-09/vocab/validation": [
 		"type",
@@ -12718,10 +12765,27 @@ const vocabularyKeywords = {
 		"contentSchema"
 	]
 };
+function buildVocabulariesByKeyword() {
+	const byKeyword = /* @__PURE__ */ new Map();
+	for (const [vocabUri, keywords] of Object.entries(vocabularyKeywords)) for (const keyword of keywords) {
+		let definingVocabularies = byKeyword.get(keyword);
+		if (!definingVocabularies) {
+			definingVocabularies = /* @__PURE__ */ new Set();
+			byKeyword.set(keyword, definingVocabularies);
+		}
+		definingVocabularies.add(vocabUri);
+	}
+	return byKeyword;
+}
+const vocabulariesByKeyword = buildVocabulariesByKeyword();
+const coreKeywords = /* @__PURE__ */ new Set([...vocabularyKeywords[CORE_201909], ...vocabularyKeywords[CORE_202012]]);
 function isKeywordEnabled(keyword, activeVocabularies) {
 	if (!activeVocabularies) return true;
-	for (const [vocabUri, keywords] of Object.entries(vocabularyKeywords)) if (keywords.includes(keyword) && activeVocabularies.has(vocabUri)) return true;
-	if (vocabularyKeywords[CORE_201909].includes(keyword) || vocabularyKeywords[CORE_202012].includes(keyword)) return true;
+	if (coreKeywords.has(keyword)) return true;
+	const definingVocabularies = vocabulariesByKeyword.get(keyword);
+	if (definingVocabularies) {
+		for (const vocabUri of definingVocabularies) if (activeVocabularies.has(vocabUri)) return true;
+	}
 	return false;
 }
 function isFormatAssertionEnabled(activeVocabularies, schemaDraft) {
@@ -12903,6 +12967,12 @@ const formats = {
 		pattern: /^((([0-9a-f]{1,4}:){7}([0-9a-f]{1,4}|:))|(([0-9a-f]{1,4}:){6}(:[0-9a-f]{1,4}|((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})|:))|(([0-9a-f]{1,4}:){5}(((:[0-9a-f]{1,4}){1,2})|:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})|:))|(([0-9a-f]{1,4}:){4}(((:[0-9a-f]{1,4}){1,3})|((:[0-9a-f]{1,4})?:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9a-f]{1,4}:){3}(((:[0-9a-f]{1,4}){1,4})|((:[0-9a-f]{1,4}){0,2}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9a-f]{1,4}:){2}(((:[0-9a-f]{1,4}){1,5})|((:[0-9a-f]{1,4}){0,3}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(([0-9a-f]{1,4}:){1}(((:[0-9a-f]{1,4}){1,6})|((:[0-9a-f]{1,4}){0,4}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:))|(:(((:[0-9a-f]{1,4}){1,7})|((:[0-9a-f]{1,4}){0,5}:((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}))|:)))$/i
 	}
 };
+function isValidDate(year, month, day) {
+	let daysInMonth = 31;
+	if (month === 2) daysInMonth = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 29 : 28;
+	else if (month === 4 || month === 6 || month === 9 || month === 11) daysInMonth = 30;
+	return day <= daysInMonth;
+}
 var ASTNodeImpl = class {
 	constructor(parent, offset, length = 0) {
 		this.offset = offset;
@@ -13007,10 +13077,11 @@ const schemaDraftFromId = {
 	"https://json-schema.org/draft/2020-12/schema": SchemaDraft.v2020_12
 };
 var EvaluationContext = class {
-	constructor(schemaDraft, activeVocabularies, explicitSchemaDraft) {
+	constructor(schemaDraft, activeVocabularies, explicitSchemaDraft, schemaDraftOverride) {
 		this.schemaDraft = schemaDraft;
 		this.activeVocabularies = activeVocabularies;
 		this.explicitSchemaDraft = explicitSchemaDraft;
+		this.schemaDraftOverride = schemaDraftOverride;
 	}
 };
 var SchemaCollector = class SchemaCollector {
@@ -13128,7 +13199,7 @@ var JSONDocument = class {
 		if (this.root && schema) {
 			const validationResult = new ValidationResult();
 			const { explicitDraft, effectiveDraft } = resolveDrafts(schema, schemaDraft);
-			const context = new EvaluationContext(effectiveDraft, activeVocabularies, explicitDraft);
+			const context = new EvaluationContext(effectiveDraft, activeVocabularies, explicitDraft, schemaDraft);
 			const schemaStack = [];
 			const schemaRoots = [schema];
 			validate(this.root, schema, validationResult, NoOpSchemaCollector.instance, context, schemaStack, schemaRoots);
@@ -13170,6 +13241,10 @@ function validate(n, schema, validationResult, matchingSchemas, context, schemaS
 	if (!n || !matchingSchemas.include(n)) return;
 	if (n.type === "property") return validate(n.valueNode, schema, validationResult, matchingSchemas, context, schemaStack, schemaRoots);
 	const node = n;
+	if (schemaStack.length > 0 && context.schemaDraftOverride === void 0 && typeof schema.$schema === "string") {
+		const declaredDraft = getSchemaDraftFromId(schema.$schema);
+		if (declaredDraft !== void 0) context = new EvaluationContext(declaredDraft, void 0, declaredDraft);
+	}
 	if (schema.$recursiveRef) {
 		const hasRecursiveAnchor = (s) => s.$recursiveAnchor === true;
 		const isSchemaRoot = (s) => s.$id || s.id || s.$originalId;
@@ -13196,8 +13271,8 @@ function validate(n, schema, validationResult, matchingSchemas, context, schemaS
 	}
 	const enabled = (keyword) => {
 		if (keyword === "dependencies") return context.schemaDraft <= SchemaDraft.v7;
-		if (keywords201909.has(keyword)) return context.schemaDraft >= SchemaDraft.v2019_09;
-		if (keyword === "prefixItems") return context.schemaDraft >= SchemaDraft.v2020_12;
+		if (keywords201909.has(keyword) && context.schemaDraft < SchemaDraft.v2019_09) return false;
+		if (keyword === "prefixItems" && context.schemaDraft < SchemaDraft.v2020_12) return false;
 		if (context.schemaDraft >= SchemaDraft.v2019_09 && context.activeVocabularies) return isKeywordEnabled(keyword, context.activeVocabularies);
 		return true;
 	};
@@ -13222,7 +13297,8 @@ function validate(n, schema, validationResult, matchingSchemas, context, schemaS
 	if (isNewRoot) schemaRoots.pop();
 	function _validateNode() {
 		function matchesType(type) {
-			return node.type === type || type === "integer" && node.type === "number" && node.isInteger;
+			if (type === "integer" && node.type === "number") return node.isInteger || context.schemaDraft >= SchemaDraft.v6 && Number.isInteger(node.value);
+			return node.type === type;
 		}
 		if (Array.isArray(schema.type) && enabled("type")) {
 			if (!schema.type.some(matchesType)) validationResult.problems.push({
@@ -13529,6 +13605,26 @@ function validate(n, schema, validationResult, matchingSchemas, context, schemaS
 			});
 		}
 		if (schema.format && enabled("format") && isFormatAssertionEnabled(context.activeVocabularies, context.explicitSchemaDraft)) switch (schema.format) {
+			case "regex": {
+				let isValidRegex = true;
+				try {
+					new RegExp(node.value, "u");
+				} catch {
+					try {
+						new RegExp(node.value);
+					} catch {
+						isValidRegex = false;
+					}
+				}
+				if (!isValidRegex) validationResult.problems.push({
+					location: {
+						offset: node.offset,
+						length: node.length
+					},
+					message: schema.patternErrorMessage || schema.errorMessage || import_main$2.t("String is not a regular expression.")
+				});
+				break;
+			}
 			case "uri":
 			case "uri-reference":
 				{
@@ -13537,6 +13633,7 @@ function validate(n, schema, validationResult, matchingSchemas, context, schemaS
 					else {
 						const match = /^(([^:/?#]+?):)?(\/\/([^/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?/.exec(node.value);
 						if (!match) errorMessage = import_main$2.t("URI is expected.");
+						else if (/[\\\s]/.test(node.value)) errorMessage = import_main$2.t("URI must not contain backslashes or whitespace.");
 						else if (!match[2] && schema.format === "uri") errorMessage = import_main$2.t("URI with a scheme is expected.");
 					}
 					if (errorMessage) validationResult.problems.push({
@@ -13559,7 +13656,9 @@ function validate(n, schema, validationResult, matchingSchemas, context, schemaS
 			case "ipv4":
 			case "ipv6":
 				const format = formats[schema.format];
-				if (!node.value || !format.pattern.exec(node.value)) validationResult.problems.push({
+				const match = format.pattern.exec(node.value);
+				const hasDate = schema.format === "date" || schema.format === "date-time";
+				if (!match || hasDate && !isValidDate(Number(match[1]), Number(match[2]), Number(match[3]))) validationResult.problems.push({
 					location: {
 						offset: node.offset,
 						length: node.length
@@ -14065,7 +14164,7 @@ function parse(textDocument, config) {
 			} catch (e) {
 				return _error(import_main$2.t("Invalid number format."), ErrorCode.Undefined, node);
 			}
-			node.isInteger = tokenValue.indexOf(".") === -1;
+			node.isInteger = tokenValue.indexOf(".") === -1 && (Number.isInteger(node.value) || !Number.isFinite(node.value));
 		}
 		return _finalize(node, true);
 	}
@@ -14160,16 +14259,11 @@ var JSONCompletion = class {
 		const proposed = /* @__PURE__ */ new Map();
 		const collector = {
 			add: (suggestion) => {
-				let label = suggestion.label;
+				const label = suggestion.label;
 				const existing = proposed.get(label);
 				if (!existing) {
-					label = label.replace(/[\n]/g, "↵");
-					if (label.length > 60) {
-						const shortendedLabel = label.substr(0, 57).trim() + "...";
-						if (!proposed.has(shortendedLabel)) label = shortendedLabel;
-					}
 					suggestion.textEdit = TextEdit$1.replace(overwriteRange, suggestion.insertText);
-					suggestion.label = label;
+					suggestion.label = label.replace(/[\n]/g, "↵");
 					proposed.set(label, suggestion);
 					result.items.push(suggestion);
 				} else {
@@ -14903,18 +14997,23 @@ var JSONHover = class {
 			}
 			if (markdownEnumValueDescription) {
 				if (result.length > 0) result += "\n\n";
-				result += `\`${toMarkdownCodeBlock(enumValue)}\`: ${markdownEnumValueDescription}`;
+				result += `${toMarkdownCodeSpan(enumValue)}: ${markdownEnumValueDescription}`;
 			}
 			return createHover([result]);
 		});
 	}
 };
 function toMarkdown(plain) {
-	if (plain) return plain.trim().replace(/[\\`*_{}[\]()<>#+\-.!]/g, "\\$&").replace(/(^ +)/gm, (_match, g1) => "&nbsp;".repeat(g1.length)).replace(/( {2,})/g, (_match, g1) => " " + "&nbsp;".repeat(g1.length - 1)).replace(/(\t+)/g, (_match, g1) => "&nbsp;".repeat(g1.length * 4)).replace(/\n/g, "\\\n");
+	if (plain) return plain.trim().replace(/[\\`*_{}[\]()<>#+\-.!]/g, "\\$&").replace(/\$/g, "&#36;").replace(/(^ +)/gm, (_match, g1) => "&nbsp;".repeat(g1.length)).replace(/( {2,})/g, (_match, g1) => " " + "&nbsp;".repeat(g1.length - 1)).replace(/(\t+)/g, (_match, g1) => "&nbsp;".repeat(g1.length * 4)).replace(/\n/g, "\\\n");
 }
-function toMarkdownCodeBlock(content) {
-	if (content.indexOf("`") !== -1) return "`` " + content + " ``";
-	return content;
+function toMarkdownCodeSpan(content) {
+	const backtickRuns = content.match(/`+/g);
+	if (backtickRuns) {
+		const fenceLength = backtickRuns.reduce((length, run) => Math.max(length, run.length + 1), 3);
+		const fence = "`".repeat(fenceLength);
+		return `${fence} ${content} ${fence}`;
+	}
+	return `\`${content}\``;
 }
 // servers/json/node_modules/vscode-json-languageservice/lib/esm/services/jsonValidation.js
 var JSONValidation = class {
@@ -15044,7 +15143,7 @@ function hexDigit(charCode) {
 	return 0;
 }
 function colorFromHex(text) {
-	if (text[0] !== "#") return;
+	if (text[0] !== "#" || text.length > 9 || /[^0-9a-f]/i.test(text.substring(1))) return;
 	switch (text.length) {
 		case 4: return {
 			red: hexDigit(text.charCodeAt(1)) * 17 / 255,
@@ -15216,7 +15315,7 @@ var JSONDocumentSymbols = class {
 							range,
 							selectionRange,
 							children,
-							detail: this.getDetail(valueNode)
+							detail: this.getDetail(document, valueNode)
 						};
 						result.push(symbol);
 						toVisit.push({
@@ -15250,9 +15349,10 @@ var JSONDocumentSymbols = class {
 		if (name && name.trim()) return name;
 		return `"${name}"`;
 	}
-	getDetail(node) {
+	getDetail(document, node) {
 		if (!node) return;
-		if (node.type === "boolean" || node.type === "number" || node.type === "null" || node.type === "string") return String(node.value);
+		if (node.type === "number") return document.getText(getRange(document, node));
+		if (node.type === "boolean" || node.type === "null" || node.type === "string") return String(node.value);
 		else if (node.type === "array") return node.children.length ? void 0 : "[]";
 		else if (node.type === "object") return node.children.length ? void 0 : "{}";
 	}
@@ -15307,7 +15407,7 @@ function getRange(document, node) {
 	return Range.create(document.positionAt(node.offset), document.positionAt(node.offset + node.length));
 }
 function getName(node) {
-	return getNodeValue(node) || import_main$2.t("<empty>");
+	return node.type === "string" && node.value || import_main$2.t("<empty>");
 }
 // servers/json/node_modules/vscode-json-languageservice/lib/esm/services/configuration.js
 const schemaContributions = {
@@ -16125,7 +16225,6 @@ var SchemaHandle = class {
 		this.service = service;
 		this.uri = uri;
 		this.dependencies = /* @__PURE__ */ new Set();
-		this.anchors = void 0;
 		if (unresolvedSchemaContent) this.unresolvedSchema = this.service.promise.resolve(new UnresolvedSchema(unresolvedSchemaContent));
 	}
 	getUnresolvedSchema() {
@@ -16143,13 +16242,11 @@ var SchemaHandle = class {
 		this.resolvedSchema = void 0;
 		this.unresolvedSchema = void 0;
 		this.dependencies.clear();
-		this.anchors = void 0;
 		return hasChanges;
 	}
 	setSchemaContent(schemaContent) {
 		this.unresolvedSchema = this.service.promise.resolve(new UnresolvedSchema(schemaContent));
 		this.resolvedSchema = void 0;
-		this.anchors = void 0;
 	}
 };
 var UnresolvedSchema = class {
@@ -16246,10 +16343,11 @@ var JSONSchemaService = class JSONSchemaService {
 			if (propValue) visitValue(propValue);
 		}
 	}
-	constructor(requestService, contextService, promiseConstructor) {
+	constructor(requestService, contextService, promiseConstructor, fallbackSchemaProvider) {
 		this.contextService = contextService;
 		this.requestService = requestService;
 		this.promiseConstructor = promiseConstructor || Promise;
+		this.fallbackSchemaProvider = fallbackSchemaProvider;
 		this.callOnDispose = [];
 		this.contributionSchemas = {};
 		this.contributionAssociations = [];
@@ -16375,7 +16473,17 @@ var JSONSchemaService = class JSONSchemaService {
 	}
 	resolveSchemaContent(schemaToResolve, handle) {
 		const resolveErrors = schemaToResolve.errors.slice(0);
-		const schema = schemaToResolve.schema;
+		const schema = copySchema(schemaToResolve.schema);
+		const anchors = /* @__PURE__ */ new Map();
+		const unresolvedSchemas = /* @__PURE__ */ new Map([[handle, this.promise.resolve(new UnresolvedSchema(schema, schemaToResolve.errors))]]);
+		const getUnresolvedSchema = (schemaHandle) => {
+			let unresolved = unresolvedSchemas.get(schemaHandle);
+			if (!unresolved) {
+				unresolved = schemaHandle.getUnresolvedSchema().then((content) => new UnresolvedSchema(copySchema(content.schema), content.errors));
+				unresolvedSchemas.set(schemaHandle, unresolved);
+			}
+			return unresolved;
+		};
 		const embeddedRegisteredFor = /* @__PURE__ */ new Set();
 		const embeddedSchemaUris = /* @__PURE__ */ new Set();
 		const schemaDraft = schema.$schema ? getSchemaDraftFromId(schema.$schema) : void 0;
@@ -16405,7 +16513,6 @@ var JSONSchemaService = class JSONSchemaService {
 			return info;
 		};
 		const findSectionAndBase = (schema, path, baseHandle) => {
-			path = decodeURIComponent(path);
 			let current = schema;
 			let currentBaseHandle = baseHandle;
 			if (path[0] === "/") path = path.substring(1);
@@ -16427,9 +16534,13 @@ var JSONSchemaService = class JSONSchemaService {
 				baseHandle: currentBaseHandle
 			};
 		};
-		const findSchemaById = (schema, handle, id) => {
-			if (!handle.anchors) handle.anchors = collectAnchors(schema);
-			return handle.anchors.get(id);
+		const findSchemaById = (schema, id) => {
+			let schemaAnchors = anchors.get(schema);
+			if (!schemaAnchors) {
+				schemaAnchors = collectAnchors(schema);
+				anchors.set(schema, schemaAnchors);
+			}
+			return schemaAnchors.get(id);
 		};
 		const getSchemaId = (schema) => schema.$id || schema.id || schema.$originalId;
 		const unionAnchorMaps = (target, srcMaps) => {
@@ -16520,9 +16631,10 @@ var JSONSchemaService = class JSONSchemaService {
 		const mergeRef = (target, sourceRoot, sourceHandle, refSegment, isolateExternalResource = false) => {
 			let section;
 			let sectionBaseHandle = sourceHandle;
-			if (refSegment === void 0 || refSegment.length === 0) section = sourceRoot;
-			else if (refSegment.charAt(0) === "/") ({section, baseHandle: sectionBaseHandle} = findSectionAndBase(sourceRoot, refSegment, sourceHandle));
-			else section = findSchemaById(sourceRoot, sourceHandle, refSegment);
+			const fragment = refSegment === void 0 ? void 0 : decodeUriFragment(refSegment);
+			if (fragment === void 0 || fragment.length === 0) section = sourceRoot;
+			else if (fragment.charAt(0) === "/") ({section, baseHandle: sectionBaseHandle} = findSectionAndBase(sourceRoot, fragment, sourceHandle));
+			else section = findSchemaById(sourceRoot, fragment);
 			if (typeof section === "boolean") section = section ? {} : { not: {} };
 			if (section) {
 				if (section.$ref && (sectionBaseHandle !== sourceHandle || hasRefSiblingKeywords(target))) {
@@ -16546,10 +16658,12 @@ var JSONSchemaService = class JSONSchemaService {
 					"unevaluatedItems",
 					"unevaluatedProperties"
 				]);
-				if (schemaDraft !== void 0 && schemaDraft < SchemaDraft.v2019_09) {
+				const isPreDraft201909 = schemaDraft !== void 0 && schemaDraft < SchemaDraft.v2019_09;
+				const sectionDeclaresDraft = typeof section.$schema === "string" && getSchemaDraftFromId(section.$schema) !== void 0;
+				if (isPreDraft201909) {
 					for (const key in target) if (target.hasOwnProperty(key) && !reservedKeys.has(key)) delete target[key];
 					merge(target, section);
-				} else if (isolateExternalResource || needsScopeIsolation(section, target)) {
+				} else if (isolateExternalResource || sectionDeclaresDraft && hasRefSiblingKeywords(target) || needsScopeIsolation(section, target)) {
 					const siblingSchema = {};
 					const refSchema = { ...section };
 					if (isolateExternalResource) {
@@ -16580,7 +16694,7 @@ var JSONSchemaService = class JSONSchemaService {
 		const resolveExternalLink = (node, uri, refSegment, parentHandle, continuationBase, continuationHandle, followedRedirects = /* @__PURE__ */ new Set()) => {
 			const referencedHandle = getExternalSchemaHandle(uri, parentHandle);
 			uri = referencedHandle.uri;
-			return referencedHandle.getUnresolvedSchema().then((unresolvedSchema) => {
+			return getUnresolvedSchema(referencedHandle).then((unresolvedSchema) => {
 				parentHandle.dependencies.add(uri);
 				const rootRef = unresolvedSchema.schema.$ref;
 				const alreadyFollowed = followedRedirects.has(uri);
@@ -16609,7 +16723,7 @@ var JSONSchemaService = class JSONSchemaService {
 			const info = dynamicRefInfoOf(schema);
 			const segments = schema.$dynamicRef.split("#", 2);
 			delete schema.$dynamicRef;
-			const fragment = segments[1];
+			const fragment = segments[1] === void 0 ? void 0 : decodeUriFragment(segments[1]);
 			const dynamicName = isString(fragment) && fragment.length > 0 && fragment.charAt(0) !== "/" ? fragment : void 0;
 			if (dynamicName !== void 0) info.name = dynamicName;
 			if (segments[0].length > 0) {
@@ -16765,6 +16879,7 @@ var JSONSchemaService = class JSONSchemaService {
 				if (contextService && !hasSchemeRegex.test(id)) return normalizeId(contextService.resolveRelativePath(id, currentBaseUri));
 				return normalizeId(id);
 			};
+			embeddedRegisteredFor.add(baseUri);
 			const visit = (node, currentBaseUri, isDocumentRoot) => {
 				if (!node || typeof node !== "object" || seen.has(node)) return;
 				seen.add(node);
@@ -16772,10 +16887,12 @@ var JSONSchemaService = class JSONSchemaService {
 				let newBaseUri = currentBaseUri;
 				if (isString(id) && id.charAt(0) !== "#") {
 					const resolvedUri = resolveId(id, currentBaseUri);
+					embeddedRegisteredFor.add(resolvedUri);
 					if (!isDocumentRoot) embeddedSchemaUris.add(resolvedUri);
 					const existingHandle = this.schemasById[resolvedUri];
-					if (!existingHandle) this.addSchemaHandle(resolvedUri, node);
-					else if (existingHandle !== handle) existingHandle.setSchemaContent(node);
+					if (!existingHandle) this.addSchemaHandle(resolvedUri, copySchema(node));
+					else if (existingHandle !== handle) existingHandle.setSchemaContent(copySchema(node));
+					if (this.schemasById[resolvedUri] !== handle) unresolvedSchemas.set(this.schemasById[resolvedUri], this.promise.resolve(new UnresolvedSchema(node)));
 					newBaseUri = resolvedUri;
 				}
 				JSONSchemaService.traverseSchemaProperties(node, (childSchema) => {
@@ -16785,7 +16902,7 @@ var JSONSchemaService = class JSONSchemaService {
 			visit(root, baseUri, true);
 		};
 		registerEmbeddedSchemas(schema, handle.uri);
-		handle.anchors = collectAnchors(schema);
+		anchors.set(schema, collectAnchors(schema));
 		collectDynamicAnchors(schema);
 		const resolveMetaschemaVocabularies = () => {
 			if (!schema.$schema || typeof schema.$schema !== "string") return this.promise.resolve(void 0);
@@ -16825,10 +16942,18 @@ var JSONSchemaService = class JSONSchemaService {
 		}
 		return schemas;
 	}
+	getSchemaURIsForResourceImpl(resource) {
+		const schemas = this.getAssociatedSchemas(resource);
+		if (schemas.length === 0) {
+			const fallbackSchemas = this.fallbackSchemaProvider?.(resource);
+			if (fallbackSchemas) schemas.push(...fallbackSchemas.map(normalizeId));
+		}
+		return schemas;
+	}
 	getSchemaURIsForResource(resource, document) {
 		let schemeId = document && this.getSchemaFromProperty(resource, document);
 		if (schemeId) return [schemeId];
-		return this.getAssociatedSchemas(resource);
+		return this.getSchemaURIsForResourceImpl(resource);
 	}
 	getSchemaForResource(resource, document) {
 		if (document) {
@@ -16839,7 +16964,7 @@ var JSONSchemaService = class JSONSchemaService {
 			}
 		}
 		if (this.cachedSchemaForResource && this.cachedSchemaForResource.resource === resource) return this.cachedSchemaForResource.resolvedSchema;
-		const schemas = this.getAssociatedSchemas(resource);
+		const schemas = this.getSchemaURIsForResourceImpl(resource);
 		const resolvedSchema = schemas.length > 0 ? this.createCombinedSchema(resource, schemas).getResolvedSchema() : this.promise.resolve(void 0);
 		this.cachedSchemaForResource = {
 			resource,
@@ -16885,6 +17010,20 @@ function toDisplayString(url) {
 		if (uri.scheme === "file") return uri.fsPath;
 	} catch (e) {}
 	return url;
+}
+function copySchema(schema) {
+	const copies = /* @__PURE__ */ new Map();
+	const copy = (value) => {
+		if (!value || typeof value !== "object") return value;
+		const prototype = Object.getPrototypeOf(value);
+		if (!Array.isArray(value) && prototype !== Object.prototype && prototype !== null) return value;
+		if (copies.has(value)) return copies.get(value);
+		const result = Array.isArray(value) ? value.slice() : { ...value };
+		copies.set(value, result);
+		for (const key of Object.keys(result)) result[key] = copy(result[key]);
+		return result;
+	};
+	return copy(schema);
 }
 // servers/json/node_modules/vscode-json-languageservice/lib/esm/services/jsonFolding.js
 function getFoldingRanges(document, context) {
@@ -16940,10 +17079,10 @@ function getFoldingRanges(document, context) {
 				break;
 			}
 			case 12: {
-				const m = document.getText().substr(scanner.getTokenOffset(), scanner.getTokenLength()).match(/^\/\/\s*#(region\b)|(endregion\b)/);
+				const m = document.getText().substr(scanner.getTokenOffset(), scanner.getTokenLength()).match(/^\/\/\s*#(region\b|endregion\b)/);
 				if (m) {
 					const line = document.positionAt(scanner.getTokenOffset()).line;
-					if (m[1]) {
+					if (m[1] === "region") {
 						const range = {
 							startLine: line,
 							endLine: line,
@@ -17054,9 +17193,187 @@ function format(documentToFormat, formattingOptions, formattingRange) {
 		eol: "\n",
 		keepLines: formattingOptions?.keepLines === true
 	};
-	return format$1(documentToFormat.getText(), range, options).map((edit) => {
+	const text = documentToFormat.getText();
+	let edits = format$1(text, range, options);
+	if (formattingOptions?.compact === true && !options.keepLines) edits = compactEdits(text, edits, range, options.tabSize, formattingOptions.maxLineLength);
+	return edits.map((edit) => {
 		return TextEdit$1.replace(Range.create(documentToFormat.positionAt(edit.offset), documentToFormat.positionAt(edit.offset + edit.length)), edit.content);
 	});
+}
+/**
+* Applies the formatter edits, collapses the containers that can be kept on a single line, and
+* returns the edits that turn the original text into the compacted text.
+*/
+function compactEdits(text, edits, range, tabSize, maxLineLength) {
+	const formatted = applySortedEdits(text, edits);
+	let start = 0;
+	let end = formatted.length;
+	if (range) {
+		start = mapOffset(range.offset, edits);
+		end = mapOffset(range.offset + range.length, edits);
+	}
+	const compacted = compactText(formatted, start, end, tabSize, maxLineLength);
+	if (compacted === formatted) return edits;
+	return computeWhitespaceEdits(text, compacted) ?? edits;
+}
+/**
+* Applies sorted, non-overlapping edits in linear time.
+*/
+function applySortedEdits(text, edits) {
+	const parts = [];
+	let pos = 0;
+	for (const edit of edits) {
+		parts.push(text.substring(pos, edit.offset), edit.content);
+		pos = edit.offset + edit.length;
+	}
+	parts.push(text.substring(pos));
+	return parts.join("");
+}
+/**
+* Maps an offset in the original text to the corresponding offset in the text after applying the given (sorted, non-overlapping) edits.
+*/
+function mapOffset(offset, edits) {
+	let delta = 0;
+	for (const edit of edits) if (edit.offset + edit.length <= offset) delta += edit.content.length - edit.length;
+	else if (edit.offset < offset) return edit.offset + delta + edit.content.length;
+	else break;
+	return offset + delta;
+}
+function compactText(formatted, start, end, tabSize, maxLineLength) {
+	const root = parseTree(formatted, [], {
+		allowTrailingComma: true,
+		disallowComments: false
+	});
+	if (!root) return formatted;
+	const scanner = createScanner(formatted, false);
+	const scanErrors = [];
+	while (true) {
+		const token = scanner.scan();
+		if (scanner.getTokenError() !== 0) scanErrors.push({
+			offset: scanner.getTokenOffset(),
+			end: scanner.getTokenOffset() + scanner.getTokenLength()
+		});
+		if (token === 17) break;
+	}
+	const parts = [];
+	let lastLine = "";
+	let pos = 0;
+	const append = (str) => {
+		parts.push(str);
+		const lineBreak = Math.max(str.lastIndexOf("\n"), str.lastIndexOf("\r"));
+		lastLine = lineBreak === -1 ? lastLine + str : str.substring(lineBreak + 1);
+	};
+	const visit = (node) => {
+		const nodeEnd = node.offset + node.length;
+		if ((node.type === "object" || node.type === "array") && node.offset >= start && nodeEnd <= end && !hasScanError(scanErrors, node.offset, nodeEnd)) {
+			const inline = renderInline(node, formatted);
+			if (inline !== void 0) {
+				const original = formatted.substring(node.offset, nodeEnd);
+				if (inline !== original && isSameContent(original, inline)) {
+					append(formatted.substring(pos, node.offset));
+					pos = node.offset;
+					const lineLength = getWidth(lastLine, tabSize) + inline.length + getLineSuffix(formatted, nodeEnd).length;
+					if (maxLineLength === void 0 || lineLength <= maxLineLength) {
+						append(inline);
+						pos = nodeEnd;
+						return;
+					}
+				}
+			}
+		}
+		if (node.children) for (const child of node.children) visit(child);
+	};
+	visit(root);
+	parts.push(formatted.substring(pos));
+	return parts.join("");
+}
+function hasScanError(errors, start, end) {
+	let low = 0;
+	let high = errors.length;
+	while (low < high) {
+		const middle = low + high >>> 1;
+		if (errors[middle].end <= start) low = middle + 1;
+		else high = middle;
+	}
+	return low < errors.length && errors[low].offset < end;
+}
+/**
+* Returns the single-line representation of the given object or array, or `undefined` if one of the containers
+* (the node itself or a nested one) has more than one entry.
+*/
+function renderInline(node, text) {
+	const children = node.children ?? [];
+	if (children.length > 1) return;
+	if (node.type === "object") {
+		if (children.length === 0) return "{}";
+		const [key, value] = children[0].children ?? [];
+		if (!key || !value) return;
+		const valueText = renderValue(value, text);
+		return valueText === void 0 ? void 0 : `{ ${getText(key, text)}: ${valueText} }`;
+	}
+	if (children.length === 0) return "[]";
+	const valueText = renderValue(children[0], text);
+	return valueText === void 0 ? void 0 : `[ ${valueText} ]`;
+}
+function renderValue(node, text) {
+	if (node.type === "object" || node.type === "array") return renderInline(node, text);
+	return getText(node, text);
+}
+function getText(node, text) {
+	return text.substring(node.offset, node.offset + node.length);
+}
+/**
+* Guards against dropping content: comments, trailing commas or content the parser skipped because of errors are not part of the rendering.
+*/
+function isSameContent(original, inline) {
+	return original.replace(/\s+/g, "") === inline.replace(/\s+/g, "");
+}
+function getWidth(line, tabSize) {
+	let width = 0;
+	for (let i = 0; i < line.length; i++) width += line.charCodeAt(i) === 9 ? tabSize : 1;
+	return width;
+}
+/**
+* Returns the content that follows the given offset on the same line (e.g. a trailing comma)
+*/
+function getLineSuffix(text, offset) {
+	let lineEnd = offset;
+	while (lineEnd < text.length && text.charAt(lineEnd) !== "\n" && text.charAt(lineEnd) !== "\r") lineEnd++;
+	return text.substring(offset, lineEnd).trimEnd();
+}
+/**
+* Computes minimal edits between two texts that only differ in the whitespace between tokens.
+* Returns `undefined` if the texts have different tokens.
+*/
+function computeWhitespaceEdits(original, modified) {
+	const originalScanner = createScanner(original, false);
+	const modifiedScanner = createScanner(modified, false);
+	const edits = [];
+	let originalPos = 0;
+	let modifiedPos = 0;
+	while (true) {
+		const originalToken = scanNonWhitespace(originalScanner);
+		if (originalToken !== scanNonWhitespace(modifiedScanner)) return;
+		const originalOffset = originalScanner.getTokenOffset();
+		const modifiedOffset = modifiedScanner.getTokenOffset();
+		const originalEnd = originalOffset + originalScanner.getTokenLength();
+		const modifiedEnd = modifiedOffset + modifiedScanner.getTokenLength();
+		if (original.substring(originalOffset, originalEnd) !== modified.substring(modifiedOffset, modifiedEnd)) return;
+		const modifiedWhitespace = modified.substring(modifiedPos, modifiedOffset);
+		if (original.substring(originalPos, originalOffset) !== modifiedWhitespace) edits.push({
+			offset: originalPos,
+			length: originalOffset - originalPos,
+			content: modifiedWhitespace
+		});
+		if (originalToken === 17) return edits;
+		originalPos = originalEnd;
+		modifiedPos = modifiedEnd;
+	}
+}
+function scanNonWhitespace(scanner) {
+	let token = scanner.scan();
+	while (token === 15 || token === 14) token = scanner.scan();
+	return token;
 }
 // servers/json/node_modules/vscode-json-languageservice/lib/esm/utils/propertyTree.js
 var Container;
@@ -17214,7 +17531,7 @@ function findJsoncPropertyTree(formattedDocument) {
 			case 2:
 				endLineNumber = scanner.getTokenStartLine();
 				currentContainerStack.pop();
-				if (lastNonTriviaNonCommentToken !== 1) {
+				if (lastNonTriviaNonCommentToken !== 1 && !(lastNonTriviaNonCommentToken === 5 && currentProperty === currentTree)) {
 					if (currentProperty.endLineNumber === void 0) {
 						currentProperty.endLineNumber = endLineNumber - 1;
 						currentProperty.lastProperty = true;
@@ -17357,6 +17674,8 @@ function createRange(document, node) {
 	return Range.create(document.positionAt(node.offset + 1), document.positionAt(node.offset + node.length - 1));
 }
 function findTargetNode(doc, path) {
+	const hashIndex = path.indexOf("#");
+	if (hashIndex >= 0) path = path.substring(0, hashIndex + 1) + decodeUriFragment(path.substring(hashIndex + 1));
 	const tokens = parseJSONPointer(path);
 	if (tokens) return findNode(tokens, doc.root);
 	if (path.charAt(0) === "#") {
@@ -17364,7 +17683,6 @@ function findTargetNode(doc, path) {
 		if (anchor.length > 0) return findAnchorNode(doc, anchor);
 		return null;
 	}
-	const hashIndex = path.indexOf("#");
 	const uri = hashIndex >= 0 ? path.substring(0, hashIndex) : path;
 	const fragment = hashIndex >= 0 ? path.substring(hashIndex + 1) : void 0;
 	if (uri.length > 0) {
@@ -17451,7 +17769,7 @@ function unescape(str) {
 // servers/json/node_modules/vscode-json-languageservice/lib/esm/jsonLanguageService.js
 function getLanguageService(params) {
 	const promise = params.promiseConstructor || Promise;
-	const jsonSchemaService = new JSONSchemaService(params.schemaRequestService, params.workspaceContext, promise);
+	const jsonSchemaService = new JSONSchemaService(params.schemaRequestService, params.workspaceContext, promise, params.fallbackSchemaProvider);
 	jsonSchemaService.setSchemaContributions(schemaContributions);
 	const jsonCompletion = new JSONCompletion(jsonSchemaService, params.contributions, promise, params.clientCapabilities);
 	const jsonHover = new JSONHover(jsonSchemaService, params.contributions, promise);
